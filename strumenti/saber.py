@@ -1,7 +1,7 @@
 """Tiene le note Saber allineate ai PDF delle mappe e delle spiegazioni.
 
 saber.tsv (nella radice del repo) dice quale nota Saber corrisponde a ogni PDF e lo sha256
-del PDF caricato l'ultima volta. I PDF sono scritti relativi a ~/Documenti/Scuola: le mappe
+del PDF caricato l'ultima volta; saber-esclusi.tsv elenca, col motivo, i PDF da non caricare. I PDF sono scritti relativi a ~/Documenti/Scuola: le mappe
 in Mappe/, le spiegazioni e le prove in Fonti/<Materia>/Spiegazioni/.
 
   venv/bin/python -I strumenti/saber.py stato             esce con 1 se qualcosa va caricato
@@ -34,6 +34,7 @@ CARTELLE_PDF = ("Mappe/*.pdf", "Fonti/*/Spiegazioni/*.pdf")  # dove cercare i PD
 SABER_DIR = Path(os.environ.get("SABER_DIR", HOME / "Documenti/Saber"))
 BACKUP_DIR = Path(os.environ.get("SABER_BACKUP_DIR", HOME / "Documenti/Backup"))
 ELENCO = Path(os.environ.get("SABER_ELENCO", REPO / "saber.tsv"))
+ESCLUSI = Path(os.environ.get("SABER_ESCLUSI", REPO / "saber-esclusi.tsv"))  # PDF da non caricare
 SABER_CMD = os.environ.get("SABER_CMD", "/usr/lib/saber/saber")
 PDF2SABER = Path(os.environ.get("PDF2SABER", HOME / ".claude/skills/note-saber/pdf2saber.py"))
 ATTESA_SYNC = float(os.environ.get("SABER_ATTESA", "15"))  # attesa minima dopo l'apertura
@@ -65,6 +66,21 @@ def leggi_elenco():
             raise Errore(f"{ELENCO.name}:{numero}: servono 3 colonne separate da tab")
         voci.append({"pdf": campi[0], "nota": campi[1], "sha": campi[2]})
     return voci
+
+
+def leggi_esclusi():
+    """I PDF da non caricare su Saber, con il motivo: {pdf relativo: motivo}."""
+    if not ESCLUSI.is_file():
+        return {}
+    esclusi = {}
+    for numero, riga in enumerate(ESCLUSI.read_text(encoding="utf-8").splitlines()[1:], 2):
+        if not riga.strip():
+            continue
+        campi = riga.split("\t")
+        if len(campi) != 2:
+            raise Errore(f"{ESCLUSI.name}:{numero}: servono 2 colonne separate da tab")
+        esclusi[campi[0]] = campi[1]
+    return esclusi
 
 
 def scrivi_elenco(voci):
@@ -123,9 +139,12 @@ def stato():
         da_fare += esito != "ok"
         print(f"{esito:<9} {voce['pdf']}  →  {voce['nota']}")
     noti = {v["pdf"] for v in voci}
+    esclusi = leggi_esclusi()
     for pdf in sorted(p for schema in CARTELLE_PDF for p in SCUOLA_DIR.glob(schema)):
         relativo = pdf.relative_to(SCUOLA_DIR).as_posix()
-        if relativo not in noti:
+        if relativo in esclusi:
+            print(f"{'escluso':<9} {relativo}  ({esclusi[relativo]})")
+        elif relativo not in noti:
             da_fare += 1
             print(f"{'?':<9} {relativo}  non in saber.tsv (aggiungilo con: saber.py aggiungi)")
     return 1 if da_fare else 0

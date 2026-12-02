@@ -39,6 +39,7 @@ class Saber(unittest.TestCase):
         for d in (self.pdf_dir, self.saber / "Elettronica", self.backup):
             d.mkdir(parents=True)
         self.elenco = self.t / "saber.tsv"
+        self.esclusi = self.t / "saber-esclusi.tsv"
         self.registro = self.t / "avvii"
         finto = self.t / "saber-finto"
         finto.write_text(f'#!/bin/bash\necho avvio >> "{self.registro}"\n'
@@ -46,7 +47,7 @@ class Saber(unittest.TestCase):
         finto.chmod(0o755)
         self.env = dict(os.environ, SCUOLA_DIR=str(self.scuola), SABER_DIR=str(self.saber),
                         SABER_BACKUP_DIR=str(self.backup), SABER_CMD=str(finto), SABER_ATTESA="0.5", SABER_QUIETE="1",
-                        SABER_ELENCO=str(self.elenco))
+                        SABER_ELENCO=str(self.elenco), SABER_ESCLUSI=str(self.esclusi))
 
     def tearDown(self):
         subprocess.run(["pkill", "-x", "saber-finto"], capture_output=True)
@@ -93,6 +94,25 @@ class Saber(unittest.TestCase):
         self.assertIn("nuovo     Mappe/Mappa_c.pdf", esito.stdout)
         self.assertIn("Mappe/Mappa_fuori.pdf", esito.stdout)
         self.assertIn("non in saber.tsv", esito.stdout)
+
+    def test_stato_salta_i_pdf_esclusi(self):
+        pdf(self.pdf_dir / "Mappa_vecchia.pdf", 1)
+        pdf(self.pdf_dir / "Mappa_nuova.pdf", 1)
+        self.esclusi.write_text("pdf\tmotivo\nMappe/Mappa_vecchia.pdf\tsostituita\n")
+        self.elenca()
+        esito = self.lancia("stato")
+        self.assertIn("escluso   Mappe/Mappa_vecchia.pdf  (sostituita)", esito.stdout)
+        self.assertIn("?         Mappe/Mappa_nuova.pdf", esito.stdout)
+        self.assertEqual(esito.returncode, 1, "il PDF non escluso va ancora segnalato")
+        (self.pdf_dir / "Mappa_nuova.pdf").unlink()
+        self.assertEqual(self.lancia("stato").returncode, 0, "gli esclusi non contano come da fare")
+
+    def test_esclusi_con_colonne_sbagliate_rifiuta(self):
+        self.esclusi.write_text("pdf\tmotivo\nMappe/Mappa_a.pdf\n")
+        self.elenca()
+        esito = self.lancia("stato")
+        self.assertEqual(esito.returncode, 1)
+        self.assertIn("2 colonne", esito.stdout)
 
     def test_stato_tutto_ok(self):
         pdf(self.pdf_dir / "Mappa_a.pdf", 1)
