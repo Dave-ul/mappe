@@ -14,6 +14,7 @@ Mappe di formule da ricopiare a mano e portare in verifica e all'esame di Stato 
 | `laboratorio/` | `~/Documenti/Scuola/Mappe/Mappa_laboratorio_elettronica.pdf` | laboratorio di elettronica dal quaderno (foto) e dalle slide del prof; spiegazione, schemi SVG in `img/` (amplificatori da `disegna_circuiti.py`), `verifica.py` |
 | `studio-funzione/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione.pdf` | Matematica, foglio 1 (la procedura: dominio, asintoti, $f'$, $f''$, non derivabilità, discontinuità); spiegazione, grafici calcolati da `grafici.py` in `img/` (anche quelli del foglio 2), `verifica.py` per tutti e due i fogli |
 | `studio-funzione2/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione_2.pdf` | foglio 2 dello studio di funzione: derivate, limiti, forme indeterminate, disequazioni irrazionali, grafici elementari |
+| `italiano-coggle/` | `~/Documenti/Scuola/Mappe/Mappa_mentale_{Pascoli,DAnnunzio,Decadentismo}.pdf` | Italiano, mappe mentali (genera_mentale.js) con i contenuti delle mappe Coggle; spiegazione completa in `decadentismo/` |
 
 In comune nella radice:
 
