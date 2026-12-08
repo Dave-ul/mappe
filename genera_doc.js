@@ -16,7 +16,7 @@ const os = require("os");
 const katex = require("katex");
 const puppeteer = require("puppeteer-core");
 
-const BRAVE = "/opt/brave-bin/brave";
+const BRAVE = process.env.BRAVE_BIN || "/opt/brave-origin-bin/brave"; // Brave Origin dal 2026-12-04
 const KATEX_DIR = path.join(__dirname, "node_modules/katex/dist");
 const LARGHEZZA_UTILE_MM = 190; // A4 210 mm meno 2 x 10 mm di margine
 const PX_PER_MM = 96 / 25.4;

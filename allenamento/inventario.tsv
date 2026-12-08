@@ -1,0 +1,65 @@
+fonte	tipo	contenuto	parola_chiave	sezione	stato
+dispensa p. 1	figura	foto gruppo che si allena con pesi	foto di un gruppo	1	fatto
+dispensa p. 1	definizione	allenamento: ripetizione sistematica, modificazioni strutturali metaboliche funzionali	ripetizione sistematica	1	fatto
+dispensa p. 1	paragrafo	obiettivo: stato di forma ottimale al momento della competizione	stato di forma ottimale	1	fatto
+dispensa p. 1	paragrafo	processo lungo e complesso, sistematico e globale, fisico e mentale	lungo e complesso	1	fatto
+dispensa p. 1	paragrafo	salute, educazione, sviluppo armonioso, tecnica e tattica, qualità specifiche	sviluppo armonioso	1	fatto
+dispensa p. 1	paragrafo	studio scientifico e conoscenze mediche, record	record	1	fatto
+dispensa p. 1	definizione	metodologia: principi teorici comuni, metodi per elevare prestazioni	principi teorici comuni	2	fatto
+dispensa p. 1	paragrafo	fattori condizionali forza sollevamento pesi, resistenza maratona, velocità 100 m	sollevamento pesi	2	fatto
+dispensa p. 1	paragrafo	regolazione senso-motoria e abilità motorie ginnastica artistica	ginnastica artistica	2	fatto
+dispensa p. 1	paragrafo	fattori cognitivi, giochi sportivi di situazione	giochi sportivi di situazione	2	fatto
+dispensa pp. 1-2	definizione	modello di prestazione: impegno fisiologico, movimento, situazione; guida allenatore	modello di prestazione	2	fatto
+dispensa p. 2	definizione	base biologica: adattamento	base biologica	3	fatto
+dispensa p. 2	definizione	omeostasi	omeostasi	3	fatto
+dispensa p. 2	paragrafo	stimoli quotidiani e sistemi di regolazione	sistemi di regolazione	3	fatto
+dispensa p. 2	paragrafo	stimoli intensi: instabilità da affaticamento; stabilità, potenzialità, margini di tolleranza	margini di tolleranza	3	fatto
+dispensa p. 2	riquadro	effetti immediati, permanenti, cumulativi	cumulativi	3	fatto
+dispensa p. 2	figura	immagine Darwin, specie predisposta al cambiamento	predisposta al cambiamento	3	fatto
+dispensa p. 2	definizione	supercompensazione, riparazione del danno subito, difese	riparare il danno subito	3.1	fatto
+dispensa p. 2	figura	dinamica del processo di adattamento di un adulto (riduzione capacità, recupero, momento di riallenarsi, ritorno)	momento giusto per riallenarsi	3.1	fatto
+dispensa p. 3	figura	grafico carico-tempo-livello: carico, dispendio, EP, ristoro, supercompensazione, ritorno, L1	Ristoro	3.1	fatto
+dispensa p. 3	definizione	supercompensazione: stimolo di forza adeguata, reazione costruttiva o ricostruttiva	costruttiva o ricostruttiva	3.1	fatto
+dispensa p. 3	figura	grafico livello dopo 1, 2, 3 allenamenti, livello finale, miglioramento	LIVELLO FINALE	3.1	fatto
+dispensa p. 3	paragrafo	ripetizione dello stimolo al momento giusto	momento giusto	3.1	fatto
+dispensa pp. 3-4	paragrafo	distribuzione inadeguata: inutile o dannoso; troppo presto giù, troppo lontano perde la memoria	perde la memoria	3.2	fatto
+dispensa p. 4	figura	effetti della fase di recupero a) b) c)	intervallo troppo lungo	3.2	fatto
+dispensa p. 4	definizione	eterocronismo	ETEROCRONISMO	3.3	fatto
+dispensa p. 4	tabella	fosfocreatina forza-velocità circa 30 min	Fosfocreatina	3.3	fatto
+dispensa p. 4	tabella	glicogeno resistenza 2-3 ore 7-10 gg	7-10 giorni	3.3	fatto
+dispensa p. 4	tabella	proteine trofismo 36-48 ore 20-30 gg	36-48 ore	3.3	fatto
+dispensa p. 4	tabella	enzimi ciclo di Krebs potenza aerobica 20-40 gg	ciclo di Krebs	3.3	fatto
+dispensa p. 4	riquadro	esempio abbronzatura	abbronzatura	3.4	fatto
+dispensa p. 4	paragrafo	intensità, durata, volume e densità per effetto ottimale e stabile	ottimale e stabile	3.4	fatto
+dispensa p. 4	definizione	stimoli = esercizi, mezzo del carico fisico	mezzo con cui si somministra	4	fatto
+dispensa p. 5	definizione	intensità e misure	resistenza superata	4	fatto
+dispensa p. 5	definizione	durata singolo stimolo o serie	singolo stimolo	4	fatto
+dispensa p. 5	definizione	volume numero di stimoli nella seduta	numero di stimoli	4	fatto
+dispensa p. 5	definizione	densità rapporto stimoli recuperi, tempo o percentuali	percentuali	4	fatto
+dispensa p. 5	paragrafo	meccanismi energetici, grafico intensità-tempo-potenza	intensità – tempo – potenza	5	fatto
+dispensa p. 5	figura	grafico % energia: demolizione ATP, CP, glicolisi anaerobica, via aerobica, durata del carico	glicolisi anaerobica	5	fatto
+dispensa p. 6	definizione	ATP adenosin-tri-fosfato, unica molecola	adenosin-tri-fosfato	5.1	fatto
+dispensa p. 6	formula	ATP = ADP + P + energia, legame adenosina fosforo	ADP	5.1	fatto
+dispensa p. 6	figura	ATP perde un fosfato, ADP, energia usata dai muscoli, energia dagli alimenti ripristina ATP	alimenti	5.1	fatto
+dispensa p. 6	formula	CP = ATP + C + P	creatina	5.1	fatto
+dispensa p. 6	formula	glucosio = ATP + acido lattico	acido lattico	5.1	fatto
+dispensa p. 6	formula	zuccheri/grassi + O2 = ATP + H2O + CO2	zuccheri/grassi	5.1	fatto
+dispensa p. 6	paragrafo	alattacido: primo, CP, livello costante, ricostruzione aerobica, 10 s, grande potenza, no O2 no lattato	livello costante	5.2	fatto
+dispensa p. 7	paragrafo	lattacido: glicogeno, incompleta, acido lattico inibisce, meno potenza più capacità, poco meno di 1 minuto	poco meno di 1 minuto	5.2	fatto
+dispensa p. 7	paragrafo	aerobico: completa, acqua e CO2, molta capacità poca potenza	molta capacità	5.2	fatto
+dispensa p. 7	definizione	capacità e potenza di un sistema energetico	unità di tempo	5.2	fatto
+dispensa p. 7	paragrafo	FC e FR proporzionali allo sforzo, pp/1', metodo più sicuro, valori individuali	pp/1'	5.3	fatto
+dispensa p. 7	formula	FCmax = 220 - età	220	5.3	fatto
+dispensa p. 8	riquadro	percentuale di sforzo per FC allenamento	percentuale di sforzo	5.3	fatto
+dispensa p. 8	tabella	zone 0-5 FC, effetti, consigliato per, durata	soglia anaerobica	5.3	fatto
+dispensa p. 8	definizione	programmare: obiettivi, mezzi, tempo	Programmare	6	fatto
+dispensa p. 8	definizione	progressione e adeguatezza	Adeguatezza	6	fatto
+dispensa p. 8	paragrafo	lunghissimo termine, poliennale quadriennio olimpico, annuale stagionale	quadriennio olimpico	6	fatto
+dispensa pp. 8-9	definizione	periodizzazione	periodizzazione	6	fatto
+dispensa p. 9	paragrafo	pianificazione ad alto livello, stato di forma sportiva	stato di forma sportiva	6	fatto
+dispensa p. 9	tabella	megaciclo, macrociclo, mesociclo, microciclo, singola seduta o partita	Megaciclo	6	fatto
+dispensa p. 9	definizione	macrociclo: grande tappa, competizione importante, uno o più in un anno	competizione importante	6	fatto
+dispensa p. 9	definizione	mesociclo: 3-6 settimane, tappa relativamente completa, qualità o attitudine	tappa relativamente completa	6	fatto
+dispensa pp. 9-10	definizione	microciclo: gruppo di sedute, 3-4 a 10-14 giorni, 7 giorni	10-14 giorni	6	fatto
+dispensa p. 10	definizione	seduta unità fondamentale, obiettivo specifico, esercitazioni parallele	parallele	6.1	fatto
+dispensa p. 10	paragrafo	riscaldamento, fase centrale, defaticamento	Defaticamento	6.1	fatto

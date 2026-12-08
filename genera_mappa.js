@@ -20,7 +20,7 @@ const facciate = require(CONTENUTO);
 const SCALA = facciate.scala || 1;
 const ALTEZZA_PAGINA_MM = 284;
 
-const BRAVE = "/opt/brave-bin/brave";
+const BRAVE = process.env.BRAVE_BIN || "/opt/brave-origin-bin/brave"; // Brave Origin dal 2026-12-04
 const KATEX_DIR = path.join(__dirname, "node_modules/katex/dist");
 const LARGHEZZA_UTILE_MM = 210 - 2 * 8; // A4 meno i margini laterali di @page
 const PX_PER_MM = 96 / 25.4;

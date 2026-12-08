@@ -18,7 +18,7 @@ const CONTENUTO = fs.existsSync(ARGOMENTO) && fs.statSync(ARGOMENTO).isDirectory
   ? path.resolve(ARGOMENTO, "mappa_mentale.js") : path.resolve(ARGOMENTO);
 const facciate = require(CONTENUTO);
 
-const BRAVE = "/opt/brave-bin/brave";
+const BRAVE = process.env.BRAVE_BIN || "/opt/brave-origin-bin/brave"; // Brave Origin dal 2026-12-04
 const KATEX_DIR = path.join(__dirname, "node_modules/katex/dist");
 const MARGINE_MM = 6;
 const LARGHEZZA_MM = 297 - 2 * MARGINE_MM;
