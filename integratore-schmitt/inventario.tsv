@@ -1,0 +1,90 @@
+fonte	tipo	contenuto	parola_chiave	sezione	stato
+libro p. 255	definizione	integratore: uscita proporzionale all'area sottesa dall'ingresso da un istante iniziale	area	1	fatto
+libro p. 255	figura	fig. 24 integratore invertente non limitato	non limitato	1	fatto
+libro p. 255	formula	6.25 vo(t) = -1/(RC) integrale vi dt, condensatore inizialmente scarico	scarico	1	fatto
+libro p. 255	dimostrazione	G = -Z2/Z1, Z2 = 1/(sC), 6.26 G(s) = -1/(sRC), Vo = -Vi/(sRC), dividere per s = integrare	dividere per s	1	fatto
+libro p. 256	formula	6.27 ingresso continuo Vi: rampa vo = -Vi t/(RC)	rampa	1	fatto
+libro p. 256	concetto	corrente costante Vi/R attraversa tutta C per il CCV	corrente costante	1	fatto
+libro p. 256	concetto	onda quadra in ingresso -> onda triangolare in uscita	triangolare	1	fatto
+libro p. 256	concetto	massa virtuale: tensione sul condensatore = uscita; carica iniziale Vc presente anche in uscita	già carico	1	fatto
+libro p. 256	concetto	inconveniente: valor medio, correnti di polarizzazione e offset caricano C e saturano l'uscita	saturazione	1	fatto
+libro p. 256	formula	6.28 G(jw) = -1/(jwRC): guadagno infinito per w = 0	infinito	1	fatto
+libro p. 256	concetto	argomento 90 gradi: sinusoide ritardata di un quarto di periodo, coseno -> seno	quarto di periodo	1	fatto
+libro p. 256	concetto	integratore limitato: Rp in parallelo a C, in continua guadagno -Rp/R	R_p	2	fatto
+libro p. 257	figura	fig. 25 integratore invertente limitato	limitato	2	fatto
+libro p. 257	formula	6.29 G(jw) = -(Rp/R) 1/(1+jwRpC)	1+j\omega R_PC	2	fatto
+libro p. 257	figura	fig. 26 Bode modulo e fase dei due integratori	Bode	2	fatto
+libro p. 257	concetto	non limitato: polo nell'origine, -20 dB/dec, fase costante +90 gradi	polo nell'origine	2	fatto
+libro p. 257	concetto	limitato: polo in wp = 1/(RpC), passa basso del 1 ordine	passa basso	2	fatto
+libro p. 257	formula	6.30 wt = 1/(RpC); ft = 1/(2 pi Rp C); quota 20 log Rp/R	pulsazione di taglio	2	fatto
+libro p. 257	concetto	fase da +180 a +90 gradi in due decadi centrate sul taglio	due decadi	2	fatto
+libro p. 258	concetto	i due coincidono per w > 10 wt (limite di 6.29 per w -> inf dà 6.28); spettro sopra 10 wt	10\omega_t	2	fatto
+libro p. 258	concetto	usi dell'integratore: calcolo analogico, quadra -> triangolare	calcolo analogico	2	fatto
+libro p. 258	esempio	esempio 11: quadra 10 kHz 2 Vpp, guadagno 5,6 in continua: R 10k, Rp 56k, ft 500 Hz, C 5,7 nF, Vop 0,44 V	5,7 nF	3	fatto
+libro p. 258	figura	fig. 27 circuito e forme d'onda dell'esempio 11	esempio 11	3	fatto
+libro p. 258	errore	esempio 11: risultato scritto 0,44 mV, giusto 0,44 V (lo mostra anche la figura 27B)	0,44 mV	3	fatto
+libro p. 259	definizione	derivatore: uscita proporzionale alla derivata dell'ingresso	derivata	4	fatto
+libro p. 259	concetto	derivata = pendenza; uscita proporzionale alla velocità di variazione; rampa -> costante; triangolare -> quadra	pendenza	4	fatto
+libro p. 259	figura	fig. 28 derivatore invertente non limitato	derivatore invertente	4	fatto
+libro p. 259	formula	6.31 vo = -RC dvi/dt	dv_i	4	fatto
+libro p. 259	dimostrazione	6.32 G(s) = -sRC, 6.33 Vo = -RCsVi, moltiplicare per s = derivare	moltiplicare per s	4	fatto
+libro p. 259	formula	6.34 G(jw) = -jwRC, guadagno cresce con la frequenza	cresce	4	fatto
+libro p. 260	concetto	non limitato: guadagno infinito ad alta frequenza, sensibile a rumore e disturbi	rumore	5	fatto
+libro p. 260	figura	fig. 29 derivatore limitato con Rs in serie a C; ad alta frequenza guadagno -R/Rs	R_S	5	fatto
+libro p. 260	formula	6.35 G(jw) = -jwRC/(1+jwRsC)	R_SC	5	fatto
+libro p. 260	concetto	non limitato: zero nell'origine, +20 dB/dec, fase -90 gradi	zero nell'origine	5	fatto
+libro p. 260	concetto	limitato: zero nell'origine e polo in 1/(RsC), passa alto del 1 ordine	passa alto	5	fatto
+libro p. 260	formula	6.36 wt = 1/(RsC); fase da -90 a -180 gradi in due decadi	−180°	5	fatto
+libro p. 260	concetto	coincidono per w < wt/10; spettro sotto wt/10	/10	5	fatto
+libro p. 261	figura	fig. 30 Bode del derivatore non limitato e limitato, quota 20 log R/Rs	20\log	5	fatto
+libro p. 261	concetto	usi del derivatore: calcolo analogico; conversione di forme d'onda	usi	5	fatto
+libro p. 261	errore	tra gli usi del derivatore il libro ripete "rettangolari in triangolari": il derivatore fa triangolari -> rettangolari	rettangolari	5	fatto
+libro p. 261	figura	fig. 31 derivazione e integrazione dei segnali di prova: quadra -> impulsi, sinusoide -> cosinusoide	impulsi	6	fatto
+libro p. 262	esempio	esempio 12: derivatore limitato Rs 22k C 1,5 nF R 47k: ft 4,8 kHz, limite 480 Hz; triangolare 2 Vp 50 Hz: 400 V/s, uscita -28/+28 mV; sinusoide 0,7 Veff 300 Hz: 93 mVeff in ritardo di 90; guadagno alto -2,1	4,8 kHz	7	fatto
+libro p. 262	figura	fig. 32 circuito e forme d'onda dell'esempio 12	esempio 12	7	fatto
+libro p. 263	concetto	circuiti non lineari: anello aperto o retroazione positiva, uscita solo ±Vsat, niente cortocircuito virtuale	retroazione positiva	8	fatto
+libro p. 263	definizione	comparatore: livello ALTO o BASSO dal confronto tra ingresso e soglie	comparatore	8	fatto
+libro p. 263	figura	fig. 33 comparatore a singola soglia e caratteristica: vd > 0 -> +Vsat, vd < 0 -> -Vsat	singola soglia	8	fatto
+libro p. 263	concetto	VREF su un ingresso: dice se l'ingresso ha superato il riferimento	V_{REF}	8	fatto
+libro p. 263	figura	fig. 34 modi per VREF: generatore, partitore, potenziometro, Zener, integrati, altra tensione variabile	Zener	8	fatto
+libro p. 264	concetto	il comparatore squadra un segnale con fronti poco ripidi	squadra	8	fatto
+libro p. 264	esempio	esempio 13: soglia 3 V con ±12 V, R1 10k R2 30k; potenziometro per 3-5 V: Rpot 11,5k, commerciale 10k	R_{pot}	9	fatto
+libro p. 264	figura	fig. 35 circuito, sinusoide e uscita dell'esempio 13	esempio 13	9	fatto
+libro p. 265	concetto	limiti degli op-amp come comparatori: corrente d'uscita bassa (serve buffer), slew rate lento, livelli = saturazione	buffer	10	fatto
+libro p. 265	concetto	comparatori integrati: lavorano in saturazione, non usabili in lineare	integrati	10	fatto
+libro p. 265	figura	fig. 36 LM339: struttura interna open collector e pin-out	LM339	10	fatto
+libro p. 265	valori	LM339: Vcc <= 18 V duale, <= 36 V singola; Rpu 200-2000 ohm; Isink 16 mA; pull-up per adattare la famiglia logica	pull-up	10	fatto
+libro p. 265	definizione	comparatore a finestra: ingresso compreso tra VTL e VTH	finestra	11	fatto
+libro p. 266	figura	fig. 37 comparatore a finestra con LM339 e caratteristica	WIRED-AND	11	fatto
+libro p. 266	concetto	uscite collegate a un pull-up = WIRED-AND; ALTA (5 V) solo se VTL < vi < VTH, altrimenti BASSA VCEsat 0,2 V	0,2	11	fatto
+libro p. 266	esempio	esempio 14: VTL 2 V, VTH 4 V, Vcc 12 V, TTL: R2 = R4 = 10k, R1 50k, R3 20k, pull-up a 5 V	esempio 14	11	fatto
+libro p. 267	concetto	difetti del comparatore a una soglia: tempi di transizione dipendono dalla velocità dell'ingresso; disturbi -> commutazioni multiple	commutazioni multiple	12	fatto
+libro p. 267	figura	fig. 38 difetti dei comparatori a una soglia	tempi di transizione	12	fatto
+libro p. 267	definizione	comparatore con isteresi = trigger di Schmitt, reazione positiva con partitore verso +	isteresi	12	fatto
+libro p. 267	concetto	due soglie VT+ e VT-: commuta alla superiore salendo, torna solo alla inferiore	soglia superiore	12	fatto
+libro p. 268	figura	fig. 39 caratteristica e andamento nel tempo con disturbo	disturbo	12	fatto
+libro p. 268	formula	isteresi VH = VT+ - VT-; nessuna commutazione multipla se il disturbo è minore dell'isteresi	V_H	12	fatto
+libro p. 268	concetto	tempi di commutazione non dipendono dalla velocità del segnale; 4 tipi: invertente/non invertente, simmetriche/non	simmetriche	12	fatto
+libro p. 268	figura	fig. 40 Schmitt invertente a soglie simmetriche e caratteristica	soglie simmetriche	13	fatto
+libro p. 268	formula	6.37 VT+ = Vsat R1/(R1+R2)	R_1+R_2	13	fatto
+libro p. 269	concetto	funzionamento: vi sale fino a VT+, zona lineare, vd negativa, uscita a -Vsat	zona lineare	13	fatto
+libro p. 269	formula	6.38 VT- = -Vsat R1/(R1+R2); 6.39 VH = 2 Vsat R1/(R1+R2)	2V_{sat}	13	fatto
+libro p. 269	concetto	tempi di commutazione dipendono solo dall'op-amp	caratteristiche dell'operazionale	13	fatto
+libro p. 269	figura	fig. 41 Schmitt invertente a soglie non simmetriche, caratteristica, partitore per VR	non simmetriche	14	fatto
+libro p. 270	formula	6.40 soglie con VR; 6.41 VTM = VR R2/(R1+R2); VH come 6.39	V_{TM}	14	fatto
+libro p. 270	concetto	R1 << R2: isteresi piccola e VTM circa VR	R_1\ll R_2	14	fatto
+libro p. 270	formula	6.42 VR = Vcc R1''/(R1'+R1''), 6.43 R1 = R1' // R1'' (Thévenin)	Thévenin	14	fatto
+libro p. 270	esempio	esempio 15: ±12 V rail to rail, R1' 10k, R1'' 2,7k, R2 27k: VR 2,5 V, R1 2,1k, VTM 2,3 V, VH 1,7 V, VT- 1,45 V, VT+ 3,15 V	rail to rail	15	fatto
+libro p. 271	figura	fig. 42 caratteristica dell'esempio 15	esempio 15	15	fatto
+libro p. 271	figura	fig. 43 Schmitt non invertente a soglie simmetriche	non invertente	16	fatto
+libro p. 271	formula	6.44 VT- = -Vsat R1/R2, VT+ = +Vsat R1/R2; 6.45 VH = 2 Vsat R1/R2	R_1/R_2	16	fatto
+libro p. 271	dimostrazione	sovrapposizione v+ = vi R2/(R1+R2) + vo R1/(R1+R2), soglia = vi che annulla v+	sovrapposizione	16	fatto
+quaderno 2026-11-23 pp. 1-2	formula	VT+ = Vsat R1/R2, VT- = -Vsat R1/R2, VH = VT+ - VT- = 2 Vsat R1/R2 (sono le formule del non invertente)	23/11	16	fatto
+libro p. 272	figura	fig. 44 Schmitt non invertente a soglie non simmetriche, VR sul -	soglie non simmetriche	17	fatto
+libro p. 272	formula	6.46 VTM = VR (1 + R1/R2); VH invariata (6.45)	1+\frac{R_1}{R_2}	17	fatto
+libro p. 272	esempio	esempio 16: interruttore crepuscolare, soglia 3 V, disturbi 0,3 Vpp, ±15 V: R1/R2 = 0,01, R2 100k, R1 1k, VR 2,97 V circa 3, RA 10k, RB 40k	crepuscolare	17	fatto
+libro p. 272	figura	fig. 45 circuito e caratteristica dell'esempio 16	esempio 16	17	fatto
+libro p. 273	figura	fig. 46 limitatore a una soglia: invertente con Zener e diodo in parallelo a R2	limitatore a una soglia	18	fatto
+libro p. 273	formula	6.47 vo = -vi R2/R1 se vo < VZ + VF; 6.48 Vo = VZ + VF se vo > VZ + VF; VF circa 0,7 V	V_Z+V_F	18	fatto
+libro p. 273	figura	fig. 47 limitatore a due soglie con due Zener	due soglie	18	fatto
+libro p. 273	concetto	limiti: diodi entrano in conduzione gradualmente, livelli legati a Zener e VF, non adatti a piccoli segnali	piccola ampiezza	18	fatto

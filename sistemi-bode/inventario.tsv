@@ -1,0 +1,100 @@
+fonte	tipo	contenuto	parola_chiave	sezione	stato
+libro p. 520	introduzione	Per cominciare: telecomunicazioni, presa di casa, sistemi di controllo	presa di casa	0	fatto
+libro p. 520	definizione	sinusoide generata dal punto P sulla circonferenza unitaria, ciclo	ciclo	1	fatto
+libro p. 520	definizione	v(t) funzione del tempo	funzione del tempo	1	fatto
+libro p. 520	definizione	ampiezza A valore di picco	valore di picco	1	fatto
+libro p. 520	definizione	frequenza f in Hz = 1/T	hertz	1	fatto
+libro p. 520	definizione	fase φ anticipo rispetto a t=0, figura con φ/ω	anticipo	1	fatto
+libro p. 520	definizione	periodo T in secondi	periodo	1	fatto
+libro p. 521	esempio	esempio 1: T1 = 1 s → f1 = 1 Hz; T2 = 0,5 s → f2 = 2 Hz	T2 = 0,5	1	fatto
+libro p. 521	formula	v(t) = A sen(2πft+φ) = A sen(ωt+φ); pulsazione ω rad/s; ω = 2πf, f = ω/2π	pulsazione	1	fatto
+libro p. 528	concetto	in un circuito lineare la frequenza è ridondante	ridondante	2	fatto
+libro p. 528	concetto	ampiezza = lunghezza del vettore, sfasamento = fase	sfasamento	2	fatto
+libro p. 528	figura	piano di Gauss con Re e Im	piano di Gauss	2	fatto
+libro p. 529	definizione	coordinate cartesiane Re(V), Im(V) e polari |V|, ∠V	coordinate polari	2	fatto
+libro p. 529	formula	Re = |V|cosφ, Im = |V|senφ, |V| = √(Re²+Im²), ∠V = arctg(Im/Re)	\sqrt{\text{Re}^2	2	fatto
+libro p. 529	formula	V = Re + jIm = |V|(cosφ + j senφ), forma trigonometrica	forma trigonometrica	2	fatto
+libro p. 530	esempio	esempio 1: dimostrazione della somma di sinusoidi	dimostrazione della somma	2	fatto
+libro p. 530	esempio	esempio 2: v1 = 10sen(2t+π/4) + v2 = 10sen(2t+π/6) → 19,83 sen(2t+0,654)	19,83	2	fatto
+libro p. 530	valori	esempio 2: Re1 = Im1 = 7,07; Re2 = 8,66; Im2 = 5; Re 15,73; Im 12,07; 247,43+145,68; arctg 0,767	247,43	2	fatto
+libro p. 531	regola	prodotto: moduli moltiplicati, fasi sommate; rapporto: moduli divisi, fasi sottratte	sottraggono	2	fatto
+libro p. 531	esempio	esempio 3: dimostrazione del prodotto con formule di addizione	formule di addizione	2	fatto
+Borghi	concetto	numeri complessi tipo di numero più generale	più generale	3	fatto
+Borghi	formula	C = a+jb, modulo √(a²+b²), φ = arctg b/a, visione vettoriale	visione vettoriale	3	fatto
+Borghi	concetto	componenti A (fase 0) e B (fase π/2)	componenti	3	fatto
+Borghi	formula	C = Ccosφ + jCsenφ = Ce^{jφ}, versore	versore	3	fatto
+Borghi	concetto	vettore rotante φ(t), ω = dφ/dt, proiezione b = C sen ωt, ωT = 2π	proiezione	3	fatto
+Borghi	concetto	rotazione oraria ω' = −ω, opposizione di fase	orario	3	fatto
+Borghi	riassunto	Ce^{jωt} ↔ sinusoide ampiezza C, f = ω/2π	Riassumendo	3	fatto
+Borghi	formula	s = a + jω, e^{st} = e^{at} e^{jωt}; frequenza complessa e armonica; modello esponenziale	modello esponenziale	3	fatto
+Borghi	figura	casi di s: pura, opposizione, divergente, smorzata, esponenziale crescente (non armonico) e decrescente, costante	sinusoide smorzata	3	fatto
+Borghi	casi	esponenziale crescente non armonico	non armonico	3	fatto
+libro p. 543	concetto	regime sinusoidale: fU = fI, AU e φU diversi, analisi vettoriale	analisi vettoriale	4	fatto
+libro p. 544	formula	f.d.t. G(jω) = VU/VI, vettore, dipende dalla pulsazione; VU = VI·G	funzione di trasferimento	4	fatto
+libro p. 544	concetto	modello matematico nel blocco; sistemi meccanici, termici, idraulici	idraulici	4	fatto
+libro p. 544	formula	impedenze R, 1/jωC, jωL	impedenze	4	fatto
+libro p. 545	formula	RC partitore G = 1/(1+jωRC)	partitore	4	fatto
+libro p. 545	dimostrazione	|VU| = |VI||G|, ∠VU = ∠VI + ∠G dalla regola del prodotto	regola del prodotto	4	fatto
+libro p. 546	esempio	esempio 1: vi = 10 sen 2t, C = 0,5 mF, R = 1 kΩ, G(j2) = 1/(1+j1), 0,707, −45°, vU = 7,07 sen(2t−π/4)	7,07	4	fatto
+libro p. 547	definizione	risposta in frequenza 0 < ω < ∞; Bode e Nyquist	Nyquist	4	fatto
+libro p. 547	esempio	amplificatore: modulo = amplificazione, cala a basse e alte frequenze	amplificazione	4	fatto
+libro p. 556	introduzione	Per cominciare: impianto Hi-Fi	Hi-Fi	0	fatto
+libro p. 556	concetto	basi teoriche: modulo e fase in funzione di ω, regole grafiche	regole grafiche	5	fatto
+libro p. 556	definizione	scala semilogaritmica: ordinata lineare, ascissa logaritmica	semilogaritmica	5	fatto
+libro p. 557	formula	dB = 20 log10 |G|; 10 → 20 dB	decibel	5	fatto
+libro p. 557	concetto	decadi 10^0…10^4, log 0,1,2,3; suddivisioni 2…9	decade	5	fatto
+libro p. 557	concetto	niente frequenze negative, ω = 0 a −∞	frequenze negative	5	fatto
+libro p. 557	regola	sommabilità: log prodotto = somma; log 1/m = −log m	Sommabilità	5	fatto
+libro p. 558	formula	tre funzioni elementari 20log|K|, 20log|jω|, 20log|1+jωT|	funzioni elementari	5	fatto
+libro p. 558	formula	f.d.t. generalizzata con g poli nulli, m costanti T, n−g costanti τ, espansione in dB	generalizzata	5	fatto
+libro p. 558	figura	caso K: retta orizzontale, K = 100 → 40 dB	retta orizzontale	6	fatto
+libro p. 559	figura	caso jω: retta per 0 dB a ω=1, 20 dB/dec; tabella dei punti	20 dB per decade	6	fatto
+libro p. 559	figura	caso 1+jωT: spezzata, pulsazione d'angolo 1/T	pulsazione d'angolo	6	fatto
+libro p. 560	dimostrazione	T = 0,1: 3 dB a 1/T, 20 a 10/T, 40 a 100/T, 0 a 0,1/T e 0,01/T	Dimostrazione con	6	fatto
+libro p. 560	concetto	errore massimo alla pulsazione d'angolo; curva reale tende asintoticamente; diagrammi approssimati	errore massimo	6	fatto
+libro p. 560	regola	1.2 regole: K, T, τ; K in dB; zero/polo = reciproco cambiato di segno (valore assoluto)	reciproco	7	fatto
+libro p. 560	regola	cerchietti = zeri, crocette = poli	cerchietto	7	fatto
+libro p. 561	regola	denominatore speculare; pendenze +1/−1/+2/−2; somma	speculare	7	fatto
+libro p. 561	esempio	esempio 1 modulo: 100(1+jω10⁻¹)/(1+jω), 40 dB, z = 10, p = 1	Esempio 1:	7	fatto
+libro p. 561	regola	tracciamento veloce del modulo	Tracciamento veloce	7	fatto
+libro p. 562	esempio	esempio 2 modulo: 10(1+jω)/((1+jω10⁻¹)²(1+jω10⁻²)), polo doppio	doppio	7	fatto
+libro p. 562	regola	poli/zeri nulli: retta ±20 dB/dec per 20log|K| a ω=1, tratteggiata fino all'asse	tratteggiata	8	fatto
+libro p. 563	esempio	esempio 3 modulo con polo nullo, z = 1 e 10, p = 0,1	Esempio 3:	8	fatto
+libro p. 563	concetto	casi concreti: scala, 4 decadi, squadre	squadre	8	fatto
+libro p. 564	esempio	esempio 4 modulo 5jω(1+25jω)(1+0,5jω)/(1+100jω), 14 dB, z 0,04 e 2, p 0,01	Esempio 4:	8	fatto
+quaderno 29/9	formula	RC G(s) = 1/(1+τs), |G| = 1/√(1+ω²R²C²), dB = −10log(1+ω²R²C²)	RC nel quaderno	9	fatto
+quaderno 29/9	nota	log/dB per sommare invece di moltiplicare	sommare invece di moltiplicare	5	fatto
+quaderno 29/9	esercizio	100(10+s)/((1+s)(100+s)): K = 10, errore quota 100	29/9:	9	fatto
+quaderno 1/10	esercizio	a) 100/(10+s)²	1/10 a)	9	fatto
+quaderno 1/10	esercizio	b) 100(10+s)/(s(100+s))	1/10 b)	9	fatto
+quaderno 1/10	esercizio	c) 1000s(10+s)/((1+s)(100+s)) con s e con s²	1/10 c)	9	fatto
+quaderno 1/10	esercizio	d) 100(1+s)/(s²+6s+25), ωn = 5, ξ = 0,6	1/10 d)	13	fatto
+quaderno 1/10	esercizio	e) 10(10+s)/(s²(1+s)(100+s))	1/10 e)	9	fatto
+libro p. 578	introduzione	Per cominciare: due atleti, sintetizzatori, motori in corrente alternata	sintetizzatori	10	fatto
+libro p. 578	concetto	fase in scala semilogaritmica, gradi lineari; sommabilità delle fasi	gradi in scala lineare	10	fatto
+libro p. 579	dimostrazione	fase della f.d.t. generalizzata come somma/differenza	Fase della f.d.t. generalizzata	10	fatto
+libro p. 579	caso	∠K fase nulla, costante ininfluente; ∠jω = 90° solo parte immaginaria	fase nulla	10	fatto
+libro p. 580	caso	∠(1+jωT): tre sezioni, 0 fino a 0,1/T, 45°/dec, 90° da 10/T	tre tratti	10	fatto
+libro p. 580	dimostrazione	1/T → 45°, 10/T e 100/T ≈ 90°, 0,1/T e 0,01/T ≈ 0°, parti trascurabili	trascurabile	10	fatto
+libro p. 580	concetto	curva reale coincide solo a 1/T e le si avvicina presto	avvicina molto presto	10	fatto
+libro p. 581	regola	2.2 regole: z = |−1/T|, p = |−1/τ|, cerchi e crocette, denominatore negativo, somma	par. 2.2	11	fatto
+libro p. 581	esempio	esempio 1 fase: 0 → −45 a 1 → orizzontale → 0 a 100	torna a 0°	11	fatto
+libro p. 582	regola	tracciamento veloce: parte da 0°, cambi di pendenza relativi	relativi	11	fatto
+libro p. 582	esempio	esempio 2 fase, punti 1-4 e tratti A-D	tratto A	11	fatto
+libro p. 583	regola	zero nullo +90°, polo nullo −90°	polo nullo	11	fatto
+libro p. 583	esempio	esempio 3 fase jω/((1+jω10⁻¹)(1+jω10⁻²))	−90°/dec (−45° a 100)	11	fatto
+libro p. 583	concetto	casi concreti fase: scala frequenze e fasi, squadre	senza tagliarne pezzi	11	fatto
+libro p. 584	esempio	esempio 4 fase 1/((1+jω10²)(1+jω3,33)), p 0,01 e 0,3, −180 da 3	−180° da 3	11	fatto
+libro p. 584	concetto	diagramma nella regione ω < 1 e fasi negative	fasi negative	11	fatto
+quaderno 29/10	formula	RC ∠G = 0 − arctg ωRC, −90/−45/0	Fase del circuito RC	12	fatto
+quaderno 29/10	esercizio	100(s+1)/(s(s+10)) non svolto	29/10 A)	12	fatto
+quaderno 29/10	esercizio	s(100+s)/((1+s)(1000+s)) non svolto	29/10 B)	12	fatto
+libro p. 584	concetto	2.3 secondo ordine: ξ < 1 picchi di risonanza a ωn	picco di risonanza	13	fatto
+libro p. 584	figura	polo doppio ωn = 1, curve per vari ξ	ωn=1	13	fatto
+libro p. 585	figura	fase approssimata ξ = 1 da 0 a −180 tra 0,1 e 10, varianti ξ < 1	approssimata	13	fatto
+libro p. 585	concetto	al diminuire di ξ picchi crescenti (∞ per ξ→0), fase si squadra, discontinuità in ωn	discontinuità	13	fatto
+libro p. 585	errore	asse della fase etichettato |G|dB	svista	17	fatto
+libro p. 585	concetto	2.4 curve smussate trasformate in spezzate; regole 20 dB/dec e ±45°/dec	smussato	14	fatto
+libro p. 586	concetto	super-approssimati: pendenze verticali, salto ±90° alla radice, analisi qualitative	ampiamente qualitative	14	fatto
+libro p. 586	esempio	esempio 5: (1+0,001s)/(1+0,1s), T 0,001, τ 0,1, z 1000, p 10, approssimazione normale	Esempio 5:	14	fatto
+libro p. 586	esempio	esempio 6: super-approssimato	Esempio 6	14	fatto

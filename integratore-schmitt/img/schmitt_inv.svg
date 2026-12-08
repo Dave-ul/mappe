@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 195" font-family="serif" font-size="15" font-style="italic">
+<g fill="none" stroke="#000" stroke-width="2">
+<path d="M150 55 V135 L220 95 Z"/>
+<path d="M15.0 75.0 L150.0 75.0"/>
+<path d="M220.0 95.0 L290.0 95.0"/>
+<path d="M150.0 115.0 L110.0 115.0"/>
+<path d="M110.0 115.0 L110.0 150.0"/>
+<path d="M110.0 150.0 L165.0 150.0"/>
+<path d="M165.0 150 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 6"/>
+<path d="M195.0 150.0 L250.0 150.0"/>
+<path d="M250.0 150.0 L250.0 95.0"/>
+<path d="M80.0 115.0 L80.0 130.0"/>
+<path d="M80 130.0 l6 5 l-12 5 l12 5 l-12 5 l12 5 l-6 5"/>
+<path d="M80.0 160.0 L80.0 175.0"/>
+<path d="M80.0 115.0 L110.0 115.0"/>
+<path d="M70 175 H90 M74 180 H86 M78 185 H82"/>
+</g>
+<text x="156" y="80" font-style="normal">−</text><text x="155" y="120" font-style="normal">+</text>
+<text x="2" y="67" fill="#000">v<tspan font-size="11" dy="4">i</tspan></text>
+<text x="262" y="87" fill="#000">v<tspan font-size="11" dy="4">o</tspan></text>
+<circle cx="250" cy="95" r="3" fill="#000"/>
+<circle cx="110" cy="115" r="3" fill="#000"/>
+<text x="172" y="140" fill="#000">R<tspan font-size="11" dy="4">2</tspan></text>
+<text x="88" y="165" fill="#000">R<tspan font-size="11" dy="4">1</tspan></text>
+</svg>

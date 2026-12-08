@@ -237,6 +237,12 @@ module.exports = {
         "generatore tra i due ingressi: quadra 125 mV di picco su ogni morsetto, differenza 250 mV",
         "$V_{out}=20\\cdot0{,}25=5$ V (il multimetro segna 4,999 V)",
       ] },
+      { t: "box", tipo: "passi", titolo: "Laboratorio 26/11: $R_i=1$ kΩ, $R_f=22$ kΩ", righe: [
+        "montato con le due $R_i$ in ingresso e $R_f$ in retroazione e verso massa",
+        "$G_{teorica}=\\frac{R_f}{R_i}=\\frac{22\\text{ k}\\Omega}{1\\text{ k}\\Omega}=22$",
+        "$G_{reale}=\\frac{V_o}{V_i}=\\frac{2{,}9\\text{ V}}{0{,}125\\text{ V}}=23{,}2$",
+        "scarto $\\frac{23{,}2-22}{22}\\approx5{,}5\\%$: tolleranza delle resistenze e lettura delle ampiezze sull'oscilloscopio",
+      ] },
     ] },
 
     { t: "sez", testo: "14 · Condizionare il sensore di temperatura LM35" },
@@ -300,6 +306,6 @@ module.exports = {
     ] },
 
     { t: "sez", testo: "17 · Correzioni agli appunti" },
-    { t: "p", testo: "• <b>Inseguitore</b>: c'è scritto \"per $R_L=400$ Ω\", ma i dati e il conto usano <b>100 Ω</b>. E con 100 Ω servirebbero 50 mA, più dei 25 mA che il µA741 riesce a dare: l'uscita non arriva a 5 V.<br>• <b>Non invertente, misure</b>: con $R_i=1{,}2$ kΩ e $R_f=3{,}5$ kΩ il guadagno teorico è $1+\\frac{3{,}5}{1{,}2}\\approx3{,}92$, non 3,75.<br>• <b>LM35</b>: con $R_f=15$ kΩ (E12) il guadagno è 9,33, non 10: $V_{in,max}\\approx1{,}48$ V e $T_{max}\\approx148$ °C. I valori 1,38 V e 138 °C valgono solo con $R_f=16{,}2$ kΩ. E $T_{max}$ si trova <b>dividendo</b> per 10 mV/°C, non moltiplicando.<br>• <b>Comparatore</b>: \"$\\pm V_{sat}\\cong\\pm V_{CC}\\pm1$ V\" va letto come $|V_{sat}|\\approx V_{CC}-1$ V: la saturazione è sempre <b>più piccola</b> dell'alimentazione." },
+    { t: "p", testo: "• <b>Inseguitore</b>: c'è scritto \"per $R_L=400$ Ω\", ma i dati e il conto usano <b>100 Ω</b>. E con 100 Ω servirebbero 50 mA, più dei 25 mA che il µA741 riesce a dare: l'uscita non arriva a 5 V.<br>• <b>Non invertente, misure</b>: con $R_i=1{,}2$ kΩ e $R_f=3{,}5$ kΩ il guadagno teorico è $1+\\frac{3{,}5}{1{,}2}\\approx3{,}92$, non 3,75.<br>• <b>LM35</b>: con $R_f=15$ kΩ (E12) il guadagno è 9,33, non 10: $V_{in,max}\\approx1{,}48$ V e $T_{max}\\approx148$ °C. I valori 1,38 V e 138 °C valgono solo con $R_f=16{,}2$ kΩ. E $T_{max}$ si trova <b>dividendo</b> per 10 mV/°C, non moltiplicando.<br>• <b>Differenziale, 26/11</b>: nel quaderno $G_{reale}=\\frac{2{,}9}{9{,}125}$, ma il risultato 23,2 torna solo con $V_i=0{,}125$ V: il «9» è uno «0» scritto male. Nello schema i morsetti chiamati $v_+$ e $v_-$ sono quelli del generatore: $v_+$ entra nell'ingresso <b>invertente</b> dell'operazionale e $v_-$ in quello non invertente.<br>• <b>Comparatore</b>: \"$\\pm V_{sat}\\cong\\pm V_{CC}\\pm1$ V\" va letto come $|V_{sat}|\\approx V_{CC}-1$ V: la saturazione è sempre <b>più piccola</b> dell'alimentazione." },
   ],
 };

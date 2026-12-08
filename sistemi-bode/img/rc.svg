@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140" font-family="serif" font-size="13">
+<g fill="none" stroke="#000" stroke-width="2">
+<path d="M40 30 H100"/><path d="M100 30 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 6"/><path d="M130 30 H230"/><path d="M180 30 V66 M180 79 V115"/><path d="M166 66 H194 M166 79 H194" stroke-width="2.6"/><path d="M40 115 H230"/><circle cx="40" cy="30" r="3"/><circle cx="40" cy="115" r="3"/><circle cx="230" cy="30" r="3"/><circle cx="230" cy="115" r="3"/></g>
+<text x="115.0" y="18.0" text-anchor="middle" fill="#000" font-style="italic" font-size="13">R</text>
+<text x="205.0" y="77.0" text-anchor="start" fill="#000" font-style="italic" font-size="13">C</text>
+<text x="30.0" y="78.0" text-anchor="end" fill="#000" font-style="italic" font-size="15">vᵢ</text>
+<text x="242.0" y="78.0" text-anchor="start" fill="#000" font-style="italic" font-size="15">v<tspan font-size="10" dy="4">U</tspan></text>
+<text x="30.0" y="62.0" text-anchor="end" fill="#000" font-style="normal" font-size="13">+</text>
+<text x="242.0" y="62.0" text-anchor="start" fill="#000" font-style="normal" font-size="13">+</text>
+</svg>

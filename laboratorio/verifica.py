@@ -103,6 +103,9 @@ ok("es. combinatore Rf = 30k -> 30k, 10k, 15k", (30 / 1, 30 / 3, 30 / 2) == (30,
 ok("es. differenziale slide 1M/470k = 2,13", vicino(1000 / 470, 2.13))
 ok("es. differenziale opposti: 2,13 * 2 Vpp = 4,26 Vpp", vicino(1000 / 470 * 2, 4.26))
 ok("es. Multisim 20k/1k * 250 mV = 5 V", 20 / 1 * 0.25 == 5)
+ok("es. lab 26/11 G teorica 22k/1k = 22", 22 / 1 == 22)
+ok("es. lab 26/11 G reale 2,9/0,125 = 23,2", vicino(2.9 / 0.125, 23.2))
+ok("es. lab 26/11 scarto 5,5%", vicino((23.2 - 22) / 22 * 100, 5.5, 0.1))
 av15 = 1 + 15 / 1.8
 ok("es. LM35 Av con 15k/1,8k = 9,33", vicino(av15, 9.33))
 ok("es. LM35 a 50 °C esce 4,67 V", vicino(0.5 * av15, 4.67))

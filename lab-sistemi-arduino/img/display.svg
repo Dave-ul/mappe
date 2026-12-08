@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" font-family="serif" font-size="13">
+<path d="M48.4 25.0 L101.6 25.0" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<path d="M110.0 33.4 L110.0 86.6" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<path d="M110.0 103.4 L110.0 156.6" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<path d="M48.4 165.0 L101.6 165.0" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<path d="M40.0 103.4 L40.0 156.6" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<path d="M40.0 33.4 L40.0 86.6" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<path d="M48.4 95.0 L101.6 95.0" stroke="#b03030" stroke-width="12" stroke-linecap="round"/>
+<text x="75.0" y="19.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">a</text>
+<text x="124.0" y="64.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">b</text>
+<text x="124.0" y="134.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">c</text>
+<text x="75.0" y="191.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">d</text>
+<text x="26.0" y="134.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">e</text>
+<text x="26.0" y="64.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">f</text>
+<text x="75.0" y="89.0" text-anchor="middle" fill="#000" font-size="14" font-style="italic">g</text>
+<circle cx="126" cy="169" r="5" fill="#b03030"/><text x="140.0" y="173.0" text-anchor="middle" fill="#000" font-size="12" font-style="normal">dp</text>
+<text x="240.0" y="20.0" text-anchor="middle" fill="#000" font-size="12" font-style="normal">catodo comune</text>
+<path d="M180.0 40.0 L180.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M172 70 L188 70 L180 84 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M172.0 84.0 L188.0 84.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M180.0 84.0 L180.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="180.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">a</text>
+<path d="M220.0 40.0 L220.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M212 70 L228 70 L220 84 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M212.0 84.0 L228.0 84.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M220.0 84.0 L220.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="220.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">b</text>
+<path d="M260.0 40.0 L260.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M252 70 L268 70 L260 84 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M252.0 84.0 L268.0 84.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M260.0 84.0 L260.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="260.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">c</text>
+<path d="M300.0 40.0 L300.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M292 70 L308 70 L300 84 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M292.0 84.0 L308.0 84.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M300.0 84.0 L300.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="300.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">…</text>
+<path d="M180.0 110.0 L300.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M240.0 110.0 L240.0 130.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="240.0" y="146.0" text-anchor="middle" fill="#000" font-size="11" font-style="normal">comune → GND</text>
+<text x="240.0" y="166.0" text-anchor="middle" fill="#1f5fa8" font-size="11" font-style="normal">segmento acceso = HIGH</text>
+<text x="240.0" y="184.0" text-anchor="middle" fill="#000" font-size="10" font-style="normal">(una R da 220 Ω per segmento)</text>
+<text x="390.0" y="20.0" text-anchor="middle" fill="#000" font-size="12" font-style="normal">anodo comune</text>
+<path d="M330.0 40.0 L330.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M322 84 L338 84 L330 70 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M322.0 70.0 L338.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M330.0 84.0 L330.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="330.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">a</text>
+<path d="M370.0 40.0 L370.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M362 84 L378 84 L370 70 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M362.0 70.0 L378.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M370.0 84.0 L370.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="370.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">b</text>
+<path d="M410.0 40.0 L410.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M402 84 L418 84 L410 70 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M402.0 70.0 L418.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M410.0 84.0 L410.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="410.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">c</text>
+<path d="M450.0 40.0 L450.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M442 84 L458 84 L450 70 Z" fill="none" stroke="#000" stroke-width="1.6"/><path d="M442.0 70.0 L458.0 70.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M450.0 84.0 L450.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="450.0" y="36.0" text-anchor="middle" fill="#000" font-size="11" font-style="italic">…</text>
+<path d="M330.0 110.0 L450.0 110.0" stroke="#000" stroke-width="1.6" fill="none" />
+<path d="M390.0 110.0 L390.0 130.0" stroke="#000" stroke-width="1.6" fill="none" />
+<text x="390.0" y="146.0" text-anchor="middle" fill="#000" font-size="11" font-style="normal">comune → 5 V</text>
+<text x="390.0" y="166.0" text-anchor="middle" fill="#1f5fa8" font-size="11" font-style="normal">segmento acceso = LOW</text>
+<text x="390.0" y="184.0" text-anchor="middle" fill="#000" font-size="10" font-style="normal">(una R da 220 Ω per segmento)</text>
+</svg>
