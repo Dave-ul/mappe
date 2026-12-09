@@ -188,6 +188,9 @@ def spiegazione():
 
 
 def mappa():
+    # Stile unico delle mappe: curva nel blu delle mappe, asintoti neri tratteggiati (niente rosso).
+    global BLU, ROSSO
+    BLU, ROSSO = "#1d4ed8", "#111"
     IMG_MAPPA.mkdir(exist_ok=True)
     pi = math.pi
     mini = dict(larg=170, alt=118, margine=12, testo=15)
@@ -201,6 +204,18 @@ def mappa():
         ("arctan", (-6, 6), (-2.2, 2.2), math.atan, [], [(pi / 2, "π/2")], "y = arctan x"),
         ("tan", (-pi, pi), (-4, 4), lambda x: math.tan(x) if abs(math.cos(x)) > 1e-3 else None,
          [(pi / 2, "π/2")], [], "y = tan x"),
+        # aggiunti il 2026-12-09 per la quarta facciata
+        ("modulo", (-3, 3), (-0.8, 3), abs, [], [], "y = |x|"),
+        ("radice3", (-5, 5), (-2, 2), lambda x: math.copysign(abs(x) ** (1 / 3), x), [], [], "y = ∛x"),
+        ("1x2", (-3, 3), (-0.8, 4), lambda x: 1 / x ** 2 if abs(x) > 1e-9 else None, [], [], "y = 1/x²"),
+        ("expmeno", (-2.2, 3), (-0.8, 5), lambda x: math.exp(-x), [], [(1, "1")], "y = e^(−x)"),
+        ("logmeno", (-0.8, 6), (-2.4, 3), lambda x: -math.log(x) if x > 0 else None, [(1, "1")], [], "y = log_(1/a) x"),
+        ("arcsin", (-1.6, 1.6), (-1.9, 1.9), lambda x: math.asin(x) if abs(x) <= 1 else None,
+         [(-1, "−1"), (1, "1")], [(pi / 2, "π/2")], "y = arcsin x"),
+        ("arccos", (-1.6, 1.6), (-0.5, 3.5), lambda x: math.acos(x) if abs(x) <= 1 else None,
+         [(-1, "−1"), (1, "1")], [(pi, "π")], "y = arccos x"),
+        ("cot", (-0.4, pi + 0.4), (-4, 4), lambda x: math.cos(x) / math.sin(x) if abs(math.sin(x)) > 1e-3 else None,
+         [(pi / 2, "π/2"), (pi, "π")], [], "y = cot x"),
     ]
     for nome, xr, yr, f, xt, yt, _titolo in casi:  # il titolo sta nel riquadro della mappa
         g = Grafico(xr, yr, **mini).assi(xt, yt)
@@ -208,13 +223,16 @@ def mappa():
             g.retta(0, pi / 2).retta(0, -pi / 2)
         if nome == "tan":
             g.verticale(-pi / 2).verticale(pi / 2)
-        g.curva(f, spessore=2.6)
+        if nome == "cot":
+            g.verticale(0.0001).verticale(pi)
+        g.curva(f, colore=BLU, spessore=2.6)
         g.salva(IMG_MAPPA / f"{nome}.svg")
     # seno e coseno insieme
     g = Grafico((-0.6, 2 * pi + 1.2), (-1.6, 1.8), **mini).assi([(pi, "π"), (2 * pi, "2π")], [(1, "1")])
-    g.curva(math.sin, spessore=2.6).curva(math.cos, colore=ROSSO, spessore=2.0)
+    # stile unico: solo nero e blu (prima il coseno era rosso)
+    g.curva(math.sin, colore=BLU, spessore=2.6).curva(math.cos, colore="#111", spessore=2.0)
     g.pezzi.append(g._testo(g.w - 6, 16, "sin", "end", BLU, "700"))
-    g.pezzi.append(g._testo(g.w - 40, 16, "cos", "end", ROSSO, "700"))
+    g.pezzi.append(g._testo(g.w - 40, 16, "cos", "end", "#111", "700"))
     g.salva(IMG_MAPPA / "sincos.svg")
 
 

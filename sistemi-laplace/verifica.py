@@ -40,6 +40,11 @@ ok("L{cos wt}", uguali(lap(sp.cos(w * t)), s / (s**2 + w**2)))
 al = sp.symbols("alpha", real=True)
 ok("Eulero sin", uguali(sp.expand_complex((sp.exp(sp.I * al) - sp.exp(-sp.I * al)) / (2 * sp.I)), sp.sin(al)))
 ok("Eulero cos", uguali(sp.expand_complex((sp.exp(sp.I * al) + sp.exp(-sp.I * al)) / 2), sp.cos(al)))
+# Aggiunte della mappa del 2026-12-09: t^2 (già nel ciclo), e^(kt), e^(±j alpha).
+kk = sp.symbols("k", negative=True)
+ok("L{e^(kt)} = 1/(s-k)", uguali(lap(sp.exp(kk * t)), 1 / (s - kk)))
+ok("Eulero e^(±j alpha) = cos ± j sin", all(uguali(sp.expand_complex(sp.exp(z * sp.I * al)), sp.cos(al) + z * sp.I * sp.sin(al)) for z in (1, -1)))
+
 
 # Teoremi, su funzioni di prova
 f = sp.cos(2 * t) + t

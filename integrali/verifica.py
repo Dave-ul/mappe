@@ -41,6 +41,21 @@ casi = [
  ("x sqrt(x^2+9)", x*sqrt(x**2+9), (x**2+9)**Rational(3,2)/3),
  ("1/(1-x^2)^.5 [0<x<1]", 1/sqrt(1-x**2), asin(x)),
  ("e^x cos e^x", exp(x)*cos(exp(x)), sin(exp(x))),
+ # formule aggiunte alla mappa il 2026-12-09 (composte con f = x^2+1, a = 3)
+ ("k", 7+0*x, 7*x),
+ ("f' a^f [mappa]", 2*x*3**(x**2+1), 3**(x**2+1)/log(3)),
+ ("f'/cos^2 f [mappa, 0<x<1]", 2*x/cos(x**2)**2, tan(x**2)),
+ ("f'/sin^2 f [mappa]", 2*x/sin(x**2+1)**2, -cot(x**2+1)),
+ ("f'/sqrt(1-f^2) [mappa, 0<x<1]", 2*x/sqrt(1-x**4), asin(x**2)),
+ ("f'/sqrt f [mappa]", 2*x/sqrt(x**2+1), 2*sqrt(x**2+1)),
+ ("f'/f^2 [mappa]", 2*x/(x**2+1)**2, -1/(x**2+1)),
+ ("f' e^f [mappa]", 2*x*exp(x**2+1), exp(x**2+1)),
+ ("f' sin f [mappa]", 2*x*sin(x**2+1), -cos(x**2+1)),
+ ("f'/(1+f^2) [mappa]", 2*x/(1+(x**2+1)**2), atan(x**2+1)),
+ ("1/(ax+b) [mappa]", 1/(3*x+2), log(3*x+2)/3),
+ ("1/(x^2+k^2) [mappa, k=3]", 1/(x**2+9), atan(x/3)/3),
+ ("e^x sin x [mappa]", exp(x)*sin(x), exp(x)*(sin(x)-cos(x))/2),
+ ("1/x^2 [mappa]", 1/x**2, -1/x),
 ]
 ok = 0
 for nome, integranda, primitiva in casi:
@@ -63,4 +78,8 @@ print("f =", F.subs(c2, s2), "c1 =", s1, "c2 =", s2)
 # arctan formula with k
 t = symbols('t', real=True)
 print("k-formula:", simplify(diff(atan(t/k)/k, t) - 1/(k**2+t**2)))
-print(f"{ok}/{len(casi)}")
+p_, q_ = symbols('p q')
+quad = expand((x+p_/2)**2 + q_ - p_**2/4 - (x**2+p_*x+q_))
+print("completo il quadrato:", quad)
+ok += quad == 0
+print(f"{ok}/{len(casi)+1}")

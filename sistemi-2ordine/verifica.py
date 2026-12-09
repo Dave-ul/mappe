@@ -39,6 +39,14 @@ Grlc = sp.simplify(Zc / (R + s * L + Zc))
 ok("RLC: G = 1/(s^2LC + sRC + 1)", sp.simplify(Grlc - 1 / (s**2 * L * C + s * R * C + 1)) == 0)
 Gstd = G.subs({K: 1, wn: 1 / sp.sqrt(L * C), xi: R / 2 * sp.sqrt(C / L)})
 ok("RLC: wn = 1/sqrt(LC), xi = R/2 sqrt(C/L), K = 1", sp.simplify(Grlc - Gstd) == 0)
+# Aggiunte della mappa del 2026-12-09: wn^2 = 1/LC e 2 xi wn = R/L; R critica; xi e K dai coefficienti.
+den = sp.Poly(sp.denom(sp.together(Grlc)) / (L * C), s)
+ok("RLC: wn^2 = 1/LC, 2 xi wn = R/L", sp.simplify(den.coeff_monomial(1) - 1 / (L * C)) == 0
+   and sp.simplify(den.coeff_monomial(s) - R / L) == 0)
+ok("RLC: xi = 1 con R = 2 sqrt(L/C)", sp.simplify((R / 2 * sp.sqrt(C / L)).subs(R, 2 * sp.sqrt(L / C)) - 1) == 0)
+a1, a0, b0 = sp.symbols("a1 a0 b0", positive=True)
+w_ = sp.sqrt(a0)
+ok("xi = coeff/(2 wn), K = num/wn^2", sp.simplify(G.subs({wn: w_, xi: a1 / (2 * w_), K: b0 / w_**2}) - b0 / (s**2 + a1 * s + a0)) == 0)
 
 # Risposte all'impulso (K = 1) per antitrasformata
 def impulso(x):

@@ -1,28 +1,27 @@
 # Mappe di studio
 
-Mappe di formule da ricopiare a mano e portare in verifica e all'esame di Stato come strumento compensativo: una sola mappa per argomento, 1 foglio A4 fronte-retro con il testo grande come la scrittura a mano. Criteri (ordinanza d'esame, Linee guida DSA 2011, vademecum DSA del Majorana) e procedura nella skill `mappe-studio`.
+Mappe di formule da ricopiare a mano e portare in verifica e all'esame di Stato come strumento compensativo: una sola mappa per argomento, generata con `genera_albero.js`. Dal 2026-12-09 la forma segue l'informazione: ogni ramo sceglie la sua forma schematica (albero di foglie, riquadro, passi numerati, catena con frecce, linea del tempo, confronto a colonne, tabella, gruppo di parole chiave, mini mappa mentale, immagine) e una mappa ne mescola più d'una. Restano comuni A4 verticale, testo nero e blu, rami numerati in colonne e corpo 12 pt per tutto (tabelle e didascalie comprese); di norma un foglio fronte-retro, al massimo due (4 facciate: `studio-funzione` e `tpsee`), con lo spazio riempito al massimo. Il contenuto sta in `<cartella>/mappa_mentale.js`, le forme sono descritte nell'intestazione di `genera_albero.js` e il controllo dei contenuti è `strumenti/confronta_mentale.js`. Criteri (ordinanza d'esame, Linee guida DSA 2011, vademecum DSA del Majorana) e procedura nella skill `mappe-studio`.
 
 | Cartella | Mappa | Altro |
 |---|---|---|
 | `integrali/` | `~/Documenti/Scuola/Mappe/Mappa_integrali.pdf` | prova, soluzioni e spiegazione |
-| `opamp/` | `~/Documenti/Scuola/Mappe/Mappa_amplificatore_operazionale.pdf` | spiegazione, circuiti in `img/` |
-| `inglese-unit13-15/` | `~/Documenti/Scuola/Mappe/Mappa_inglese_unit13-15.pdf` | Electronics, Unit 13 e 15; spiegazione |
-| `tpsee/` | `~/Documenti/Scuola/Mappe/Mappa_TPSEE.pdf` | TPSEE (motore in c.c., basi, passo-passo, acquisizione), solo appunti Saber; spiegazione, schemi SVG in `img/`, `verifica.py` |
-| `tpsee2/` | `~/Documenti/Scuola/Mappe/Mappa_TPSEE_2.pdf` | secondo foglio TPSEE: encoder e motore in c.c. dinamico (Laplace, schema a blocchi, collaudo), dal libro (foto della classe); schemi SVG in `img/` usati anche dalla spiegazione di `tpsee/`, `verifica.py` |
-| `sistemi-2ordine/` | `~/Documenti/Scuola/Mappe/Mappa_sistemi_secondo_ordine.pdf` | Sistemi Automatici, sistemi del secondo ordine (libro Hoepli Unità H2 + quaderno 5/11 e 12/11); spiegazione unica per l'interrogazione su Moduli G e H (comincia con `sistemi-laplace/spiegazione_g_h1.js`) con gli esercizi del libro, grafici calcolati in `img/`, `verifica.py` |
-| `sistemi-laplace/` | `~/Documenti/Scuola/Mappe/Mappa_sistemi_laplace.pdf` | Sistemi Automatici, primo foglio per l'interrogazione su Moduli G e H: Laplace (G1, G2) e f.d.t. con risposte (H1), dal libro Hoepli; ordinato come il discorso, `verifica.py`. Il secondo foglio è `sistemi-2ordine/` (H2); H3 manca. `spiegazione_g_h1.js` (G1, G2, H1, grafici da `grafici.py` in `img/`) è la prima parte della spiegazione di `sistemi-2ordine/` |
-| `laboratorio/` | `~/Documenti/Scuola/Mappe/Mappa_laboratorio_elettronica.pdf` | laboratorio di elettronica dal quaderno (foto) e dalle slide del prof; spiegazione, schemi SVG in `img/` (amplificatori da `disegna_circuiti.py`), `verifica.py` |
-| `studio-funzione/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione.pdf` | Matematica, foglio 1 (la procedura: dominio, asintoti, $f'$, $f''$, non derivabilità, discontinuità); spiegazione, grafici calcolati da `grafici.py` in `img/` (anche quelli del foglio 2), `verifica.py` per tutti e due i fogli |
-| `studio-funzione2/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione_2.pdf` | foglio 2 dello studio di funzione: derivate, limiti, forme indeterminate, disequazioni irrazionali, grafici elementari |
-| `derivate-integrali/` | `~/Documenti/Scuola/Mappe/Mappa_derivate_integrali.pdf` | Matematica, foglio unico di consultazione: fronte tutti i casi di derivate (fondamentali e composte, regole), retro tutti i casi di integrali indefiniti (immediati e composti, metodi, fratte); `verifica.py` |
-| `figure-retoriche/` | `~/Documenti/Scuola/Mappe/Mappa_figure_retoriche.pdf` | Italiano, 44 figure retoriche: dati unici in `figure.js` (mappa, spiegazione con sezione poesia per poesia, esercizi e soluzioni da `domande.js`), versi in `testi.json`; controlli `controlla.js` e `copertura.py` (scrive `inventario.tsv`) |
-| `storia-fascismo/` | `~/Documenti/Scuola/Mappe/Mappa_storia_fascismo.pdf` | Storia, dopoguerra italiano e fascismo, crisi del 1929, regime fascista: mappa (`contenuto_mappa.js`, date e catene) e spiegazione completa (`spiegazione.js` con i tre capitoli, `inventario.tsv`) |
-| `italiano-coggle/` | `~/Documenti/Scuola/Mappe/Mappa_mentale_{Pascoli,DAnnunzio,Decadentismo}.pdf` | Italiano, mappe mentali (genera_mentale.js) con i contenuti delle mappe Coggle; spiegazione completa in `decadentismo/` |
+| `opamp/` | `~/Documenti/Scuola/Mappe/Mappa_amplificatore_operazionale.pdf` | spiegazione, circuiti in `img/`; una sola mappa |
+| `inglese-unit13-15/` | `~/Documenti/Scuola/Mappe/Mappa_inglese_unit13-15.pdf` | Electronics: Sensing Technologies e The Automotive Industry and the Environment; spiegazione |
+| `tpsee/` | `~/Documenti/Scuola/Mappe/Mappa_TPSEE.pdf` | TPSEE: motore in c.c. a regime e dinamico, collaudo, encoder, passo-passo, acquisizione, SCR; una sola mappa (anche il vecchio foglio 2), spiegazione, schemi SVG in `img/`, `verifica.py`. `tpsee2/` conserva solo il vecchio contenuto e le immagini |
+| `sistemi-2ordine/` | `~/Documenti/Scuola/Mappe/Mappa_sistemi_secondo_ordine.pdf` | Sistemi Automatici, sistemi del secondo ordine; spiegazione per l'interrogazione, grafici in `img/`, `verifica.py` |
+| `sistemi-laplace/` | `~/Documenti/Scuola/Mappe/Mappa_sistemi_laplace.pdf` | Sistemi Automatici: trasformata e antitrasformata di Laplace, funzioni di trasferimento e risposte; spiegazione e `verifica.py` |
+| `laboratorio/` | `~/Documenti/Scuola/Mappe/Mappa_laboratorio_elettronica.pdf` | laboratorio di elettronica: strumenti, segnali, comparatore, amplificatori e condizionamento; spiegazione, schemi SVG in `img/`, `verifica.py` |
+| `studio-funzione/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione.pdf` | Matematica: procedura e strumenti dello studio di funzione (derivate, limiti, forme indeterminate, disequazioni, grafici); una sola mappa (anche il vecchio foglio 2), spiegazione, grafici in `img/`, `verifica.py`. `studio-funzione2/` conserva solo il vecchio contenuto e le immagini |
+| `derivate-integrali/` | `~/Documenti/Scuola/Mappe/Mappa_derivate_integrali.pdf` | Matematica: derivate e integrali indefiniti in un foglio; `verifica.py` |
+| `figure-retoriche/` | `~/Documenti/Scuola/Mappe/Mappa_figure_retoriche.pdf` | Italiano, figure retoriche: dati in `figure.js`, spiegazione, esercizi e versi in `testi.json`; controlli `controlla.js` e `copertura.py` |
+| `storia-fascismo/` | `~/Documenti/Scuola/Mappe/Mappa_storia_fascismo.pdf` | Storia: dopoguerra, crisi del 1929 e regime fascista; mappa (`mappa_mentale.js`) e spiegazione (`spiegazione.js`, `inventario.tsv`) |
+| `italiano-coggle/` | `~/Documenti/Scuola/Mappe/Mappa_mentale_{Pascoli,DAnnunzio,Decadentismo}.pdf` | Italiano: mappe su Pascoli, d'Annunzio e Decadentismo dai contenuti Coggle, generate con `genera_albero.js`; spiegazione in `decadentismo/` |
 
 In comune nella radice:
 
-- `genera_mappa.js`: mappa da `<argomento>/contenuto_mappa.js`, stampata in PDF con Brave (puppeteer-core). Stampa lo spazio libero di ogni facciata (se è negativo, sfora) e segnala le formule fuori dal riquadro. Il contenuto ha riquadri con righe (`b`, anche HTML come `<img>`), tabelle vedo→uso (`tab`, `intest`, `gruppi`), catene di passi (`flow`), alberi decisionali (`albero`) e righe finali (`dopo`), con formule KaTeX; `facciate.scala = 1.45` dà il corpo 12 pt.
-- `genera_mentale.js`: la stessa mappa come mappa mentale (nodo centrale, rami colorati numerati, foglie su curve; A4 orizzontale) da `<argomento>/mappa_mentale.js`; segnala ciò che esce dalla pagina o si sovrappone. Esempio: `opamp/mappa_mentale.js`.
+- `genera_albero.js`: genera la mappa da `<argomento>/mappa_mentale.js` (o da un file), con la forma `forma` scelta per ogni ramo (`albero`, `riquadro`, `passi`, `catena`, `tempo`, `gruppo`, `mentale`, `confronto`), stampa in PDF con Brave e segnala spazio libero, sforamenti, sovrapposizioni e contenuti fuori colonna. Il contenuto è `{ centro, rami: [{ n, h, da, largo, img, alto, foglie: [{ t, l, img, alto }] }] }`; `da` è solo un collegamento breve «⇐» a un altro concetto, `largo: true` fa occupare al ramo tutta la larghezza, le formule stanno tra `$...$` (display tra `$$...$$`).
+- `strumenti/confronta_mentale.js <cartella> [<altra cartella vecchia> ...]`: confronta parole e formule di `mappa_mentale.js` con l'unione dei `contenuto_mappa.js` indicati; per le mappe unite si passano tutte le cartelle (es. `studio-funzione studio-funzione2`).
+- `genera_mappa.js` e `genera_mentale.js`: restano solo per le versioni vecchie da `contenuto_mappa.js` (riquadri e mappa mentale orizzontale). I `contenuto_mappa.js` sono tenuti come storia e per il confronto, non sono più la mappa vera.
 - `genera_doc.js`: documenti a scorrimento (prove, soluzioni, spiegazioni; blocchi descritti nell'intestazione del file).
 - `strumenti/controlla_esame.sh <file.pdf>`: parole vietate dai criteri d'esame e righe con "⇐" da guardare a mano.
 - `strumenti/togli_rif.py`: toglie i rimandi al libro da un PDF senza generatore.
@@ -32,8 +31,22 @@ In comune nella radice:
 Uso:
 
     npm install
-    node genera_mappa.js integrali ~/Documenti/Scuola/Mappe/Mappa_integrali.pdf
-    node genera_mappa.js opamp ~/Documenti/Scuola/Mappe/Mappa_amplificatore_operazionale.pdf
+    node genera_albero.js integrali ~/Documenti/Scuola/Mappe/Mappa_integrali.pdf
+    node genera_albero.js opamp ~/Documenti/Scuola/Mappe/Mappa_amplificatore_operazionale.pdf
+    node genera_albero.js inglese-unit13-15 ~/Documenti/Scuola/Mappe/Mappa_inglese_unit13-15.pdf
+    node genera_albero.js tpsee ~/Documenti/Scuola/Mappe/Mappa_TPSEE.pdf
+    node genera_albero.js sistemi-2ordine ~/Documenti/Scuola/Mappe/Mappa_sistemi_secondo_ordine.pdf
+    node genera_albero.js sistemi-laplace ~/Documenti/Scuola/Mappe/Mappa_sistemi_laplace.pdf
+    node genera_albero.js laboratorio ~/Documenti/Scuola/Mappe/Mappa_laboratorio_elettronica.pdf
+    node genera_albero.js studio-funzione ~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione.pdf
+    node genera_albero.js derivate-integrali ~/Documenti/Scuola/Mappe/Mappa_derivate_integrali.pdf
+    node genera_albero.js figure-retoriche ~/Documenti/Scuola/Mappe/Mappa_figure_retoriche.pdf
+    node genera_albero.js storia-fascismo ~/Documenti/Scuola/Mappe/Mappa_storia_fascismo.pdf
+    node genera_albero.js italiano-coggle/pascoli.js ~/Documenti/Scuola/Mappe/Mappa_mentale_Pascoli.pdf
+    node genera_albero.js italiano-coggle/dannunzio.js ~/Documenti/Scuola/Mappe/Mappa_mentale_DAnnunzio.pdf
+    node genera_albero.js italiano-coggle/decadentismo.js ~/Documenti/Scuola/Mappe/Mappa_mentale_Decadentismo.pdf
+    node strumenti/confronta_mentale.js studio-funzione studio-funzione2
+    node strumenti/confronta_mentale.js tpsee tpsee2
     strumenti/controlla_esame.sh ~/Documenti/Scuola/Mappe/Mappa_*.pdf
     python3 -m venv venv && venv/bin/pip install sympy pymupdf pymongo pillow
     venv/bin/python -I integrali/verifica.py
@@ -44,6 +57,8 @@ Uso:
     venv/bin/python -I sistemi-2ordine/verifica.py
     venv/bin/python -I sistemi-laplace/verifica.py
     venv/bin/python -I sistemi-laplace/grafici.py
+    venv/bin/python -I sistemi-laplace/img_mappa.py     # copie nero e blu dei grafici per la mappa
+    venv/bin/python -I sistemi-2ordine/img_mappa.py
     venv/bin/python -I studio-funzione/verifica.py
     venv/bin/python -I studio-funzione/grafici.py
     venv/bin/python -I derivate-integrali/verifica.py
@@ -51,6 +66,6 @@ Uso:
     venv/bin/python -I strumenti/saber.py stato
     venv/bin/python -I strumenti/saber.py aggiorna
 
-Per un argomento nuovo: crea `<argomento>/contenuto_mappa.js` partendo da uno dei due e, se servono, `<argomento>/img/` e `<argomento>/verifica.py`.
+Per un argomento nuovo: crea `<argomento>/mappa_mentale.js` e, se servono, `<argomento>/img/` e `<argomento>/verifica.py`; genera con `node genera_albero.js <argomento> <pdf>`. I vecchi `contenuto_mappa.js` restano solo come storia e per `strumenti/confronta_mentale.js`.
 
 La storia dei vecchi repo `mappe-integrali` e `mappe-opamp` è unita a questa (2026-11-10).

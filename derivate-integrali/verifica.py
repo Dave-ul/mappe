@@ -1,7 +1,11 @@
-# Controlla con sympy ogni formula della mappa di derivate e integrali (contenuto_mappa.js).
+# Controlla con sympy le formule della mappa di derivate e integrali (mappa_mentale.js), confrontandole anche con
+# il vecchio contenuto_mappa.js tenuto come storia.
 # Derivate: confronta diff(y) con la y' della mappa, sia per x sia per f = f(x) generica.
 # Integrali: deriva la primitiva della mappa e confronta con l'integranda (su un intervallo dove i moduli sono positivi).
+import re
 import sys
+from pathlib import Path
+
 from sympy import (Function, Rational, acos, acot, asin, atan, cos, cot, diff, exp, log, simplify, sin, sqrt, symbols,
                    tan)
 
@@ -61,7 +65,52 @@ INTEGRALI = [
     ("1/((x-h)^2+k^2)", 1 / ((x - 1)**2 + 4), atan((x - 1) / 2) / 2),
     ("A/(x-a)", 5 / (x + 2), 5 * log(x + 2)),
     ("N = D'", (2 * x + 3) / (x**2 + 3 * x + 1), log(x**2 + 3 * x + 1)),
+    # aggiunte del 2026-12-09
+    ("ln x per parti", log(x), x * log(x) - x),
+    ("e^x sin x", exp(x) * sin(x), exp(x) * (sin(x) - cos(x)) / 2),
+    ("A/(ax+b)", 5 / (3 * x + 2), Rational(5, 3) * log(3 * x + 2)),
 ]
+
+
+def formule_mappa(nome_file):
+    """Formule KaTeX ($...$ e $$...$$) del file, normalizzate per confrontare le due versioni della mappa."""
+    testo = Path(__file__).with_name(nome_file).read_text(encoding="utf-8")
+    formule = set()
+    for m in re.finditer(r"\$\$([\s\S]+?)\$\$|\$([^$]+?)\$", testo):
+        formula = re.sub(r"\s+", "", m.group(1) or m.group(2))
+        for pezzo in (r"\,", r"\;", r"\!", r"\ ", r"\left", r"\right"):
+            formula = formula.replace(pezzo, "")
+        # Scarta i pezzi dei template literal (es. ${nome}) e le stringhe senza contenuto matematico.
+        if re.search(r"[A-Za-z\\]", formula) and not formula.startswith("{") and "style=" not in formula and "${" not in formula:
+            formule.add(formula)
+    return formule
+
+
+def controlla_formule():
+    """La mappa vera è mappa_mentale.js: deve avere tutte le formule del vecchio contenuto_mappa.js. Dal 2026-12-09
+    ne ha anche di nuove (definizione, tangente, Hôpital, fratte, per parti): quelle con un risultato da controllare
+    sono in INTEGRALI e in controlla_aggiunte()."""
+    vecchie = formule_mappa("contenuto_mappa.js")
+    nuove = formule_mappa("mappa_mentale.js")
+    esiti = []
+    for formula in sorted(vecchie - nuove):
+        esiti.append((f"formula mancante in mappa_mentale.js: ${formula}$", False))
+    esiti.append((f"formule di mappa_mentale.js ({len(nuove)}, nuove {len(nuove - vecchie)})", bool(nuove) and vecchie <= nuove))
+    return esiti
+
+
+def controlla_aggiunte():
+    """Formule aggiunte il 2026-12-09 che non sono primitive: limite del rapporto incrementale, tangente,
+    completamento del quadrato, Hôpital."""
+    h, p, q, x0 = symbols("h p q x0")
+    esiti = []
+    rapporto = ((x0 + h)**3 - x0**3) / h
+    esiti.append(("definizione: D x^3", simplify(rapporto.limit(h, 0) - 3 * x0**2) == 0))
+    tangente = sin(x0) + cos(x0) * (x - x0)  # y - f(x0) = f'(x0)(x - x0) con f = sin
+    esiti.append(("tangente tocca f in x0", simplify(tangente.subs(x, x0) - sin(x0)) == 0))
+    esiti.append(("completo il quadrato", simplify((x + p / 2)**2 + q - p**2 / 4 - (x**2 + p * x + q)) == 0))
+    esiti.append(("Hôpital sin x / x", (sin(x) / x).limit(x, 0) == (cos(x) / 1).limit(x, 0)))
+    return esiti
 
 
 def nullo(espr):
@@ -86,6 +135,8 @@ def conta():
         esiti.append((f"int {nome}", nullo(diff(primitiva, x) - integranda)))
     for nome, integranda, primitiva in INTEGRALI[:11]:  # colonna "comp.": f al posto di x, f' accanto
         esiti.append((f"int {nome}(f) f'", nullo(diff(primitiva.subs(x, fc), x) - integranda.subs(x, fc) * diff(fc, x))))
+    esiti.extend(controlla_formule())
+    esiti.extend(controlla_aggiunte())
     return esiti
 
 

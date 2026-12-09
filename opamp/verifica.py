@@ -1,5 +1,9 @@
-"""Controlla con sympy le formule di contenuto_mappa.js: ogni circuito si risolve con guadagno finito A
-(v_o = A (v+ - v-)) e si fa il limite A -> oo. Uso: python -I verifica.py"""
+"""Controlla con sympy le formule di mappa_mentale.js: ogni circuito si risolve con guadagno finito A
+(v_o = A (v+ - v-)) e si fa il limite A -> oo; le formule della mappa sono confrontate con il vecchio
+contenuto_mappa.js tenuto come storia. Uso: python -I verifica.py"""
+import re
+from pathlib import Path
+
 from sympy import Eq, limit, oo, pi, simplify, solve, symbols, sin, diff, Abs
 
 A = symbols("A", positive=True)
@@ -8,6 +12,55 @@ vi, va, vb, vip, vim, v, ii, Vos, VOM, f, t = symbols("vi va vb vip vim v ii Vos
 vo, vm, vp, iL, m1, m2 = symbols("vo vm vp iL m1 m2")
 
 risultati = []
+
+
+def formule_mappa(nome_file):
+    """Formule KaTeX ($...$ e $$...$$) del file, normalizzate per confrontare le due versioni della mappa."""
+    testo = Path(__file__).with_name(nome_file).read_text(encoding="utf-8")
+    formule = set()
+    for m in re.finditer(r"\$\$([\s\S]+?)\$\$|\$([^$]+?)\$", testo):
+        formula = re.sub(r"\s+", "", m.group(1) or m.group(2))
+        for pezzo in (r"\,", r"\;", r"\!", r"\ ", r"\left", r"\right"):
+            formula = formula.replace(pezzo, "")
+        # Scarta i pezzi dei template literal (es. ${nome}) e le stringhe senza contenuto matematico.
+        if re.search(r"[A-Za-z\\]", formula) and not formula.startswith("{") and "style=" not in formula and "${" not in formula:
+            formule.add(formula)
+    return formule
+
+
+# Formule nuove di mappa_mentale.js (2026-12-09) che non stanno nel vecchio contenuto_mappa.js: definizioni e
+# richiami (non c'è niente da ricavare) oppure risultati controllati più sotto (R_out, SR, slew rate).
+DEFINIZIONI = {
+    r"CMRR=\\frac{A_{OL}}{G_{CM}}", r"CMRR_{dB}=20\\log_{10}\\frac{A_{OL}}{G_{CM}}", r"G_{CM}=\\frac{v_o}{v_{CM}}",
+    r"GBP=A_{OL}\\cdotB=f_T", r"G=\\frac{v_o}{v_i}", r"\\sumi_{entranti}=\\sumi_{uscenti}", r"A_{OL}=1",
+    r"v=R\i", r"v_-=0", r"v_d=v_+-v_-", r"v_o=0", r"v_{CM}=\\frac{v_++v_-}{2}",
+    r"|v_i|_{max}=\\frac{V_{sat}}{|G|}",
+}
+CONTROLLATE = {
+    r"R_{out}=\\frac{R_o}{A_{OL}}\(1+\\frac{R_2}{R_1}\)": "R_out ad anello chiuso",
+    r"SR=\\frac{dv_o}{dt}=2\\pif\V_{OM}": "slew rate, f_max",
+    r"v_o=-(v_a+v_b)": "sommatore invertente, tutte R",
+    r"v_o=-R_2\\sum\\frac{v_k}{R_{1k}}": "sommatore invertente, 3 ingressi",
+    r"v_o=\\frac{v_1+\\dots+v_n}{n}\(1+\\frac{R_2}{R_1}\)": "sommatore non invertente, 3 ingressi",
+    r"v_{R_1}=v\\frac{R_1}{R_1+R_2}": "partitore",
+}
+
+
+def controlla_formule_mappa():
+    """La mappa vera è mappa_mentale.js: deve avere tutte le formule del vecchio contenuto_mappa.js; le nuove sono
+    simboli e valori (senza =), definizioni o formule controllate in questo file."""
+    vecchie = formule_mappa("contenuto_mappa.js")
+    nuove = formule_mappa("mappa_mentale.js")
+    for formula in sorted(vecchie - nuove):
+        risultati.append(False)
+        print("NO  formula mancante in mappa_mentale.js:", formula)
+    for formula in sorted(nuove - vecchie):
+        if "=" in formula and formula not in DEFINIZIONI and formula not in CONTROLLATE:
+            risultati.append(False)
+            print("NO  formula nuova senza controllo:", formula)
+    ok = bool(nuove) and vecchie <= nuove
+    risultati.append(ok)
+    print(("OK  " if ok else "NO  ") + f"formule di mappa_mentale.js ({len(nuove)}, nuove {len(nuove - vecchie)})")
 
 
 def controlla(nome, equazioni, incognite, grandezza, atteso):
@@ -45,6 +98,8 @@ ok = simplify(solve(Eq(pendenza, symbols("SR")), f)[0] - symbols("SR") / (2 * pi
 risultati.append(ok)
 print(("OK  " if ok else "NO  ") + "slew rate, f_max")
 
+controlla_formule_mappa()
+
 # --- Spiegazione (spiegazione.js): passaggi e esempi numerici ---
 Ro, i = symbols("Ro i", real=True)
 # Resistenza d'uscita ad anello chiuso del non invertente: Ro / (1 + A beta), con A grande -> Ro (1 + R2/R1) / A.
@@ -56,6 +111,16 @@ v1, v2, v3 = symbols("v1 v2 v3", real=True)
 controlla("sommatore non invertente, 3 ingressi",
           [Eq((v1 - vp) / R + (v2 - vp) / R + (v3 - vp) / R, 0), Eq(vm, vo * R1 / (R1 + R2)), opamp(vo, vp, vm)],
           [vo, vp, vm], vo, (v1 + v2 + v3) / 3 * (1 + R2 / R1))
+# Aggiunte della mappa del 2026-12-09: sommatore invertente a 3 ingressi e con tutte R, partitore.
+R13 = symbols("R13", positive=True)
+controlla("sommatore invertente, 3 ingressi",
+          [Eq((v1 - vm) / R1a + (v2 - vm) / R1b + (v3 - vm) / R13 + (vo - vm) / R2, 0), opamp(vo, 0, vm)],
+          [vo, vm], vo, -R2 * (v1 / R1a + v2 / R1b + v3 / R13))
+controlla("sommatore invertente, tutte R", [Eq((va - vm) / R + (vb - vm) / R + (vo - vm) / R, 0), opamp(vo, 0, vm)],
+          [vo, vm], vo, -(va + vb))
+corrente = v / (R1 + R2)
+ok = simplify(corrente * R1 - v * R1 / (R1 + R2)) == 0
+risultati.append(ok); print(("OK  " if ok else "NO  ") + "partitore")
 
 
 def numero(nome, ottenuto, atteso, tolleranza=0.01):

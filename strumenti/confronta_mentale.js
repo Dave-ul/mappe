@@ -1,16 +1,17 @@
 // Confronta il testo di contenuto_mappa.js (vecchio formato a riquadri) con mappa_mentale.js (stile unico).
-// Uso: node strumenti/confronta_mentale.js <cartella>  → elenca parole (>= 3 lettere) e formule KaTeX della
-// vecchia mappa che non compaiono nella nuova, poi "mancanti: N"; esce con 1 se N > 0.
+// Uso: node strumenti/confronta_mentale.js <cartella> [<altra cartella vecchia> ...]
+// Il mappa_mentale.js della prima cartella si confronta con l'unione dei contenuto_mappa.js di tutte le cartelle:
+// elenca parole (>= 3 lettere) e formule KaTeX mancanti, poi "mancanti: N"; esce con 1 se N > 0.
 const fs = require("fs");
 const path = require("path");
 
-const [CARTELLA] = process.argv.slice(2);
-if (!CARTELLA) {
-  console.error("uso: node strumenti/confronta_mentale.js <cartella>");
+const CARTELLE = process.argv.slice(2);
+if (!CARTELLE.length) {
+  console.error("uso: node strumenti/confronta_mentale.js <cartella> [<altra cartella vecchia> ...]");
   process.exit(2);
 }
-const leggi = (nome) => {
-  const file = path.resolve(CARTELLA, nome);
+const leggi = (cartella, nome) => {
+  const file = path.resolve(cartella, nome);
   if (!fs.existsSync(file)) {
     console.error(`manca ${file}`);
     process.exit(2);
@@ -18,8 +19,8 @@ const leggi = (nome) => {
   return require(file);
 };
 
-const vecchio = leggi("contenuto_mappa.js");
-const nuovo = leggi("mappa_mentale.js");
+const vecchi = CARTELLE.map((cartella) => leggi(cartella, "contenuto_mappa.js"));
+const nuovo = leggi(CARTELLE[0], "mappa_mentale.js");
 
 // Tutto il testo del vecchio formato, compresi i titoli di facciata e di sezione.
 function testoDiVecchio(facciate) {
@@ -39,14 +40,18 @@ function testoDiVecchio(facciate) {
   return parti.join("\n");
 }
 
-// Tutto il testo della mappa mentale (centro, titoli dei rami, collegamenti e foglie).
+// Tutto il testo della mappa mentale (centro, titoli dei rami, collegamenti, foglie e colonne dei confronti).
 function testoDiNuovo(facciate) {
   const parti = [];
   for (const f of facciate) {
     parti.push(f.centro || "");
     for (const r of f.rami || []) {
-      parti.push(r.h || "", r.da || "");
+      parti.push(r.h || "", r.da || "", r.centro || "");
       for (const foglia of r.foglie || []) parti.push(foglia.l || "", foglia.t || "");
+      for (const c of r.colonne || []) { // forma "confronto"
+        parti.push(c.h || "");
+        for (const foglia of c.foglie || []) parti.push(foglia.l || "", foglia.t || "");
+      }
     }
   }
   return parti.join("\n");
@@ -77,7 +82,7 @@ function formule(testo) {
   return out;
 }
 
-const testoVecchio = testoDiVecchio(vecchio);
+const testoVecchio = vecchi.map(testoDiVecchio).join("\n");
 const testoNuovo = testoDiNuovo(nuovo);
 const paroleNuove = parole(testoNuovo);
 const formuleNuove = formule(testoNuovo);

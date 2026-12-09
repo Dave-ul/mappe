@@ -64,6 +64,8 @@ k = sp.Rational(10, 1000)
 ok("LM35 a 50 °C = 0,5 V", k * 50 == sp.Rational(1, 2))
 ok("Av = Vo,max / VLM35,max = 10", sp.Integer(5) / (k * 50) == 10)
 ok("Rf = (Av - 1) Ri", sp.solve(sp.Eq(1 + Rf / Ri, 10), Rf)[0] == 9 * Ri)
+ok("invertente: Rf = |Av| Ri", sp.solve(sp.Eq(-Rf / Ri, -10), Rf)[0] == 10 * Ri)  # mappa del 2026-12-09
+
 E12 = [10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82]
 ok("E12 piu' vicino a 16,2 k = 15 k", min(E12, key=lambda v: abs(v - 16.2)) == 15)
 Tmax = (sp.Rational(138, 10) / 10) / k

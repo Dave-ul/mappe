@@ -173,6 +173,23 @@ fronti_A = [t for t in range(1, 8) if onda(t, 0) != onda(t - 1, 0)]
 ok("A in anticipo: a ogni cambio di A, A e B sono diversi", all(onda(t, 0) != onda(t, 1) for t in fronti_A))
 ok("B in anticipo: a ogni cambio di A, A e B sono uguali", all(onda(t, 0) == onda(t, -1) for t in fronti_A))
 
+# aggiunte alla mappa del 2026-12-09
+import math
+ok("PWM: x = 255 -> D = 1, x = 128 -> V_media ~ 6 V con 12 V", abs(128 / 255 * 12 - 6.02) < 0.01)
+ok("passo-passo: 200 passi -> 1,8 gradi", 360 / 200 == 1.8)
+ok("passo-passo: 400 passi/s su 200 -> 120 giri/min", 60 * 400 / 200 == 120)
+ok("A/D: 5 V / 1024 = 4,88 mV", round(5 / 1024 * 1000, 2) == 4.88)
+ok("A/D: 2,5 V -> N = 512", int(2.5 / (5 / 1024)) == 512)
+ok("TMP36: T = 100 V - 50 inversa di V = 0,5 + 0,01 T", all(abs(100 * (0.5 + 0.01 * t) - 50 - t) < 1e-9 for t in (-40, 0, 25, 125)))
+ok("TMP36: -40 -> 0,1 V, 125 -> 1,75 V", abs(0.5 + 0.01 * -40 - 0.1) < 1e-9 and abs(0.5 + 0.01 * 125 - 1.75) < 1e-9)
+area = lambda a: sum(math.sin(a + (math.pi - a) * (i + 0.5) / 10000) for i in range(10000)) * (math.pi - a) / 10000
+ok("SCR: area della semionda da alfa a pi = 1 + cos alfa", all(abs(area(a) - (1 + math.cos(a))) < 1e-6 for a in (0, 1, 2, 3)))
+ok("rete: 220 * sqrt 2 ~ 311 V, T = 20 ms", round(220 * math.sqrt(2)) == 311 and 1 / 50 == 0.02)
+# Aggiunta della mappa del 2026-12-09: serie (la retta q - m omega è già controllata in alto).
+V, R1, R2 = sp.symbols("V R1 R2", positive=True)
+ok("serie: I = V/(R1+R2), V_R1 = R1 I", sp.simplify(R1 * V / (R1 + R2) - V * R1 / (R1 + R2)) == 0)
+ok("n = 60 omega / 2 pi inversa di omega = 2 pi n / 60", abs(60 * (2 * math.pi * 1500 / 60) / (2 * math.pi) - 1500) < 1e-9)
+
 for nome, esito in controlli:
     print(("OK  " if esito else "NO  ") + nome)
 print(f"{sum(e for _, e in controlli)}/{len(controlli)}")

@@ -44,10 +44,9 @@ const facciate = [
         </table>` },
       ] },
       { n: 3, h: "Regole", lato: "sx", foglie: [
-        { t: "$D\\,k=0$" },
-        { t: "$D\\,x=1$" },
+        { t: "$D\\,k=0$, &nbsp;$D\\,x=1$" },
       ] },
-      { n: 4, h: "Composte", lato: "sx", foglie: [
+      { n: 5, h: "Composte", lato: "sx", foglie: [
         { t: `<table>
           <tr><th>$y$</th><th>$y'$</th></tr>
           <tr><td>$f^{\\alpha}$</td><td>$\\alpha\\,f^{\\alpha-1}\\,f'$</td></tr>
@@ -66,6 +65,30 @@ const facciate = [
           <tr><td>$\\arctan f$</td><td>$\\frac{f'}{1+f^2}$</td></tr>
           <tr><td>$\\text{arccot}\\,f$</td><td>$-\\frac{f'}{1+f^2}$</td></tr>
         </table>` },
+      ] },
+      { n: 6, h: "Definizione", forma: "riquadro", foglie: [
+        { t: "$f'(x_0)=\\lim_{h\\to0}\\frac{f(x_0+h)-f(x_0)}{h}$" },
+        { t: "<b>tangente</b>: $y-f(x_0)=f'(x_0)(x-x_0)$" },
+        { t: "derivabile $\\Rightarrow$ continua (non il contrario)" },
+        { t: "$f'>0$ ↗, $f'<0$ ↘, $f'=0$ tangente orizzontale" },
+      ] },
+      { n: 7, h: "Non derivabile in $x_0$", foglie: [
+        { t: `<table>
+          <tr><th>$f'_-(x_0)$, $f'_+(x_0)$</th><th>punto</th></tr>
+          <tr><td>diversi, almeno uno finito</td><td><b>angoloso</b></td></tr>
+          <tr><td>$+\\infty$ e $-\\infty$</td><td><b>cuspide</b></td></tr>
+          <tr><td>tutti e due $+\\infty$ o $-\\infty$</td><td><b>flesso verticale</b></td></tr>
+        </table>` },
+      ] },
+      { n: 4, h: "Hôpital", foglie: [
+        { t: "$\\frac00$ o $\\frac\\infty\\infty$ → $\\lim\\frac fg=\\lim\\frac{f'}{g'}$" },
+      ] },
+      { n: 8, h: "Segno di $f'$ e $f''$", foglie: [
+        { t: `<table>
+          <tr><th>$f'$</th><th>$+\\ 0\\ -$</th><th>$-\\ 0\\ +$</th><th>$+\\ 0\\ +$</th></tr>
+          <tr><td>punto</td><td><b>massimo</b></td><td><b>minimo</b></td><td>flesso orizzontale</td></tr>
+        </table>` },
+        { t: "$f''>0$ ∪, $f''<0$ ∩, cambia segno → <b>flesso</b>" },
       ] },
     ],
   },
@@ -96,14 +119,20 @@ const facciate = [
         { t: "$\\int\\cot x\\,dx=\\ln|\\sin x|$" },
         { t: "prima riscrivo: $\\sqrt[n]{x^m}=x^{\\frac mn}$, $\\frac{1}{x^n}=x^{-n}$; manca un numero $\\to$ moltiplico e divido" },
       ] },
-      { n: 2, h: "Sostituzione", lato: "dx", foglie: [
-        { t: "$\\sqrt x=t$ → $dx=2t\\,dt$" },
-        { t: "→ torno a $x$" },
+      { n: 2, h: "Sostituzione", forma: "catena", foglie: [
+        { t: "radice $=t$" }, { t: "ricavo $x$" }, { t: "$dx$ ($\\sqrt x=t$ → $dx=2t\\,dt$)" },
+        { t: "sostituisco <b>tutto</b>" }, { t: "torno a $x$" },
       ] },
       { n: 3, h: "Per parti", lato: "sx", da: "derivata del prodotto", foglie: [
         { t: "$\\int f\\,g'\\,dx=f\\,g-\\int f'g\\,dx$<br>con $x^n\\cdot$ ($\\sin$, $\\cos$, $e^x$, $\\ln$): derivo $x^n$, $\\ln$, $\\arctan$" },
+        { t: "$f$ la <b>derivo</b>, $g'$ la <b>integro</b>" },
+        { t: "da soli: $1\\cdot\\ln x$ → $\\int\\ln x\\,dx=x\\ln x-x+c$" },
+        { t: "$x^2$: due volte; $e^x\\sin x$: torna $I$, porto a sinistra" },
       ] },
-      { n: 4, h: "Fratte", lato: "sx", foglie: [
+      { n: 4, h: "Trovare $c$", foglie: [
+        { t: "$P(x_0;y_0)$ → $F(x_0)+c=y_0$; dato $f''$ → $c_1$, $c_2$" },
+      ] },
+      { n: 5, h: "Fratte", lato: "sx", foglie: [
         { t: "$\\int\\frac{N(x)}{D(x)}\\,dx$" },
         { t: `<table>
           <tr><th>caso</th><th>faccio</th></tr>
@@ -115,8 +144,11 @@ const facciate = [
           <tr><td>grado $D>2$</td><td>$\\frac{A}{x-a}+\\frac{Bx+C}{\\text{trin. }\\Delta<0}$</td></tr>
         </table>` },
         { t: "$A$, $B$: metto le radici di $D$ al posto di $x$<br>$\\frac{B}{(x-a)^2}\\to-\\frac{B}{x-a}$" },
+        { t: "$\\frac{A}{ax+b}\\to\\frac Aa\\ln|ax+b|$" },
+        { t: "$\\frac{1}{(x-h)^2+k^2}\\to\\frac1k\\arctan\\frac{x-h}{k}$" },
+        { t: "$x^2+px+q=\\left(x+\\frac p2\\right)^2+q-\\frac{p^2}{4}$" },
       ] },
-      { n: 5, h: "Composti", lato: "sx", foglie: [
+      { n: 6, h: "Composti", lato: "sx", foglie: [
         { t: `<table>
           <tr><th>comp.</th><th>$\\int$</th></tr>
           <tr><td>$f^{\\alpha}\\,f'$</td><td>$\\frac{f^{\\alpha+1}}{\\alpha+1}$</td></tr>
@@ -131,6 +163,7 @@ const facciate = [
           <tr><td>$\\frac{f'}{1+f^2}$</td><td>$\\arctan f$</td></tr>
           <tr><td>$\\frac{f'}{k^2+f^2}$</td><td>$\\frac1k\\arctan\\frac fk$</td></tr>
         </table>` },
+        { t: "manca una $x$ → altro metodo" },
       ] },
     ],
   },

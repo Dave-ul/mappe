@@ -201,6 +201,20 @@ derivata("(x-3)e^x", (x - 3) * exp(x), (x - 2) * exp(x))
 derivata("[ln(1/(x+2))]^2", log(1 / (xp + 2))**2, 2 * log(xp + 2) / (xp + 2), xp)
 derivata("ln((1/(x+2))^2)", log((1 / (xp + 2))**2), -2 / (xp + 2), xp)
 
+# formule aggiunte alla mappa il 2026-12-09
+from sympy import acos, asin, cot, sqrt, tan
+derivata("cot g", cot(x**2 + 1), -2 * x / sin(x**2 + 1)**2)
+derivata("arccos g", acos(xp / 3), -Rational(1, 3) / sqrt(1 - (xp / 3)**2), xp)
+derivata("log_a g", log(xp**2 + 1) / log(5), 2 * xp / ((xp**2 + 1) * log(5)), xp)
+controlla("limite e^x a -oo", limit(exp(x), x, -oo) == 0)
+controlla("limite a^x (a=1/2) a +oo", limit(Rational(1, 2)**x, x, oo) == 0)
+controlla("limite ln x a 0+", limit(log(x), x, 0, "+") == -oo)
+controlla("limite arctan a +oo", limit(atan(x), x, oo) == pi / 2)
+controlla("limite arctan a -oo", limit(atan(x), x, -oo) == -pi / 2)
+controlla("limite tan a pi/2-", limit(tan(x), x, pi / 2, "-") == oo)
+controlla("limite tan a pi/2+", limit(tan(x), x, pi / 2, "+") == -oo)
+controlla("limite 1/x a 0-", limit(1 / x, x, 0, "-") == -oo)
+
 giusti = sum(ok for _, ok in risultati)
 print(f"{giusti}/{len(risultati)} controlli giusti")
 raise SystemExit(0 if giusti == len(risultati) else 1)
