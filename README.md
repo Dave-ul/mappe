@@ -15,6 +15,7 @@ Mappe di formule da ricopiare a mano e portare in verifica e all'esame di Stato 
 | `studio-funzione/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione.pdf` | Matematica, foglio 1 (la procedura: dominio, asintoti, $f'$, $f''$, non derivabilità, discontinuità); spiegazione, grafici calcolati da `grafici.py` in `img/` (anche quelli del foglio 2), `verifica.py` per tutti e due i fogli |
 | `studio-funzione2/` | `~/Documenti/Scuola/Mappe/Mappa_studio_di_funzione_2.pdf` | foglio 2 dello studio di funzione: derivate, limiti, forme indeterminate, disequazioni irrazionali, grafici elementari |
 | `derivate-integrali/` | `~/Documenti/Scuola/Mappe/Mappa_derivate_integrali.pdf` | Matematica, foglio unico di consultazione: fronte tutti i casi di derivate (fondamentali e composte, regole), retro tutti i casi di integrali indefiniti (immediati e composti, metodi, fratte); `verifica.py` |
+| `figure-retoriche/` | `~/Documenti/Scuola/Mappe/Mappa_figure_retoriche.pdf` | Italiano, 44 figure retoriche: dati unici in `figure.js` (mappa, spiegazione con sezione poesia per poesia, esercizi e soluzioni da `domande.js`), versi in `testi.json`; controlli `controlla.js` e `copertura.py` (scrive `inventario.tsv`) |
 | `italiano-coggle/` | `~/Documenti/Scuola/Mappe/Mappa_mentale_{Pascoli,DAnnunzio,Decadentismo}.pdf` | Italiano, mappe mentali (genera_mentale.js) con i contenuti delle mappe Coggle; spiegazione completa in `decadentismo/` |
 
 In comune nella radice:
@@ -45,6 +46,7 @@ Uso:
     venv/bin/python -I studio-funzione/verifica.py
     venv/bin/python -I studio-funzione/grafici.py
     venv/bin/python -I derivate-integrali/verifica.py
+    node figure-retoriche/controlla.js
     venv/bin/python -I strumenti/saber.py stato
     venv/bin/python -I strumenti/saber.py aggiorna
 
