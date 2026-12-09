@@ -1,7 +1,8 @@
-// Genera una mappa mentale (nodo centrale, rami colorati numerati, foglie su curve; A4 orizzontale, una facciata
-// per elemento di mappa_mentale.js), stampata con Brave via puppeteer-core. Stessi criteri di genera_mappa.js.
+// Genera una mappa mentale nello stile unico di tutte le mappe (dal 2026-12-09): nero + un solo colore d'accento (blu)
+// su centro, titoli dei rami e parole chiave in <b>; nodo centrale, rami numerati, foglie su curve; A4 orizzontale, una facciata
+// per elemento di mappa_mentale.js, stampata con Brave via puppeteer-core. Stessi criteri di genera_mappa.js.
 // Uso: node genera_mentale.js <cartella dell'argomento | file di contenuto> <output.pdf>
-// Contenuto: [{ centro, rami: [{ n, h, colore, lato: "sx"|"dx", da, img, alto, foglie: [{ t, l, img, alto }] }] }]
+// Contenuto: [{ centro, rami: [{ n, h, lato: "sx"|"dx", da, img, alto, foglie: [{ t, l, img, alto }] }] }]
 // (h = titolo del ramo, da = collegamento "⇐", l = etichetta della foglia, t = testo con formule KaTeX).
 const fs = require("fs");
 const path = require("path");
@@ -25,6 +26,8 @@ const LARGHEZZA_MM = 297 - 2 * MARGINE_MM;
 const ALTEZZA_MM = 210 - 2 * MARGINE_MM;
 const PX_PER_MM = 96 / 25.4;
 const CORPO_PT = 12; // come la scrittura a mano
+const ACCENTO = "#1d4ed8"; // blu: unico colore oltre al nero (il campo colore dei rami è ignorato)
+const NERO = "#111";
 
 function tex(s) {
   return s.replace(/\$([^$]+?)\$/g, (_, t) => katex.renderToString("\\displaystyle " + t, { throwOnError: true }));
@@ -42,13 +45,15 @@ function foglia(f) {
 function ramo(r) {
   const da = r.da ? `<div class="da">⇐ ${tex(r.da)}</div>` : "";
   const corpo = r.img || r.da ? `<div class="corpo">${da}${img(r.img, r.alto)}</div>` : "";
-  return `<div class="ramo" style="--c:${r.colore}">
+  return `<div class="ramo">
     <div class="nodo"><div class="titolo"><span class="num">${r.n}</span><span>${tex(r.h)}</span></div>${corpo}</div>
     <div class="foglie">${r.foglie.map(foglia).join("")}</div></div>`;
 }
 
 function facciata(f, i) {
-  const lato = (l) => `<div class="lato ${l}">${f.rami.filter((r) => r.lato === l).map(ramo).join("")}</div>`;
+  // a destra i rami scendono in ordine (1, 2, 3...), a sinistra risalgono: la lettura gira in senso orario
+  const ordina = (l) => f.rami.filter((r) => r.lato === l).sort((x, y) => (l === "sx" ? y.n - x.n : x.n - y.n));
+  const lato = (l) => `<div class="lato ${l}">${ordina(l).map(ramo).join("")}</div>`;
   return `<section class="page">
     <svg class="linee" xmlns="http://www.w3.org/2000/svg"></svg>
     ${lato("sx")}
@@ -59,13 +64,15 @@ function facciata(f, i) {
 
 const css = `
 @page { size: A4 landscape; margin: ${MARGINE_MM}mm; }
+:root { --c: ${ACCENTO}; }
 body { font-family: "Noto Sans", sans-serif; font-size: ${CORPO_PT}pt; line-height: 1.2; color: #111; margin: 0; }
 .page { position: relative; width: ${LARGHEZZA_MM}mm; height: ${ALTEZZA_MM}mm; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: 6mm; align-items: center;
   page-break-after: always; }
 .page:last-child { page-break-after: auto; }
 .linee { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.centro { position: relative; text-align: center; font-weight: 700; font-size: 15pt; max-width: 46mm; }
+.centro { position: relative; text-align: center; font-weight: 700; font-size: 15pt; max-width: 50mm;
+  border: 2.2px solid var(--c); border-radius: 3mm; padding: 2mm 2.5mm; background: #fff; }
 .centro svg { display: block; margin: 0 auto 1mm; }
 .lato { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-evenly; }
 .ramo { display: flex; align-items: center; gap: 10mm; }
@@ -79,11 +86,13 @@ body { font-family: "Noto Sans", sans-serif; font-size: ${CORPO_PT}pt; line-heig
 .corpo img { display: block; margin: 0 auto; }
 .foglie { display: flex; flex-direction: column; gap: 1.8mm; min-width: 0; }
 .sx .foglie { align-items: flex-end; text-align: right; }
-.foglia { display: flex; align-items: center; gap: 1.5mm; font-weight: 600;
-  color: color-mix(in srgb, var(--c) 70%, #000); }
+.foglia { display: flex; align-items: center; gap: 1.5mm; font-weight: 400; color: ${NERO}; }
+.foglia b, .etichetta { color: var(--c); font-weight: 700; }
+.foglia table { border-collapse: collapse; margin: 0.2mm 0; color: ${NERO}; font-size: 9.5pt; }
+.foglia th, .foglia td { border: 0.6px solid ${NERO}; padding: 0.15mm 1mm; text-align: left; vertical-align: middle; }
+.foglia th { font-weight: 700; }
 .foglia.con-img { flex-direction: column; align-items: flex-start; gap: 0.5mm; }
 .sx .foglia.con-img { align-items: flex-end; }
-.etichetta { font-weight: 700; }
 .foglia img { flex: none; }
 .katex { font-size: 1.05em; white-space: nowrap; }
 .piede { position: absolute; right: 0; bottom: 0; font-size: 9pt; color: #444; }
@@ -91,7 +100,7 @@ body { font-family: "Noto Sans", sans-serif; font-size: ${CORPO_PT}pt; line-heig
 
 // Curve dal centro ai rami (spesse) e dal ramo alle foglie (sottili, con un pallino all'incrocio), come nelle mappe
 // mentali: disegnate dopo l'impaginazione, misurando i riquadri.
-function disegnaLinee() {
+function disegnaLinee(ACCENTO, NERO) {
   const NS = "http://www.w3.org/2000/svg";
   const SPESSO = 2.6, SOTTILE = 1.4, PALLINO = 3, STACCO = 14;
   const curva = (svg, x1, y1, x2, y2, colore, spessore) => {
@@ -108,7 +117,7 @@ function disegnaLinee() {
     const r = (el) => { const b = el.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, y: (b.top + b.bottom) / 2 - o.top }; };
     const centro = r(pagina.querySelector(".centro"));
     for (const ramo of pagina.querySelectorAll(".ramo")) {
-      const colore = getComputedStyle(ramo).getPropertyValue("--c").trim();
+      const colore = ACCENTO;
       const sx = ramo.parentElement.classList.contains("sx");
       const nodo = r(ramo.querySelector(".nodo"));
       curva(svg, sx ? centro.l - 2 : centro.r + 2, centro.y, sx ? nodo.r : nodo.l, nodo.y, colore, SPESSO);
@@ -116,7 +125,7 @@ function disegnaLinee() {
       const xNodo2 = sx ? xNodo - STACCO / 3 : xNodo + STACCO / 3;
       for (const f of ramo.querySelectorAll(".foglia")) {
         const fo = r(f);
-        curva(svg, xNodo2, nodo.y, sx ? fo.r + 4 : fo.l - 4, fo.y, colore, SOTTILE);
+        curva(svg, xNodo2, nodo.y, sx ? fo.r + 4 : fo.l - 4, fo.y, NERO, SOTTILE);
       }
       curva(svg, xNodo, nodo.y, xNodo2, nodo.y, colore, SOTTILE);
       const c = document.createElementNS(NS, "circle");
@@ -174,7 +183,7 @@ async function main() {
     await page.emulateMediaType("print");
     await page.goto(`file://${htmlPath}`, { waitUntil: "networkidle0" });
     await page.evaluateHandle("document.fonts.ready");
-    await page.evaluate(disegnaLinee);
+    await page.evaluate(disegnaLinee, ACCENTO, NERO);
     const errori = await page.evaluate(controlla);
     if (errori.length) console.error("ATTENZIONE:\n" + errori.join("\n"));
     await page.pdf({ path: out, printBackground: true, preferCSSPageSize: true });
