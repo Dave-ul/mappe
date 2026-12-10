@@ -20,6 +20,7 @@ Mappe di formule da ricopiare a mano e portare in verifica e all'esame di Stato 
 | `leopardi/` | `~/Documenti/Scuola/Mappe/Mappa_leopardi.pdf` | Italiano: Leopardi, spiegazione in più parti |
 | `verga/` | `~/Documenti/Scuola/Mappe/Mappa_verga.pdf` | Italiano: Naturalismo, Verismo e Verga, spiegazione in più parti |
 | `derivate-rolle/` | `~/Documenti/Scuola/Mappe/Mappa_rolle_lagrange.pdf` | Matematica: derivata, Lagrange, Rolle e conseguenze; spiegazione, esercizi, soluzioni, `verifica.py` |
+| `lab-lm35/` | (usa la mappa di `laboratorio/`) | esercizio di simulazione del 10/12/2026: LM35 0-70 °C condizionato a 0-5 V con il non invertente; spiegazione, figure da `disegna.py`, `verifica.py` |
 
 In comune nella radice:
 

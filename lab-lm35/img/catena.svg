@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 95" font-family="sans-serif" font-size="15">
+<path d="M5 45 H87" stroke="#000" stroke-width="2"/><path d="M85 40 L95 45 L85 50 Z" fill="#000"/><text x="50.0" y="37" text-anchor="middle" font-style="normal" font-size="13">0 °C</text><text x="50.0" y="65" text-anchor="middle" font-style="normal" font-size="13">70 °C</text>
+<rect x="95" y="25" width="80" height="40" fill="none" stroke="#000" stroke-width="2"/><text x="135.0" y="50.0" text-anchor="middle" font-style="normal">LM35</text>
+<path d="M175 45 H277" stroke="#000" stroke-width="2"/><path d="M275 40 L285 45 L275 50 Z" fill="#000"/><text x="230.0" y="37" text-anchor="middle" font-style="normal" font-size="13">0 V</text><text x="230.0" y="65" text-anchor="middle" font-style="normal" font-size="13">700 mV</text>
+<rect x="285" y="25" width="140" height="40" fill="none" stroke="#000" stroke-width="2"/><text x="355.0" y="50.0" text-anchor="middle" font-style="normal">non invertente</text>
+<text x="355" y="85" text-anchor="middle" font-size="13" font-style="normal" fill="#1d4ed8">G = 7,14</text><path d="M425 45 H517" stroke="#000" stroke-width="2"/><path d="M515 40 L525 45 L515 50 Z" fill="#000"/><text x="475.0" y="37" text-anchor="middle" font-style="normal" font-size="13">0 V</text><text x="475.0" y="65" text-anchor="middle" font-style="normal" font-size="13">5 V</text>
+<rect x="525" y="25" width="70" height="40" fill="none" stroke="#000" stroke-width="2"/><text x="560.0" y="50.0" text-anchor="middle" font-style="normal">ADC</text>
+</svg>

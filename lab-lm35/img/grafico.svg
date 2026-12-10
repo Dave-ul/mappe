@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 290" font-family="sans-serif" font-size="12">
+<path d="M55.0 20 V250" stroke="#ddd"/><text x="55.0" y="266" text-anchor="middle">0</text>
+<path d="M106.9 20 V250" stroke="#ddd"/><text x="106.9" y="266" text-anchor="middle">10</text>
+<path d="M158.8 20 V250" stroke="#ddd"/><text x="158.8" y="266" text-anchor="middle">20</text>
+<path d="M210.6 20 V250" stroke="#ddd"/><text x="210.6" y="266" text-anchor="middle">30</text>
+<path d="M262.5 20 V250" stroke="#ddd"/><text x="262.5" y="266" text-anchor="middle">40</text>
+<path d="M314.4 20 V250" stroke="#ddd"/><text x="314.4" y="266" text-anchor="middle">50</text>
+<path d="M366.2 20 V250" stroke="#ddd"/><text x="366.2" y="266" text-anchor="middle">60</text>
+<path d="M418.1 20 V250" stroke="#ddd"/><text x="418.1" y="266" text-anchor="middle">70</text>
+<path d="M470.0 20 V250" stroke="#ddd"/><text x="470.0" y="266" text-anchor="middle">80</text>
+<path d="M55 250.0 H470" stroke="#ddd"/><text x="47" y="254.0" text-anchor="end">0</text>
+<path d="M55 211.7 H470" stroke="#ddd"/><text x="47" y="215.7" text-anchor="end">1</text>
+<path d="M55 173.3 H470" stroke="#ddd"/><text x="47" y="177.3" text-anchor="end">2</text>
+<path d="M55 135.0 H470" stroke="#ddd"/><text x="47" y="139.0" text-anchor="end">3</text>
+<path d="M55 96.7 H470" stroke="#ddd"/><text x="47" y="100.7" text-anchor="end">4</text>
+<path d="M55 58.3 H470" stroke="#ddd"/><text x="47" y="62.3" text-anchor="end">5</text>
+<path d="M55 20.0 H470" stroke="#ddd"/><text x="47" y="24.0" text-anchor="end">6</text>
+<path d="M55 20 V250 H470" stroke="#000" stroke-width="1.5" fill="none"/>
+<path d="M55.0 250.0 L470.0 31.0" stroke="#1d4ed8" stroke-width="2.5"/>
+<path d="M55.0 250.0 L470.0 38.6" stroke="#000" stroke-width="1.5" stroke-dasharray="6 4"/>
+<circle cx="418.1" cy="58.3" r="4" fill="#1d4ed8"/><text x="410.1" y="48.3" text-anchor="end" fill="#1d4ed8">70 °C → 5 V</text>
+<text x="262.5" y="284" text-anchor="middle">T (°C)</text><text x="14" y="135.0" transform="rotate(-90 14 135.0)" text-anchor="middle">V_out (V)</text>
+<path d="M70 32 h25" stroke="#1d4ed8" stroke-width="2.5"/><text x="100" y="36">G = 7,14 (Rf = 61,4 kΩ)</text><path d="M70 50 h25" stroke="#000" stroke-dasharray="6 4"/><text x="100" y="54">G = 6,89 (E12: 5,6 kΩ e 33 kΩ)</text>
+</svg>
