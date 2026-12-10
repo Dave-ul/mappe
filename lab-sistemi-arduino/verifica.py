@@ -63,6 +63,16 @@ ok("codici delle cifre 0-9 (bit 0 = a ... bit 6 = g)",
 ok("0 = 0x3F, 8 = 0x7F, 9 = 0x6F", codici[0] == 0x3F and codici[8] == 0x7F and codici[9] == 0x6F)
 ok("conteggio (numero + 1) % 10 torna a 0 dopo 9", (9 + 1) % 10 == 0)
 
+# ---------- estensimetro ----------
+GF, eps, R0, VS = 2.0, 1e-3, 120.0, 5.0
+ok("ΔR = GF·ε·R: 2 · 1000 µε · 120 Ω = 0,24 Ω", vicino(GF * eps * R0, 0.24, 1e-9))
+r = R0 * (1 + GF * eps)
+v_esatto = VS * (r / (r + R0) - 0.5)          # ponte a un quarto: un solo estensimetro attivo
+ok("ponte a 1/4: Vout ≈ Vs·GF·ε/4 = 2,5 mV", vicino(v_esatto * 1000, 2.5, 0.01) and vicino(VS * GF * eps / 4 * 1000, 2.5, 1e-9))
+ok("ponte intero (4 attivi): Vout = Vs·GF·ε = 10 mV", vicino(VS * GF * eps * 1000, 10, 1e-9))
+ok("HX711 guadagno 128 con 5 V: fondo scala ±19,5 mV", vicino(0.5 * 5 / 128 * 1000, 19.5, 0.05))
+ok("24 bit in complemento a 2: 0x800000 → −8388608", (0x800000 | 0xFF000000) - 2 ** 32 == -8388608)
+
 # ---------- compilazione ----------
 cli = (glob.glob(os.path.expanduser("~/.local/share/flatpak/app/cc.arduino.IDE2/*/*/*/files/arduino-ide/resources/app/"
                                     "lib/backend/resources/arduino-cli")) or [None])[0]

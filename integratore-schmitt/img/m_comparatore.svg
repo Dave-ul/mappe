@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" font-family="serif" font-size="15" font-style="italic">
+<g fill="none" stroke="#000" stroke-width="2">
+<path d="M150 55 V135 L220 95 Z"/>
+<path d="M20.0 115.0 L150.0 115.0"/>
+<path d="M20.0 75.0 L150.0 75.0"/>
+<path d="M220.0 95.0 L290.0 95.0"/>
+</g>
+<text x="156" y="80" font-style="normal">−</text><text x="155" y="120" font-style="normal">+</text>
+<text x="2" y="107" fill="#000">v<tspan font-size="11" dy="4">i</tspan></text>
+<text x="2" y="67" fill="#000">V<tspan font-size="11" dy="4">REF</tspan></text>
+<text x="262" y="87" fill="#000">v<tspan font-size="11" dy="4">o</tspan></text>
+</svg>

@@ -1,5 +1,5 @@
 // Spiegazione del laboratorio di Sistemi Automatici con Arduino, per la verifica scritta del 15/12/2026:
-// display a 7 segmenti con pulsante e LED, sensore HC-SR04 con buzzer, fotoresistore con buzzer (argomenti dal registro).
+// display a 7 segmenti con pulsante e LED, sensore HC-SR04 con buzzer, fotoresistore con buzzer, estensimetro (argomenti dal registro).
 // Fonti: dispensa Classroom "EsercitazioniArduino 3 HC-SR04.pdf" (corso 5Be Sistemi Automatici, 7 pagine) per l'HC-SR04;
 // per buzzer, fotoresistore e display a 7 segmenti nessuna fonte della classe sul PC: metodo standard di Arduino.
 // Sketch in sketch/ (compilati da verifica.py), figure da disegna.py.
@@ -18,7 +18,7 @@ const fonti = (testo) => ({ t: "p", testo: `<i>Fonti: ${testo}</i>` });
 module.exports = {
   titolo: "Laboratorio di Sistemi: Arduino",
   blocchi: [
-    { t: "titolo", testo: "Laboratorio di Sistemi con Arduino: display a 7 segmenti, HC-SR04, fotoresistore e buzzer",
+    { t: "titolo", testo: "Laboratorio di Sistemi con Arduino: display a 7 segmenti, HC-SR04, fotoresistore, buzzer ed estensimetro",
       sotto: "Sistemi Automatici · verifica scritta di laboratorio del 15/12 · dispensa Classroom «EsercitazioniArduino 3 HC-SR04» + metodo standard di Arduino · bordo spesso = da sapere a memoria" },
 
     occhio("Da dove viene questa spiegazione", [
@@ -226,16 +226,62 @@ module.exports = {
       ]),
     ] },
 
-    { t: "sez", testo: "8 · Domande tipiche della verifica" },
-    { t: "p", testo: "1. A cosa servono setup() e loop()? Che differenza c'è tra digitalRead e analogRead?<br>2. Calcola la resistenza per un LED rosso alimentato da un pin di Arduino.<br>3. Perché un pulsante ha bisogno di una resistenza di pull-down o di pull-up? Che cosa cambia con INPUT_PULLUP?<br>4. Che cosa sono i rimbalzi di un pulsante e come si eliminano?<br>5. Che differenza c'è tra un display a catodo comune e uno ad anodo comune? Come cambia lo sketch?<br>6. Scrivi il codice dei segmenti della cifra 7 (o di un'altra cifra).<br>7. Spiega come l'HC-SR04 misura la distanza: Trigger, Echo, tempo di volo, formula.<br>8. Da dove viene il numero 0,017? E perché si divide per 2?<br>9. Che cosa restituisce pulseIn? A che cosa serve il terzo parametro?<br>10. Perché la temperatura influisce sulla misura? Come si corregge?<br>11. Che differenza c'è tra un buzzer attivo e uno passivo? Che cosa fanno tone() e noTone()?<br>12. Come funziona il sensore di parcheggio? A che cosa serve map()?<br>13. Come si legge un fotoresistore con Arduino? Calcola la tensione su A0 per un valore di $R_{LDR}$.<br>14. Perché si mette l'isteresi nell'allarme crepuscolare?" },
+    { t: "sez", testo: "8 · L'estensimetro (strain gauge) e la cella di carico" },
+    occhio("Fonte", ["Dal registro (19/11): «fotoresistore con buzzer, <b>sensore estensimetro</b>». Sul PC e su Classroom non c'è materiale della classe sull'estensimetro: questa sezione usa il metodo standard (cella di carico + modulo <b>HX711</b>). <b>Confronta con il quaderno</b> quale sensore e quale modulo ha usato il prof."]),
+    { t: "due", sx: [
+      p("L'<b>estensimetro</b> è un sensore <b>resistivo</b>: una griglia di filo (o di lamina) sottilissima incollata su un supporto. Quando il pezzo su cui è incollato si <b>allunga</b>, il filo diventa più lungo e più sottile e la sua <b>resistenza aumenta</b>; quando si <b>accorcia</b>, diminuisce. Misura quindi la <b>deformazione</b>, e da questa la forza o il peso."),
+      memo("Formule", [
+        "deformazione: $$\\varepsilon=\\frac{\\Delta L}{L}$$ si misura in <b>µε</b> (microdeformazioni, $10^{-6}$)",
+        "$$\\frac{\\Delta R}{R}=GF\\cdot\\varepsilon$$",
+        "<b>GF</b> = gauge factor (fattore di taratura), circa <b>2</b> per i metalli",
+        "valori tipici: $R=120$ Ω o 350 Ω",
+      ]),
+      p("<b>Esempio</b>: $R=120$ Ω, $GF=2$, $\\varepsilon=1000$ µε $=10^{-3}$: $\\Delta R=2\\cdot10^{-3}\\cdot120=0{,}24$ Ω. Una variazione così piccola Arduino non la vede con un semplice partitore: serve un <b>ponte di Wheatstone</b> e un <b>amplificatore</b>."),
+      memo("Ponte di Wheatstone", [
+        "4 resistenze a rombo, alimentate da $V_s$; l'uscita è la differenza tra i due punti centrali",
+        "a riposo il ponte è <b>bilanciato</b>: $V_{out}=0$",
+        "ponte a 1/4 (un estensimetro attivo): $$V_{out}\\approx V_s\\cdot\\frac{GF\\cdot\\varepsilon}{4}$$",
+        "ponte intero (4 attivi, come nella cella di carico): $V_{out}=V_s\\cdot GF\\cdot\\varepsilon$",
+        "con $V_s=5$ V, $GF=2$, $\\varepsilon=10^{-3}$: 2,5 mV (1/4) e 10 mV (intero): <b>millivolt</b>",
+      ]),
+    ], dx: [
+      memo("Cella di carico + HX711", [
+        "<b>cella di carico</b>: barretta di alluminio con 4 estensimetri a ponte; fili rosso E+, nero E−, verde A+, bianco A−",
+        "<b>HX711</b>: amplificatore + ADC a <b>24 bit</b> fatto per i ponti; guadagno <b>128</b> sul canale A (fondo scala circa ±20 mV con 5 V)",
+        "verso Arduino 2 fili: <b>DT</b> (dati) e <b>SCK</b> (clock), più VCC e GND",
+        "catena: forza → deformazione → ΔR → ponte (mV) → HX711 (numero) → Arduino → grammi",
+      ]),
+      passi("Lettura dell'HX711 (sketch sotto)", [
+        "aspetta che <b>DT</b> vada a LOW: il dato è pronto",
+        "24 impulsi su <b>SCK</b>: a ogni impulso legge un bit su DT, dal più significativo",
+        "un <b>25° impulso</b> sceglie canale A e guadagno 128 per la lettura dopo",
+        "il numero è in <b>complemento a 2</b>: se il bit 23 è 1 è negativo e si estende il segno",
+        "<b>tara</b>: media delle letture a vuoto, salvata nel setup",
+        "<b>taratura</b>: peso noto → $FATTORE=\\dfrac{lettura-tara}{grammi}$; poi $grammi=\\dfrac{lettura-tara}{FATTORE}$",
+      ]),
+      facile(["L'estensimetro è un elastico di filo: se lo tiri si allunga e fa più fatica a far passare corrente. Il ponte e l'HX711 servono a «sentire» una differenza piccolissima."]),
+    ] },
+    { t: "due", sx: [
+      p(codice("estensimetro_hx711")),
+    ], dx: [
+      occhio("Dettagli", [
+        "si fa la <b>media</b> di più letture: il segnale è piccolo e un po' rumoroso",
+        "il <b>FATTORE</b> (qui 420 conteggi al grammo) cambia da cella a cella: va trovato con un peso noto",
+        "con la libreria HX711 (bogde) le stesse cose sono <b>scale.begin(DT, SCK)</b>, <b>scale.tare()</b>, <b>scale.set_scale(f)</b>, <b>scale.get_units(n)</b>",
+        "variante: al posto dell'HX711 un amplificatore da strumentazione (INA125) e <b>analogRead</b>, molto meno preciso (10 bit)",
+      ]),
+    ] },
+    fonti("metodo standard (registro del 19/11: «sensore estensimetro»); sketch compilato per Arduino Uno."),
+    { t: "sez", testo: "9 · Domande tipiche della verifica" },
+    { t: "p", testo: "1. A cosa servono setup() e loop()? Che differenza c'è tra digitalRead e analogRead?<br>2. Calcola la resistenza per un LED rosso alimentato da un pin di Arduino.<br>3. Perché un pulsante ha bisogno di una resistenza di pull-down o di pull-up? Che cosa cambia con INPUT_PULLUP?<br>4. Che cosa sono i rimbalzi di un pulsante e come si eliminano?<br>5. Che differenza c'è tra un display a catodo comune e uno ad anodo comune? Come cambia lo sketch?<br>6. Scrivi il codice dei segmenti della cifra 7 (o di un'altra cifra).<br>7. Spiega come l'HC-SR04 misura la distanza: Trigger, Echo, tempo di volo, formula.<br>8. Da dove viene il numero 0,017? E perché si divide per 2?<br>9. Che cosa restituisce pulseIn? A che cosa serve il terzo parametro?<br>10. Perché la temperatura influisce sulla misura? Come si corregge?<br>11. Che differenza c'è tra un buzzer attivo e uno passivo? Che cosa fanno tone() e noTone()?<br>12. Come funziona il sensore di parcheggio? A che cosa serve map()?<br>13. Come si legge un fotoresistore con Arduino? Calcola la tensione su A0 per un valore di $R_{LDR}$.<br>14. Perché si mette l'isteresi nell'allarme crepuscolare?<br>15. Come funziona un estensimetro? Che cos'è il gauge factor?<br>16. Perché un estensimetro si mette in un ponte di Wheatstone e serve un amplificatore come l'HX711?<br>17. Che cosa sono tara e taratura di una bilancia con cella di carico?" },
 
-    { t: "sez", testo: "9 · Correzioni alla dispensa" },
+    { t: "sez", testo: "10 · Correzioni alla dispensa" },
     { t: "tab", intest: ["dove", "cosa c'è scritto", "giusto"], larghezze: ["22%", "39%", "39%"], righe: [
       ["p. 1, premessa", "il tempo misurato (millisecondi) viene moltiplicato per la velocità del suono", "microsecondi: pulseIn misura in µs e la velocità è in cm/µs"],
       ["p. 4, spiegazione dello sketch", "«Alla linea 4 la funzione pulseIn»", "pulseIn è alla riga 9 (la riga 4 è la parentesi graffa)"],
       ["p. 4", "senza ostacolo la funzione restituisce 0", "il sensore chiude l'eco dopo 38 ms: circa 646 cm; 0 solo con un timeout in pulseIn (sez. 5)"],
       ["p. 7, sketch completo", "nel setup manca dht.begin()", "aggiungere dht.begin(); con la libreria Adafruit è necessario"],
     ] },
-    { t: "p", testo: "<i>Conti, codici del display e compilazione di tutti e 6 gli sketch per Arduino Uno controllati da verifica.py: 30 controlli su 30 (lo sketch col DHT11 è compilato con un DHT.h finto, perché la libreria non è installata sul PC).</i>" },
+    { t: "p", testo: "<i>Conti, codici del display e compilazione di tutti e 7 gli sketch per Arduino Uno controllati da verifica.py: 36 controlli su 36 (lo sketch col DHT11 è compilato con un DHT.h finto, perché la libreria non è installata sul PC).</i>" },
   ],
 };

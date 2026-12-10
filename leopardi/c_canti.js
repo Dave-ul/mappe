@@ -1,0 +1,63 @@
+// Leopardi, parte C: materialismo, rapporto con il proprio tempo, Classicismo e Romanticismo, i due Leopardi (pp. 24-27);
+// i Canti: edizioni, titolo, i cinque gruppi (pp. 36-44; OCR pagine 22-25 e 34-42).
+const facile = (...righe) => ({ t: "box", tipo: "facile", titolo: "Detto semplice", righe });
+const memo = (titolo, ...righe) => ({ t: "box", tipo: "memo", titolo, righe });
+const p = (testo) => ({ t: "p", testo });
+
+module.exports = [
+  memo("Materialismo e sensismo (p. 24)",
+    "basi: <b>materialismo</b> ed <b>empirismo</b> da <b>John Locke</b> (1632-1704), diffusi tra gli illuministi francesi da <b>Condillac</b> (1714-1780), padre del <b>sensismo</b>",
+    "la conoscenza nasce dall'esperienza dei <b>sensi</b>, niente idee innate né forme a priori; procedimento <b>induttivo</b> (dal particolare al generale); la sintesi la fa l'<b>immaginazione</b> con un «colpo d'occhio»",
+    "<i>materialismo</i>: orientamento che riconduce tutto alla materia e alle sue leggi, escludendo realtà spirituali",
+    "«la mente nostra non può... concepire alcuna cosa oltre i limiti della materia» (601, 4 febbraio 1821): rifiuto dello <b>spiritualismo</b>",
+    "l'uomo è materia che sente e pensa: il pensiero dipende dallo <b>stato del corpo</b> (4288, 18 settembre 1827)",
+    "ma rifiuta che il suo pessimismo sia ridotto alla malattia (come faceva <b>Niccolò Tommaseo</b>, che legava la gobba al pessimismo): lettera a <b>Luigi De Sinner</b> del 24 maggio 1832, «confutare le mie osservazioni... piuttosto che accusare le mie malattie»",
+  ),
+  memo("Leopardi e le idee del suo tempo (pp. 24-25)",
+    "solitudine <b>storica</b>: materialista tra spiritualisti, disinteressato al progresso sociale e ai moti patriottici liberali (vano ogni sforzo di migliorare la condizione umana)",
+    "dopo un tentativo di conciliare pessimismo e cristianesimo, approda all'<b>ateismo</b> e rifiuta l'<b>antropocentrismo</b> (il cosmo non è fatto per l'uomo)",
+    "lontano dalla cultura idealistica e anti-illuministica della <b>Restaurazione</b> (periodo tra congresso di Vienna 1814-1815 e moti del 1848, che vuole ristabilire la situazione prima della Rivoluzione francese e di Napoleone) e dai romantici, che univano libertà e fede e credevano nel progresso illimitato",
+    "il benessere materiale non cancella l'infelicità dell'individuo; unico progresso della ragione: «<b>conoscere la falsità</b>» dei miti tenuti per certi (4192, 1 settembre 1826)",
+  ),
+  memo("Classicismo e Romanticismo (pp. 25-26)",
+    "due interventi non pubblicati: <i>Lettera ai Sigg. compilatori della «Biblioteca italiana»</i> (<b>1816</b>, risposta a Madame de Staël che invitava ad aprirsi alle letterature europee) e <i>Discorso di un italiano intorno alla poesia romantica</i> (<b>1818</b>, allo «Spettatore italiano»)",
+    "1816: il consiglio di leggere i moderni è «vanissimo»; i classici, spontanei e immaginosi, sono fonte di ogni poesia",
+    "1818: la poesia romantica è inautentica (eccesso, orrido, esotico, magico), lontana dalla «<b>celeste naturalezza</b>» dei classici (Omero, Virgilio, Dante, Petrarca, Ariosto); il fine della poesia è imitare la natura, «farcela vedere e sentire», e <b>dilettare</b>, non il rinnovamento civile",
+    "non imitare temi e contenuti antichi, ma ammirarne lo stile spontaneo: la «<b>bellissima negligenza</b>»; gli antichi descrivevano «con pochi colpi» lasciando l'immaginazione «errare nel vago e indeterminato» (100, 8 gennaio 1820)",
+    "posizione originale, «<b>classicismo romantico</b>»: lontano dal Romanticismo italiano educativo e religioso (Manzoni) e da quello europeo (patetico, languido, orrido), ma romantico per la fantasia creatrice, la centralità del soggetto, la tensione oltre i limiti, la lirica come protesta contro il mondo",
+  ),
+  memo("I due Leopardi: vita e morte (pp. 26-27)",
+    "oscillazione tra <b>vita e morte</b>: già prima della svolta del 1824, «il non essere sia preferibile all'essere» (2554, 5 luglio 1822)",
+    "ma resiste lo <b>slancio verso la vita</b>: proprio perché ha conosciuto l'intensità vitale sente la sua negazione come un'offesa; nessuno è così convinto della nullità delle cose da non aprirsi all'allegria se la fortuna gli sorride, «basta un vero nulla» (1651-1652, 5 settembre 1821)",
+    "l'uomo «<b>sensibile e immaginoso</b>» soffre di più ma vede il mondo «<b>doppio</b>»: con gli occhi una torre, una campagna, un suono di campana, con l'immaginazione un'altra torre, un'altra campagna, un altro suono; lì sta «tutto il bello e il piacevole delle cose» (4418, 30 novembre 1828)",
+  ),
+
+  { t: "sez", testo: "4 · I Canti (pp. 36-44)" },
+  facile("I <i>Canti</i> sono la raccolta di tutte le poesie di Leopardi. Si leggono in <b>cinque gruppi</b>: canzoni (politiche e filosofiche), idilli (paesaggio interiore), canti pisano-recanatesi (ricordo e illusioni perdute), ciclo di Aspasia (amore per Fanny), ultimi canti (<i>La ginestra</i>). Pensiero e poesia vanno sempre insieme: il «pensiero poetante»."),
+  memo("La forza conoscitiva della poesia (p. 36)",
+    "<i>citazione di apertura</i>: per <b>Marco Antonio Bazzocchi</b> (<i>Leopardi</i>, 2008) i <i>Canti</i> sono «un'opera in movimento» che segue il movimento di un pensiero e di una vita",
+    "pensiero e poesia nascono insieme: luglio 1817 lo <i>Zibaldone</i>, cinque mesi dopo <i>Il primo amore</i>",
+    "pensiero <b>analitico e sintetico</b>: la ragione deduce dall'esperienza, l'immaginazione coglie i rapporti tra le cose più lontane; il «gran poeta» ha la «facoltà di scoprire i <b>rapporti delle cose</b>» (1650, 7 settembre 1821)",
+    "«<b>pensiero poetante</b>»: pensiero mobile e talvolta contraddittorio anche nei versi; costante l'esigenza di serietà, verità, diritto alla felicità",
+  ),
+  memo("Edizioni e titolo (pp. 36-37)",
+    "<b>1831, Firenze</b>: prima edizione dei <i>Canti</i>, riunisce <i>Canzoni</i> (1824) e <i>Versi</i> (1826), dedica «<b>Agli amici suoi di Toscana</b>»",
+    "<b>1835, Napoli</b>: seconda edizione corretta e ampliata",
+    "<b>1845, Firenze, Le Monnier</b>: edizione definitiva curata da <b>Ranieri</b>, con <i>La ginestra</i> e <i>Il tramonto della luna</i>",
+    "titolo volutamente generico: «canto» = <b>poesia lirica</b>, accompagnata in origine dalla musica; la lirica è superiore a epica e dramma, «primogenito di tutti», propria anche dell'uomo incolto, «espressione libera e schietta» degli affetti (4234, 15 dicembre 1826); indica autonomia dalle forme metriche tradizionali e poesia come <b>consolazione</b>",
+    "ordine non sempre cronologico e spostamenti tra le edizioni: un disegno sfuggente, un «<b>libro della vita</b>» sempre rivisto",
+  ),
+  { t: "tab", larghezze: ["17%", "41%", "42%"], intest: ["gruppo", "temi", "stile, metrica, titoli e date"], righe: [
+    ["<b>canzoni</b> (1818-1823)", "dopo l'incontro con Giordani: <b>patriottismo</b>, decadenza dell'Italia nella Restaurazione, invito a imitare le virtù degli antichi; dopo il 1819 infelicità e rimpianto della grandezza antica (<i>Ad Angelo Mai</i>, 1820: Dante, Petrarca, Colombo, Ariosto, Tasso, Alfieri); prime crepe nella natura benigna nelle canzoni «<b>del suicidio</b>» (<i>Bruto minore</i> 1821, <i>Ultimo canto di Saffo</i> 1822)", "lingua alta e difficile, molte figure e <b>inversioni</b>, ritmo energico; io che interroga e accusa; canzone con forzature nelle rime. <i>All'Italia</i> (1818), <i>Sopra il monumento di Dante</i> (1818), <i>Ad Angelo Mai</i> (1820), <i>Nelle nozze della sorella Paolina</i> (1821), <i>A un vincitore nel pallone</i> (1821), <i>Bruto minore</i> (1821), <i>Ultimo canto di Saffo</i> (1822), <i>Alla Primavera</i> (1822), <i>Inno ai Patriarchi</i> (1822), <i>Alla sua donna</i> (1823)"],
+    ["<b>idilli</b> (1819-1821)", "«idillio» dal greco <i>eidýllion</i>, «quadretto» agreste (Teocrito, Mosco); per Leopardi «situazioni, affezioni, avventure storiche del mio animo» (<i>Disegni letterari</i>, 1828): paesaggio esterno e interiore, poesie private; crollo delle illusioni; conforto nel <b>ricordo</b> e nell'<b>immaginazione</b>", "più brevi, <b>endecasillabi sciolti</b>, lingua e sintassi semplici; parole di quiete («caro», «dolce», «quiete») contro parole di dolore («mi si stringe il core», «affanno»); parole del <b>vago</b> («ultimo», «interminati», «infinito», «lontan»). <i>L'infinito</i> (1819), <i>La sera del dì di festa</i> (1820), <i>Alla luna</i> (1819), <i>Il sogno</i> (1820), <i>La vita solitaria</i> (1821)"],
+    ["<b>canti pisano-recanatesi</b> (1828-1830)", "dopo il silenzio delle <i>Operette</i>; a Pisa ritrova l'immaginazione («tornato al mio buon tempo antico», 25 febbraio 1828) e i versi «all'antica» (2 maggio); poi i «<b>sedici mesi di notte orribile</b>» a Recanati; progetti mai fatti (<i>Storia di un'anima</i>, colloqui dell'io antico e dell'io nuovo); dal ricordo o da fatti quotidiani a conclusioni <b>universali</b>; alternanza di descrizione e riflessione", "musicali, vaghi, registri misti; nasce la «<b>canzone libera</b>» da <i>A Silvia</i>: endecasillabi e settenari liberi, rime senza schema, verso la metrica libera del Novecento. <i>Il risorgimento</i> (1828), <i>A Silvia</i> (1828), <i>Le ricordanze</i> (1829), <i>La quiete dopo la tempesta</i> (1829), <i>Il sabato del villaggio</i> (1829), <i>Canto notturno</i> (1829-1830), <i>Il passero solitario</i> (data incerta, 1828-1832)"],
+    ["<b>ciclo di Aspasia</b> (canti fiorentini)", "amore per <b>Fanny Targioni Tozzetti</b>; «Aspasia», la cortigiana compagna di <b>Pericle</b>; l'amore è forza che persuade alla vita ma è illusione («Sogno e palese error», <i>Il pensiero dominante</i>); amore <b>fratello della morte</b> (<i>Amore e morte</i>); poi la disillusione: «Amaro e noia / La vita, altro mai nulla; e fango è il mondo» (<i>A se stesso</i>)", "stile teso, deciso, incalzante, nel presente, senza memoria; in <i>A se stesso</i> frasi brevissime separate da punti. <i>Il pensiero dominante</i> (1830-1832), <i>Consalvo</i> (1833?), <i>Amore e morte</i> (1833), <i>A se stesso</i> (1833-1835?), <i>Aspasia</i> (Napoli, 1835)"],
+    ["<b>ultimi canti</b>", "canzoni <b>sepolcrali</b> (la morte separa chi si ama e disfa la bellezza); <i>Palinodia al marchese Gino Capponi</i> (finta ritrattazione, ironia contro i progressisti, l'economia, il denaro, le macchine, i giornali); satira <i>I nuovi credenti</i> (109 endecasillabi in terzine, fuori dal libro); <i>La ginestra</i>: gli uomini riconoscano nella natura la comune nemica; la <b>ragione</b> diventa lo strumento della <b>solidarietà</b>", "energici, sintassi ampia e complessa, toni sarcastici, amari, pietosi; <i>La ginestra</i> in canzone libera. <i>Sopra un basso rilievo antico sepolcrale</i> e <i>Sopra il ritratto di una bella donna</i> (1831-1835), <i>Il tramonto della luna</i> (1836), <i>La ginestra o il fiore del deserto</i> (1836)"],
+  ] },
+  p("Nelle canzoni civili Leopardi si lega ai patrioti liberali del Nord: Giordani scrive che girano per Piacenza «come fuoco elettrico» (5 febbraio 1819); a <b>Giuseppe Montani</b> (21 maggio 1819) Leopardi attribuisce alla letteratura la capacità di «destare gli spiriti addormentati di un popolo». <b>Monaldo</b>, per proteggerlo dalla polizia, impedisce la ristampa a Roma; intanto cresce la sfiducia nell'azione politica. Il 1819 è l'anno della mutazione «<b>dal bello al vero</b>». <i>Ad Angelo Mai</i> è dedicata al filologo che aveva scoperto il codice del <i>De republica</i> di Cicerone."),
+  { t: "tab", larghezze: ["16%", "21%", "21%", "21%", "21%"], intest: ["schema (p. 44)", "canzoni", "idilli", "pisano-recanatesi", "Aspasia e ultimi canti"], righe: [
+    ["temi", "patriottici: imitare le virtù degli antichi contro la decadenza dell'Italia", "privati e soggettivi: infelicità, crollo delle illusioni giovanili, ricordo del passato come conforto", "riflessioni universali a partire da esperienze personali o fatti quotidiani", "amore come sentimento nobile e amara delusione; temi filosofici e polemica contro le tendenze culturali del tempo"],
+    ["stile e metrica", "stile alto e difficile; canzone tradizionale con forzature", "vago e indefinito; endecasillabi sciolti, testi brevi, sintassi e lessico semplici", "vago e indefinito; canzone libera", "più teso e incalzante; stile energico, sarcastico e indignato; canzone libera"],
+    ["pensiero", "natura madre benevola, ragione causa di infelicità", "", "indifferenza della natura, universalità del dolore", "ragione come strumento per la solidarietà"],
+  ] },
+];

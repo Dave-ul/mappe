@@ -16,6 +16,10 @@ Mappe di formule da ricopiare a mano e portare in verifica e all'esame di Stato 
 | `figure-retoriche/` | `~/Documenti/Scuola/Mappe/Mappa_figure_retoriche.pdf` | Italiano, figure retoriche: dati in `figure.js`, spiegazione, esercizi e versi in `testi.json`; controlli `controlla.js` e `copertura.py` |
 | `storia-fascismo/` | `~/Documenti/Scuola/Mappe/Mappa_storia_fascismo.pdf` | Storia: dopoguerra, crisi del 1929 e regime fascista; mappa (`mappa_mentale.js`) e spiegazione (`spiegazione.js`, `inventario.tsv`) |
 | `italiano-coggle/` | `~/Documenti/Scuola/Mappe/Mappa_mentale_{Pascoli,DAnnunzio,Decadentismo}.pdf` | Italiano: mappe su Pascoli, d'Annunzio e Decadentismo dai contenuti Coggle, generate con `genera_albero.js`; spiegazione in `decadentismo/` |
+| `storia-1-4-5/` | `~/Documenti/Scuola/Mappe/Mappa_belle_epoque_guerra_rivoluzione_russa.pdf` | Storia: belle époque, Prima guerra mondiale, Rivoluzione russa; spiegazione, domande, `inventario.tsv`; 4 facciate |
+| `leopardi/` | `~/Documenti/Scuola/Mappe/Mappa_leopardi.pdf` | Italiano: Leopardi, spiegazione in più parti |
+| `verga/` | `~/Documenti/Scuola/Mappe/Mappa_verga.pdf` | Italiano: Naturalismo, Verismo e Verga, spiegazione in più parti |
+| `derivate-rolle/` | `~/Documenti/Scuola/Mappe/Mappa_rolle_lagrange.pdf` | Matematica: derivata, Lagrange, Rolle e conseguenze; spiegazione, esercizi, soluzioni, `verifica.py` |
 
 In comune nella radice:
 

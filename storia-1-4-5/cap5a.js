@@ -1,0 +1,97 @@
+// Capitolo 5 di "Noi di ieri, noi di domani" vol. 3: La Rivoluzione russa. Parte A: nuclei, par. 1-3 (pp. 142-150).
+const facile = (...righe) => ({ t: "box", tipo: "facile", titolo: "Detto semplice", righe });
+const memo = (titolo, ...righe) => ({ t: "box", tipo: "memo", titolo, righe });
+const parola = (titolo, testo) => ({ t: "box", titolo: `Parola chiave · ${titolo}`, righe: [testo] });
+const p = (testo) => ({ t: "p", testo });
+
+module.exports = [
+  { t: "salto" },
+  { t: "sez", testo: "Capitolo 5 · La Rivoluzione russa (pp. 142-165)" },
+  memo("I due nuclei del capitolo",
+    "<b>Nucleo 1, la Rivoluzione russa</b> (par. 1, 2, 4). <b>Cosa</b>: nel <b>febbraio 1917</b> una protesta popolare rovescia il regime degli zar; a <b>ottobre</b> i <b>bolscevichi</b> organizzano un'insurrezione e prendono il potere. <b>Perché è importante</b>: con le due rivoluzioni cambia radicalmente il regime della Russia.",
+    "<b>Nucleo 2, il regime comunista</b> (par. 2, 3, 5, 6). <b>Chi</b>: protagonista è <b>Lenin</b>, capo del partito e del governo fino al <b>1924</b>. <b>Cosa</b>: i bolscevichi instaurano un regime basato sulla «<b>dittatura del proletariato</b>», che presto diventa dittatura del partito bolscevico. <b>Perché è importante</b>: cambiano per sempre i rapporti tra la Russia e le potenze occidentali, che temono il contagio delle idee bolsceviche e sostengono le forze controrivoluzionarie.",
+  ),
+
+  // ---------------- par. 1 ----------------
+  { t: "sez", testo: "5.1 · Il crollo dell'impero zarista (pp. 142-144)" },
+  facile("Nel febbraio 1917 a Pietrogrado donne e operai affamati protestano, i soldati si uniscono a loro e lo zar Nicola II abdica. Nasce un <b>governo provvisorio</b> liberale, ma accanto a lui comandano i <b>soviet</b>, consigli di operai, contadini e soldati: è il «doppio potere»."),
+  p("<b>La rivoluzione di febbraio.</b> L'impero russo è la prima grande potenza a crollare sotto il peso della guerra. Nel 1917 la situazione è gravissima: due anni di sacrifici e di disfatte, i tedeschi dentro i confini, la fame nelle città. Il <b>23 febbraio</b> del calendario giuliano (<b>8 marzo</b> del gregoriano) scoppia a <b>Pietrogrado</b> (allora il nome di San Pietroburgo), capitale dell'impero, una grande protesta spontanea, guidata da tantissime <b>donne</b> (madri e mogli dei soldati; l'8 marzo era la Giornata internazionale della donna), dagli operai delle officine metallurgiche <b>Putilov</b> e da migliaia di lavoratori. Dopo quattro giorni di scontri, nella notte tra il <b>26 e il 27 febbraio</b> anche i <b>soldati</b> si uniscono agli insorti e rifiutano di tornare al fronte."),
+  p("La protesta si allarga a tutto il paese e diventa una rivoluzione contro gli zar, ritenuti responsabili del disastro. <b>Nicola II</b> abdica a favore del fratello <b>Michele</b>, che il <b>3 marzo 1917</b> rinuncia a sua volta: finisce la secolare monarchia dei <b>Romanov</b>."),
+  parola("Calendario giuliano", "in vigore nell'impero russo ortodosso; in Occidente era stato sostituito nel <b>1582</b> dal calendario <b>gregoriano</b> (di papa Gregorio XIII). I bolscevichi lo aboliscono nel <b>1918</b> per rompere con la Chiesa ortodossa. Per questo le date russe del 1917 sono indietro di 13 giorni."),
+  p("<b>I nuovi partiti nella Russia rivoluzionaria.</b> Tra fine Ottocento e inizio Novecento nascono partiti liberali e socialisti, spesso semiclandestini per le persecuzioni zariste:"),
+  { t: "tab", larghezze: ["28%", "72%"], intest: ["partito", "idee"], righe: [
+    ["<b>Partito costituzionale democratico</b> («<b>cadetti</b>», dalle iniziali KD)", "<b>liberale</b>: modernizzare la Russia con il Parlamento (la <b>Duma</b>); prima monarchici, poi repubblicani"],
+    ["<b>Partito socialdemocratico</b>", "<b>marxista</b>, rivolto agli operai; nel congresso del <b>1903</b> si divide: <b>bolscevichi</b> («maggioritari»), partito centralizzato di soli <b>rivoluzionari di professione</b>; <b>menscevichi</b> («minoritari»), moderati, sul modello della SPD tedesca, aperti ai sindacati e a chiunque ne condivida i principi"],
+    ["<b>Partito socialista rivoluzionario</b>", "erede del <b>populismo</b> ottocentesco, forte tra i <b>contadini</b>: un «<b>socialismo agrario</b>» basato sulla cooperazione tra contadini"],
+  ] },
+  p("<b>Il «doppio potere».</b> A fine febbraio la Duma nomina un <b>governo provvisorio</b> guidato dal principe <b>Georgij L'vov</b>: tutti cadetti tranne il socialista rivoluzionario <b>Aleksandr Kerenskij</b>, ministro della Giustizia; lo appoggiano borghesia e ceti medi urbani, che vogliono una Russia liberale e parlamentare. Intanto rinascono i <b>soviet</b>, organi di <b>autogoverno</b> eletti da <b>operai, contadini e soldati</b>, già comparsi nella rivoluzione del <b>1905</b>: dominati da socialrivoluzionari e menscevichi (i bolscevichi, tra il 1903 e la guerra, sono diventati minoritari), diventano l'unica autorità che funziona davvero a livello locale."),
+  { t: "tab", larghezze: ["50%", "50%"], intest: ["potere centrale: governo provvisorio", "potere locale: soviet"], righe: [
+    ["dominato dai liberali (cadetti)", "dominato dai socialisti (socialrivoluzionari, menscevichi)"],
+    ["espressione della borghesia", "espressione del popolo (operai, contadini, soldati)"],
+    ["ha bisogno dei soviet, che controllano le masse", "si appoggiano al governo, l'unico che può trattare con lo Stato maggiore ed evitare una controrivoluzione"],
+  ] },
+  p("<b>Le diverse posizioni sulla guerra.</b> Il governo vuole continuare la guerra con gli stessi obiettivi, per rispettare gli accordi con gli Alleati; per i soviet la guerra, imperialista ed estranea al socialismo, deve continuare solo come <b>guerra difensiva</b> del territorio. Prevale la linea dei soviet, e nel governo entrano diversi menscevichi e socialrivoluzionari."),
+  { t: "p", testo: "<i>Fonte: libro pp. 142-144.</i>" },
+
+  // ---------------- par. 2 ----------------
+  { t: "sez", testo: "5.2 · La Rivoluzione d'ottobre (pp. 144-146)" },
+  facile("Lenin torna dalla Svizzera con le <b>tesi di aprile</b>: pace subito, terra ai contadini, tutto il potere ai soviet. A luglio un'insurrezione fallisce, ad agosto il generale <b>Kornilov</b> tenta un colpo di Stato contro il governo e i bolscevichi lo fermano: diventano i salvatori della rivoluzione. Il <b>24-25 ottobre 1917</b> prendono il Palazzo d'Inverno e il potere."),
+  p("<b>Lenin e le «tesi di aprile».</b> A febbraio molti rivoluzionari sono in esilio, tra cui il capo bolscevico <b>Lenin</b> (pseudonimo di <b>Vladimir Il'ič Ul'janov</b>), in <b>Svizzera</b>. Il <b>3 aprile</b> rientra attraversando la <b>Germania</b>, che lascia passare il treno sperando che i bolscevichi indeboliscano ancora la Russia. A Pietrogrado presenta le <b>«tesi di aprile»</b>:"),
+  memo("Le tesi di aprile",
+    "abbandonare il <b>difensivismo rivoluzionario</b>: <b>pace a ogni costo</b>",
+    "<b>terra ai contadini</b>",
+    "rottura con il governo provvisorio e <b>tutto il potere ai soviet</b>",
+    "presa del potere con una <b>nuova rivoluzione proletaria e contadina</b>",
+  ),
+  p("L'ultimo punto contraddice il <b>marxismo</b>, per cui la rivoluzione socialista è possibile solo dove il capitalismo è avanzato, non in un paese arretrato: Lenin sostiene invece che nella Russia contadina si può fare senza passare da una fase borghese, con la <b>presa violenta del potere</b>; per questo i bolscevichi hanno un corpo armato, le <b>guardie rosse</b>. Gli altri dirigenti diffidano, i giovani bolscevichi approvano."),
+  p("<b>La crisi estiva.</b> Il governo non riporta stabilità: i soldati, stremati, sono pronti ad ammutinarsi e disertare; gli operai, pur avendo ottenuto libertà di <b>parola, sciopero, associazione</b>, soffrono la crisi economica; i contadini vogliono la pace e la redistribuzione delle terre. Il <b>3-4 luglio</b> a Pietrogrado soldati vicini a bolscevichi e anarchici tentano un'insurrezione spontanea per rovesciare il governo e finire la guerra: è repressa dall'esercito con l'aiuto del soviet di Pietrogrado (ancora a maggioranza menscevica e socialrivoluzionaria); molti capi bolscevichi sono arrestati, <b>Lenin fugge in Finlandia</b>."),
+  p("<b>Il tentativo di colpo di Stato controrivoluzionario.</b> L'vov si dimette e diventa primo ministro <b>Kerenskij</b>, ministro della Guerra, che lancia una grande offensiva in <b>Galizia</b> (tra Ucraina e Polonia): una disfatta che distrugge la credibilità di Stato maggiore e governo. Ad <b>agosto</b> il generale zarista <b>Lavr Kornilov</b> chiede pieni poteri per riportare la disciplina (pena di morte per i disertori, divieto di assemblea, censura per i soldati); Kerenskij rifiuta e Kornilov fa marciare le sue truppe sulla capitale per <b>rovesciare il governo</b>. Kerenskij allora <b>libera i capi bolscevichi</b>, gli unici con una forte milizia armata: il loro intervento è decisivo, il colpo fallisce e Kornilov è arrestato."),
+  p("<b>I bolscevichi al potere.</b> I bolscevichi sono i veri vincitori: si prendono il merito di aver salvato la rivoluzione e i capi escono di prigione o dalla clandestinità. Li aiutano anche la crisi del governo e dell'esercito (ufficiali senza autorità) e la radicalizzazione delle campagne: da luglio i contadini prendono le terre, devastano le case signorili e a volte uccidono i padroni; sono colpiti anche i <b>kulaki</b>, contadini benestanti costretti a cedere le risorse «in eccedenza». I bolscevichi ottengono la <b>maggioranza nei soviet</b> di Pietrogrado e Mosca, e si diffondono i loro slogan: «<b>Tutto il potere ai soviet!</b>», «<b>Pace a ogni costo!</b>», «<b>La terra ai contadini!</b>». Lenin, rientrato di nascosto in treno, decide che è il momento dell'insurrezione armata: tra il <b>24 e il 25 ottobre 1917</b> (6-7 novembre gregoriano) i bolscevichi occupano i punti strategici di Pietrogrado (ponti sulla <b>Neva</b>, poste, stazioni) e il giorno dopo il <b>Palazzo d'Inverno</b>, sede del governo; Kerenskij fugge."),
+  { t: "tab", larghezze: ["30%", "70%"], intest: ["data (calendario giuliano)", "1917 in Russia"], righe: [
+    ["23-27 febbraio", "rivoluzione di febbraio a Pietrogrado"],
+    ["3 marzo", "Michele rinuncia al trono: fine dei Romanov; governo provvisorio di L'vov e soviet"],
+    ["3 aprile", "Lenin torna in Russia: tesi di aprile"],
+    ["3-4 luglio", "insurrezione fallita; Lenin fugge in Finlandia"],
+    ["estate", "Kerenskij capo del governo; offensiva fallita in Galizia"],
+    ["agosto", "colpo di Stato di Kornilov contro il governo, fermato dai bolscevichi"],
+    ["<b>24-25 ottobre</b>", "Rivoluzione d'ottobre: presa del Palazzo d'Inverno"],
+  ] },
+  { t: "p", testo: "<i>Fonte: libro pp. 144-146.</i>" },
+
+  // ---------------- par. 3 ----------------
+  { t: "sez", testo: "5.3 · Il nuovo regime bolscevico (pp. 147-150)" },
+  facile("Lenin dà la pace e la terra, nazionalizza fabbriche e banche, introduce le 8 ore. Ma chiude i giornali, crea la polizia politica <b>Ceka</b> e scioglie l'Assemblea costituente dove aveva perso: è la «dittatura del proletariato». Alle donne dà diritti che nessun altro paese dava: divorzio, parità, maternità, aborto legale."),
+  p("<b>I primi provvedimenti.</b> Lenin fa approvare un documento che dà formalmente <b>tutto il potere ai soviet</b>. Il <b>congresso panrusso dei soviet</b>, aperto il <b>25 ottobre</b> (menscevichi e socialrivoluzionari lo abbandonano per protesta), ratifica due decreti:"),
+  { t: "due", sx: "<b>decreto sulla pace</b>: chiede la fine della guerra e afferma il <b>diritto all'autodeterminazione</b> di tutti i popoli; vuole delegittimare l'imperialismo europeo e diffondere la rivoluzione negli altri paesi", dx: "<b>decreto sulla terra</b>: <b>abolisce la proprietà privata della terra</b>, che passa ai soviet dei contadini; legittima le occupazioni dell'estate" },
+  memo("Un documento per capire (p. 147) · Il decreto sulla terra",
+    "approvato dal 2° Congresso panrusso dei soviet nella notte del <b>26 ottobre (8 novembre) 1917</b>",
+    "abolito subito e <b>senza indennità</b> il diritto dei proprietari fondiari sulla terra",
+    "terre signorili, monastiche ed ecclesiastiche, con scorte, edifici e arredi, passano al <b>Comitato agrario</b> e al <b>soviet distrettuale</b> dei contadini fino all'Assemblea nazionale; ogni danno alla proprietà confiscata, che ora è di tutto il popolo, è reato grave punito dalla Corte rivoluzionaria",
+    "<b>esente da confisca</b> la terra di <b>contadini</b> comuni e di <b>cosacchi</b> che servono come soldati semplici",
+    "<i>immagine</i>: Boris Kustodiev, <i>Il bolscevico</i> (1920 circa)",
+  ),
+  memo("Altri provvedimenti",
+    "<b>nazionalizzazione</b> di industrie e banche, <b>controllo operaio</b> delle imprese (con difficoltà e resistenze di amministratori e sindacati)",
+    "<b>giornata di 8 ore</b>, divieto del <b>lavoro infantile</b>, assicurazione obbligatoria contro disoccupazione e malattia",
+    "nuovo governo, il <b>Consiglio dei commissari del popolo</b> (15 membri) guidato da Lenin, con <b>Lev Trotskij</b> (ex menscevico) agli Esteri e <b>Iosif Vissarionovič Džugašvili</b>, detto <b>Stalin</b>, alle Nazionalità: Lenin è insieme capo del governo e del partito",
+    "<b>stretta autoritaria</b>: chiusi alcuni giornali, controllo di radio e telegrafi, confiscati i beni della Chiesa e dello zar; nasce la polizia politica <b>Ceka</b>, seguita dai «<b>tribunali rivoluzionari</b>» contro i «nemici della rivoluzione»",
+  ),
+  parola("Ceka", "polizia politica sotto il Partito comunista; dal <b>1922</b> diventa <b>GPU</b>, ente statale con compiti di polizia politica e segreta, sicurezza nazionale e controspionaggio; con Stalin <b>NKVD</b>, dal <b>1954 KGB</b>; chiusa nel <b>1991</b>."),
+  p("<b>Verso la «dittatura del proletariato».</b> A <b>novembre 1917</b> si vota a suffragio universale per l'<b>Assemblea costituente</b>: i bolscevichi prendono solo il <b>25%</b>, i socialrivoluzionari il <b>58%</b> grazie alle campagne. I bolscevichi prima cercano di impedirne la riunione, poi la <b>sciolgono con la forza</b>; Lenin la accusa di essere strumento del parlamentarismo borghese. A <b>luglio 1918</b> entra in vigore una <b>Costituzione</b>: Stato <b>federale</b> con una certa autonomia per le regioni con etnie diverse; nel preambolo, la <i>Dichiarazione dei diritti del popolo lavoratore e sfruttato</i> proclama l'abolizione dello sfruttamento dell'uomo sull'uomo e un socialismo che porterà all'abolizione delle classi e dello Stato."),
+  p("Per Lenin serve, almeno all'inizio, la <b>dittatura del proletariato</b>: gli «sfruttatori» (aristocratici, ricchi borghesi, proprietari terrieri, anche i kulaki) sono esclusi dalla politica. I bolscevichi ignorano legalità e principi democratici, convinti di rappresentare la maggioranza. Per Lenin la libertà dei lavoratori non è tanto il voto in una democrazia, quanto l'<b>emancipazione economica</b>: abolire la proprietà privata della terra e mettere in comune i mezzi di produzione (<i>vignetta del 1920</i>: Lenin fa piazza pulita di re, capitalisti e religiosi)."),
+  p("<b>La rivoluzione del diritto e la condizione femminile.</b> Per i bolscevichi la <b>famiglia</b>, luogo dell'individualismo e dell'egoismo borghesi, frena il socialismo: riformano il diritto di famiglia e stabiliscono la <b>parità giuridica tra i generi</b>."),
+  { t: "tab", larghezze: ["24%", "76%"], intest: ["data", "diritti delle donne nella Russia bolscevica"], righe: [
+    ["19 dicembre 1917", "<b>divorzio</b> in tribunale o all'ufficio di stato civile, se lo vogliono entrambi"],
+    ["20 dicembre 1917", "abolito il <b>matrimonio religioso</b>, semplificato quello civile"],
+    ["1918", "<b>Codice rivoluzionario di famiglia</b>: sparisce la potestà del marito, parità dei coniugi verso i figli, <b>congedo di maternità</b> e tutele per le lavoratrici, <b>asili</b> per i figli dei lavoratori: leggi senza uguali nel mondo di allora"],
+    ["1919", "nasce lo <b>Ženotdel</b>, Sezione femminile del Comitato centrale del partito"],
+    ["1920", "<b>aborto</b> depenalizzato; dal 1921 gratuito nelle strutture pubbliche"],
+  ] },
+  p("<b>Lo Ženotdel</b> deve ridimensionare la famiglia e spingere le donne alla politica attiva: regola conflitti di lavoro e domestici, propone leggi e modifiche ai decreti, fa campagne di <b>alfabetizzazione</b> e contro la prostituzione, controlla le <b>quote femminili</b> nei soviet e nelle assunzioni, scuole e orfanotrofi; educa le donne, e delegate elette dalle colleghe seguono corsi annuali e collaborano con soviet e tribunali (<i>cartolina di p. 149</i>: le unità femminili di combattimento volute dal governo Kerenskij nel 1917)."),
+  p("<b>Una rivoluzione anche culturale.</b> Per mantenere il potere i bolscevichi creano subito la propaganda: dal <b>1917</b> il <b>Dipartimento per l'agitazione e la propaganda (Agit-Prop)</b> spiega obiettivi e conquiste della rivoluzione fino alle campagne più lontane, con <b>treni speciali</b> che portano <b>manifesti e film</b>, comprensibili anche ai tanti <b>analfabeti</b>, soprattutto contadini. Ci lavorano artisti delle Avanguardie e del Futurismo russo: il poeta <b>Vladimir Majakovskij</b> e l'artista e fotografo <b>Aleksandr Rodčenko</b>. Temi: condanna delle classi «sfruttatrici» (capitalisti, religiosi, kulaki), più produttività, lotta ai nemici del popolo, celebrazione delle conquiste, e soprattutto l'invito, specie alle donne, a <b>leggere e istruirsi</b>."),
+  memo("Storia per immagini (p. 150) · «Ciò che la rivoluzione d'ottobre ha dato a operaie e contadine» (1920)",
+    "uno dei primi manifesti che lega la rivoluzione a una figura femminile: una donna del popolo su una roccia con la scritta «La terra ai contadini, le fabbriche agli operai», un martello in mano e un falcetto accanto, guarda un sole radioso",
+    "indica una <b>biblioteca</b>, un <b>asilo nido</b>, una <b>mensa popolare</b>, una <b>scuola serale</b> per adulti: istituzioni che liberano le donne dall'ignoranza e da una società maschilista e patriarcale",
+  ),
+  { t: "p", testo: "<i>Fonte: libro pp. 147-150.</i>" },
+];
