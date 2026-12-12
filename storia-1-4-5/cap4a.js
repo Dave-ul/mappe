@@ -54,6 +54,7 @@ module.exports = [
   ] },
   parola("Mobilitazione", "insieme delle operazioni per la chiamata alle armi: un esercito è mobilitato quando passa dallo stato di pace alla preparazione alla guerra."),
   { t: "due", sx: "<b>Intesa</b> o <b>Alleati</b>: Francia, Gran Bretagna, Russia; poi Giappone (1914), Italia (1915), Portogallo e Romania (1916), Stati Uniti (1917)", dx: "<b>Imperi centrali</b>: Germania, Austria-Ungheria; poi impero ottomano (1914) e Bulgaria (1915)" },
+  { t: "box", tipo: "occhio", titolo: "Quaderno del 12/12", righe: ["Nel quaderno fotografato il 12/12 il Giappone entra nell'Intesa insieme all'Italia nel 1915: per il libro entra nel <b>1914</b>, subito, per prendersi le colonie tedesche in Estremo Oriente."] },
   p("Così, per l'effetto <b>domino delle alleanze</b>, il conflitto tra Austria e Serbia diventa una guerra mondiale."),
   p("<b>L'entusiasmo per la guerra.</b> Le dichiarazioni di guerra sono accolte con favore, perfino con gioia, da molta gente, soprattutto dai <b>ceti medi</b> (<i>foto di p. 108</i>: giovani a Berlino inneggiano alla guerra, 1914). Motivi:"),
   memo("Perché tanti vogliono la guerra",

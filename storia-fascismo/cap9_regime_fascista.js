@@ -315,6 +315,8 @@ module.exports = [
     "teologico o razziale, l'antisemitismo rende più facile accettare l'esclusione degli ebrei italiani",
   ] },
 
+  { t: "box", tipo: "occhio", titolo: "Quaderno del 12/12", righe: ["Nel quaderno fotografato il 12/12 le leggi razziali «non suscitarono proteste né da parte dell'opinione pubblica né da parte della Chiesa». Il libro è più preciso: poche proteste, ma la Chiesa non è unita e <b>Pio XI</b> chiama l'antisemitismo «inammissibile»."] },
+
   // ---------------- sintesi ----------------
   { t: "sez", testo: "9.6 · Sintesi del capitolo e date essenziali (pp. 282-283)" },
   { t: "box", tipo: "memo", titolo: "Nucleo 1 in breve", righe: [
