@@ -1,7 +1,7 @@
 // Mappa di inglese tecnico (A4 verticale, nero + blu, forme miste): Sensing Technologies e The Automotive Industry
 // and the Environment. Tutte le parole di contenuto_mappa.js (versione a riquadri, sostituita) e, dal 2026-12-09,
 // le parole chiave della spiegazione completa (spiegazione.js) per riempire il foglio. Dalla radice del repo:
-// node genera_albero.js inglese-unit13-15 ~/Documenti/Scuola/Mappe/Mappa_inglese_unit13-15.pdf
+// node genera_albero.js inglese-unit13-15 ~/Documenti/Scuola/Mappe/Inglese/Mappa_inglese_unit13-15.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

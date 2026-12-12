@@ -1,7 +1,7 @@
 // Mappa sugli integrali indefiniti nello stile unico ad albero (A4 verticale fronte-retro, nero + blu).
 // Contiene tutte le parole e formule di contenuto_mappa.js (versione a riquadri, sostituita) e, dal 2026-12-09,
 // le formule della spiegazione completa (libro cap. 22, appunti 12/10-23/11) per riempire il foglio.
-// Dalla radice del repo: node genera_albero.js integrali ~/Documenti/Scuola/Mappe/Mappa_integrali.pdf
+// Dalla radice del repo: node genera_albero.js integrali ~/Documenti/Scuola/Mappe/Matematica/Mappa_integrali.pdf
 
 const facciate = [
   {
@@ -38,7 +38,12 @@ const facciate = [
           <tr><td>$\\frac{\\text{polinomio}}{\\text{polinomio}}$</td><td><b>fratte</b></td></tr>
         </table>` },
       ] },
-      { n: 5, h: "Immediati", da: "derivate lette al contrario", foglie: [
+      { n: 5, h: "Derivate che servono", foglie: [
+        { t: "<b>prodotto</b>: $D[f\\cdot g]=f'g+f\\,g'$" },
+        { t: "<b>composta</b>: $D[f(g)]=f'(g)\\cdot g'$" },
+        { t: "$D[x^n]=n\\,x^{n-1}$, $D[a^x]=a^x\\ln a$" },
+      ] },
+      { n: 6, h: "Immediati", da: "derivate lette al contrario", foglie: [
         { t: `<table>
           <tr><th>$f(x)$</th><th>$\\int f(x)\\,dx$</th></tr>
           <tr><td>$k$</td><td>$kx+c$</td></tr>
@@ -52,20 +57,17 @@ const facciate = [
           <tr><td>$\\frac{1}{\\sin^2x}$</td><td>$-\\cot x+c$</td></tr>
           <tr><td>$\\frac{1}{\\sqrt{1-x^2}}$</td><td>$\\arcsin x+c$</td></tr>
           <tr><td>$\\frac{1}{1+x^2}$</td><td>$\\arctan x+c$</td></tr>
+          <tr><td>$\\tan x$</td><td>$-\\ln|\\cos x|+c$</td></tr>
+          <tr><td>$\\cot x$</td><td>$\\ln|\\sin x|+c$</td></tr>
         </table>` },
-        { t: "prima riscrivo: $\\sqrt[n]{x^m}=x^{\\frac mn}$, $\\frac{1}{x^n}=x^{-n}$" },
       ] },
-      { n: 6, h: "Prima riscrivo", foglie: [
+      { n: 7, h: "Prima riscrivo", foglie: [
+        { t: "$\\sqrt[n]{x^m}=x^{\\frac mn}$, $\\frac{1}{x^n}=x^{-n}$" },
         { t: "$x^a\\cdot x^b=x^{a+b}$, $\\frac{x^a}{x^b}=x^{a-b}$" },
         { t: "$a^{x+1}=a\\cdot a^x$, $\\frac{a^x}{b^x}=\\left(\\frac ab\\right)^x$" },
         { t: "spezzo: $\\frac{A+B}{x}=\\frac Ax+\\frac Bx$" },
         { t: "semplifico: $\\frac{x^2-4}{x-2}=x+2$" },
         { t: "sviluppo i quadrati: $(a+b)^2=a^2+2ab+b^2$" },
-      ] },
-      { n: 7, h: "Derivate che servono", foglie: [
-        { t: "<b>prodotto</b>: $D[f\\cdot g]=f'g+f\\,g'$" },
-        { t: "<b>composta</b>: $D[f(g)]=f'(g)\\cdot g'$" },
-        { t: "$D[x^n]=n\\,x^{n-1}$, $D[a^x]=a^x\\ln a$" },
       ] },
       { n: 8, h: "Errori da evitare", foglie: [
         { t: "sempre $+c$; modulo nel $\\ln|\\ldots|$" },

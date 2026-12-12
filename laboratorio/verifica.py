@@ -117,6 +117,11 @@ ok("es. umidita' estremi -5 e +5", (4 * (1.5 - 2.75), 4 * (4 - 2.75)) == (-5, 5)
 ok("es. umidita' 50k/12,5k = 4", 50 / 12.5 == 4)
 ok("es. umidita' con E12 47k/12k = 3,92 -> +-4,9 V", vicino(47 / 12, 3.92) and vicino(47 / 12 * 1.25, 4.9, 0.02))
 
+# mappa, aggiunte del 2026-12-12 dall'esercizio LM35 del 10/12 (lab-lm35)
+ok("mappa LSB = 5 V / 1024 = 4,88 mV", vicino(5 / 2**10 * 1000, 4.88))
+ok("mappa Vout = Av 10 mV/°C T: 0-70 °C -> 0-5 V con Av = 5/0,7", vicino(5 / 0.7 * 0.010 * 70, 5.0))
+ok("mappa scarto % = (Av,reale - Av)/Av 100", vicino((23.2 - 22) / 22 * 100, 5.45, 0.01))
+
 falliti = [n for n, c in controlli if not c]
 print(f"{len(controlli) - len(falliti)}/{len(controlli)}")
 for n in falliti:

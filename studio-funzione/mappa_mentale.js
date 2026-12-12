@@ -1,7 +1,7 @@
 // Mappa sullo studio di funzione nello stile ad albero (A4 verticale, nero + blu): unisce il foglio 1 (la procedura,
 // già in studio-funzione/) e il foglio 2 (gli strumenti, già in studio-funzione2/). Stesse parole e formule dei due
 // contenuto_mappa.js, senza dimostrazioni né esempi. Dalla radice del repo:
-// node genera_albero.js studio-funzione ~/Documenti/Scuola/Mappe/Mappa_studio_funzione.pdf
+// node genera_albero.js studio-funzione ~/Documenti/Scuola/Mappe/Matematica/Mappa_studio_di_funzione.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 
@@ -85,7 +85,7 @@ const facciate = [
     ],
   },
   {
-    centro: "Studio di funzione · derivate seconde, limiti e continuità<br><small>retro · derivata prima e seconda · strumenti</small>",
+    centro: "Studio di funzione · derivate seconde, limiti e continuità<br><small>retro · derivata seconda · strumenti</small>",
     rami: [
       { n: 1, h: "Segno di $f''$", foglie: [
         { t: tab(["$f''$", "$f$"], [
@@ -103,27 +103,7 @@ const facciate = [
           ["$\\lim f=l$ finito, ma $\\neq f(x_0)$ o $f(x_0)$ non c'è", "terza (eliminabile)"],
         ]) },
       ] },
-      { n: 3, h: "Composte ($g=g(x)$; con $g=x$ le fondamentali)", foglie: [
-        { t: "$k'=0$, &nbsp;$x'=1$" },
-        { t: tab(["$y$", "$y'$"], [
-          ["$g^{\\,n}$", "$n\\,g^{\\,n-1}\\,g'$"],
-          ["$\\sqrt g$", "$\\frac{g'}{2\\sqrt g}$"],
-          ["$\\sqrt[n]{g}$", "$\\frac{g'}{n\\sqrt[n]{g^{\\,n-1}}}$"],
-          ["$\\frac1g$", "$-\\frac{g'}{g^2}$"],
-          ["$e^g$", "$e^g\\,g'$"],
-          ["$a^g$", "$a^g\\ln a\\,g'$"],
-          ["$\\ln|g|$", "$\\frac{g'}{g}$"],
-          ["$\\sin g$", "$\\cos g\\,g'$"],
-          ["$\\cos g$", "$-\\sin g\\,g'$"],
-          ["$\\tan g$", "$\\frac{g'}{\\cos^2g}$"],
-          ["$\\arcsin g$", "$\\frac{g'}{\\sqrt{1-g^2}}$"],
-          ["$\\arctan g$", "$\\frac{g'}{1+g^2}$"],
-        ]) },
-      ] },
-      { n: 4, h: "Regole", foglie: [
-        { t: "$(f\\,g)'=f'g+f\\,g'$ &nbsp;&nbsp; $\\left(\\frac fg\\right)'=\\frac{f'g-f\\,g'}{g^2}$ &nbsp;&nbsp; $(k\\,f)'=k\\,f'$" },
-      ] },
-      { n: 5, h: "Limiti notevoli ($x\\to0$)", foglie: [
+      { n: 3, h: "Limiti notevoli ($x\\to0$)", foglie: [
         { t: tab(["limite", "vale"], [
           ["$\\frac{\\sin x}{x}$", "$1$"],
           ["$\\frac{1-\\cos x}{x^2}$", "$\\frac12$"],
@@ -134,14 +114,14 @@ const facciate = [
         ]) },
         { t: "$\\left(1+\\frac{k}{x}\\right)^x\\to e^k$ per $x\\to\\pm\\infty$" },
       ] },
-      { n: 6, h: "Gerarchia ($x\\to+\\infty$)", foglie: [
+      { n: 4, h: "Gerarchia ($x\\to+\\infty$)", foglie: [
         { t: "$\\ln x\\ll x^a\\ll e^x$ &nbsp;($a>0$): vince il più forte" },
       ] },
-      { n: 7, h: "Disequazioni irrazionali", da: "dominio e segno", foglie: [
+      { n: 5, h: "Disequazioni irrazionali", da: "dominio e segno", foglie: [
         { t: "$\\sqrt A\\geq B$ → $\\begin{cases}B<0\\\\A\\geq0\\end{cases}\\cup\\begin{cases}B\\geq0\\\\A\\geq B^2\\end{cases}$" },
         { t: "$\\sqrt A\\leq B$ → $\\begin{cases}A\\geq0\\\\B\\geq0\\\\A\\leq B^2\\end{cases}$" },
       ] },
-      { n: 8, h: "Forme indeterminate: vedo → faccio", foglie: [
+      { n: 6, h: "Forme indeterminate: vedo → faccio", foglie: [
         { t: tab(["forma", "faccio"], [
           ["$+\\infty-\\infty$", "raccolgo il termine più forte; radici: razionalizzo"],
           ["$\\frac\\infty\\infty$", "raccolgo il grado massimo, gerarchia"],
@@ -150,13 +130,6 @@ const facciate = [
           ["$1^\\infty$, $0^0$, $\\infty^0$", "$f^{\\,g}=e^{\\,g\\ln f}$"],
         ]) },
         { t: "$\\frac00$, $\\frac\\infty\\infty$ → De L'Hôpital: $\\lim\\frac fg=\\lim\\frac{f'}{g'}$" },
-      ] },
-      { n: 9, h: "Altre derivate", foglie: [
-        { t: tab(["$y$", "$y'$"], [
-          ["$\\cot g$", "$-\\frac{g'}{\\sin^2g}$"],
-          ["$\\arccos g$", "$-\\frac{g'}{\\sqrt{1-g^2}}$"],
-          ["$\\log_a g$", "$\\frac{g'}{g\\ln a}$"],
-        ]) },
       ] },
     ],
   },

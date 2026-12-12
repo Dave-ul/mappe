@@ -1,4 +1,4 @@
-// Spiegazione degli integrali indefiniti (libro cap. 22 pp. 1234-1253, quaderno Saber dal 12/10 al 23/11, lavagna del 18/11 dalla chiavetta).
+// Spiegazione degli integrali indefiniti (libro cap. 22 pp. 1234-1253, quaderno Saber dal 12/10 al 23/11, lavagne del 18/11 e del 25/11 dalla chiavetta, simulazione dell'11/12).
 // Dal 2026-11-20 scritta in modo semplicissimo, come quella dell'op-amp: basi all'inizio, riquadri gialli
 // "Detto semplice", ragionamento passo per passo, esempi presi dagli esercizi fatti in classe (11/11, 18/11, 19/11, 23/11)
 // e correzioni agli appunti. Ogni esempio svolto è controllato da verifica_prova.py (casi "S ...").
@@ -8,7 +8,7 @@ module.exports = {
   titolo: "Integrali indefiniti",
   blocchi: [
     { t: "titolo", testo: "Integrali indefiniti, spiegati semplice",
-      sotto: "Matematica · dal libro (cap. 22) e dagli appunti dal 12/10 al 23/11 · giallo = detto semplice, per capire · bordo spesso = da sapere a memoria" },
+      sotto: "Matematica · dal libro (cap. 22) e dagli appunti dal 12/10 all'11/12 · giallo = detto semplice, per capire · bordo spesso = da sapere a memoria" },
     { t: "p", testo: "Come leggerla: prima il riquadro <b>giallo</b>, che spiega l'idea con un paragone; poi le formule nel riquadro a <b>bordo spesso</b>, che vanno sapute; poi gli <b>esempi</b> svolti passo per passo. Molti esempi sono gli esercizi fatti in classe, già corretti: gli errori trovati negli appunti sono nell'ultima sezione." },
 
     { t: "sez", testo: "1 · Prima di cominciare: quello che serve sapere" },
@@ -330,7 +330,7 @@ module.exports = {
         "2. $F(-2)=1$: $-2\\cdot(-2)^2+c=1$, cioè $-8+c=1$",
         "3. $c=9$, quindi $F(x)=-2x^2+9$",
       ] },
-      { t: "p", testo: "Qui non serve scrivere gli estremi sull'integrale ($\\int_{-2}^{1}$): quello è l'integrale <b>definito</b>, un'altra cosa (sezione 10). Il punto si usa solo dopo, per trovare $c$." },
+      { t: "p", testo: "Qui non serve scrivere gli estremi sull'integrale ($\\int_{-2}^{1}$): quello è l'integrale <b>definito</b>, un'altra cosa (sezione 11). Il punto si usa solo dopo, per trovare $c$." },
     ] },
 
     { t: "sez", testo: "9 · Quale metodo uso?" },
@@ -356,7 +356,57 @@ module.exports = {
       ] },
     ] },
 
-    { t: "sez", testo: "10 · Un'occhiata avanti: l'integrale definito (lezione del 18/11)" },
+    { t: "sez", testo: "10 · Simulazione dell'11/12: tutti i metodi insieme" },
+    facile(["In verifica gli esercizi arrivano <b>mescolati</b>: il primo lavoro è capire quale metodo usare (sezione 9), poi si va avanti come negli esempi. Qui ci sono i cinque esercizi della simulazione dell'11/12, svolti. Il c) ne usa due in fila: prima la sostituzione, poi per parti."]),
+    { t: "tab", intest: ["Esercizio", "Cosa vedo", "Metodo"], larghezze: ["30%", "40%", "30%"], righe: [
+      ["a) $\\int\\frac{5}{x^2-4x+5}dx$", "frazione, $D$ di 2° grado con $\\Delta<0$, sopra un numero", "fratte: completo il quadrato $\\to\\arctan$"],
+      ["b) $\\int\\ln\\frac{x}{x+1}dx$", "un $\\ln$ da solo", "per parti con $1\\cdot\\ln$"],
+      ["c) $\\int\\sin\\sqrt x\\,dx$", "una radice", "sostituzione, poi per parti"],
+      ["d) $\\int\\frac{x^2-3x+4}{x^2-6x+9}dx$", "gradi uguali; $D=(x-3)^2$, $\\Delta=0$", "divido, poi $\\frac{A}{x-3}+\\frac{B}{(x-3)^2}$"],
+      ["e) $f''(x)=e^x$, $f'(1)=1+e$, $f(0)=4$", "dato $f''$ e due condizioni", "integro due volte, trovo $c_1$ e $c_2$"],
+    ] },
+    { t: "due", sx: [
+      { t: "box", titolo: "a) $\\int\\frac{5}{x^2-4x+5}dx$", righe: [
+        "1. $\\Delta=16-20<0$: non si scompone, completo il quadrato",
+        "2. $x^2-4x+5=x^2-4x+4+1=(x-2)^2+1$",
+        "3. $5\\int\\frac{dx}{(x-2)^2+1}$: è $\\frac{1}{t^2+1}$ con $t=x-2$",
+        "4. $=5\\arctan(x-2)+c$",
+      ] },
+      { t: "box", titolo: "b) $\\int\\ln\\frac{x}{x+1}dx$", righe: [
+        "1. $1\\cdot\\ln\\frac{x}{x+1}$: derivo il $\\ln$, integro $1\\to x$",
+        "2. $D\\left[\\ln\\frac{x}{x+1}\\right]=D[\\ln x-\\ln(x+1)]$",
+        "$=\\frac1x-\\frac{1}{x+1}=\\frac{1}{x(x+1)}$",
+        "3. $=x\\ln\\frac{x}{x+1}-\\int x\\cdot\\frac{1}{x(x+1)}dx$",
+        "4. la $x$ si semplifica: resta $\\int\\frac{dx}{x+1}=\\ln|x+1|$",
+        "5. $=x\\ln\\frac{x}{x+1}-\\ln|x+1|+c$",
+      ] },
+      facile(["Nel b) conviene spezzare il logaritmo con $\\ln\\frac ab=\\ln a-\\ln b$ prima di derivare: le due derivate sono facili e la loro differenza fa $\\frac{1}{x(x+1)}$, che si semplifica con la $x$ di fuori."], "Trucco"),
+    ], dx: [
+      { t: "box", titolo: "c) $\\int\\sin\\sqrt x\\,dx$", righe: [
+        "1. $\\sqrt x=t$, $x=t^2$, $dx=2t\\,dt$",
+        "2. $\\int\\sin t\\cdot2t\\,dt=2\\int t\\sin t\\,dt$",
+        "3. per parti: derivo $t\\to1$, integro $\\sin t\\to-\\cos t$",
+        "4. $2\\left(-t\\cos t+\\int\\cos t\\,dt\\right)=2(\\sin t-t\\cos t)$",
+        "5. $=2\\sin\\sqrt x-2\\sqrt x\\cos\\sqrt x+c$",
+      ] },
+      { t: "box", titolo: "d) $\\int\\frac{x^2-3x+4}{x^2-6x+9}dx$", righe: [
+        "1. gradi uguali $\\to$ divido: $N-D=3x-5$, quindi $\\frac ND=1+\\frac{3x-5}{(x-3)^2}$",
+        "2. $\\Delta=0$: $3x-5=A(x-3)+B$",
+        "3. $x=3$: $B=4$; coefficiente di $x$: $A=3$",
+        "4. $\\int\\left(1+\\frac{3}{x-3}+\\frac{4}{(x-3)^2}\\right)dx$",
+        "5. $=x+3\\ln|x-3|-\\frac{4}{x-3}+c$",
+      ] },
+      { t: "box", titolo: "e) $f''(x)=e^x$, $f'(1)=1+e$, $f(0)=4$", righe: [
+        "1. $f'(x)=\\int e^x dx=e^x+c_1$",
+        "2. $f'(1)=e+c_1=1+e$, quindi $c_1=1$",
+        "3. $f(x)=\\int(e^x+1)\\,dx=e^x+x+c_2$",
+        "4. $f(0)=1+0+c_2=4$, quindi $c_2=3$",
+        "5. $f(x)=e^x+x+3$",
+      ] },
+    ] },
+    { t: "p", testo: "Occhio nel d): $\\int\\frac{4}{(x-3)^2}dx$ non è un logaritmo. È la potenza $4(x-3)^{-2}$ e dà $-\\frac{4}{x-3}$. Nell'e) la prima condizione ($f'(1)$) va usata subito dopo la prima integrazione, prima di integrare di nuovo." },
+
+    { t: "sez", testo: "11 · Un'occhiata avanti: l'integrale definito (lezione del 18/11)" },
     facile(["L'integrale <b>definito</b> non dà una funzione ma un <b>numero</b>: l'area sotto il grafico tra due valori $a$ e $b$ dell'asse $x$. Per calcolarla si riempie la zona con tanti rettangoli sottili e si sommano le loro aree: più sono sottili, più la somma è precisa."]),
     { t: "due", sx: [
       { t: "box", tipo: "memo", righe: [
@@ -373,7 +423,7 @@ module.exports = {
       { t: "p", testo: "Il collegamento con le primitive (come si calcola $\\int_a^b$ con $F$) è il prossimo argomento: lo aggiungiamo quando arriva negli appunti." },
     ] },
 
-    { t: "sez", testo: "11 · Correzioni agli appunti" },
+    { t: "sez", testo: "12 · Correzioni agli appunti" },
     { t: "p", testo: "• <b>12/10</b>: \"$\\alpha\\neq1$\" va scritto $\\alpha\\neq-1$; e la linearità è $\\int k\\,f(x)\\,dx=k\\int f(x)\\,dx$, non \"$\\int Kx\\,dx=K\\int x^{\\alpha}dx$\".<br>• <b>28/10</b>, $\\int x\\,e^{2x}dx$: nel secondo integrale $e^{2x}$ integrato dà $\\frac{e^{2x}}{2}$, non $e^{2x}$.<br>• <b>11/11</b>, $\\int(\\sqrt x+\\frac1{x^2})$: l'esercizio si ferma a $\\frac{x^{3/2}}{3/2}$; manca il secondo pezzo, $-\\frac1x$, e il $+c$. Anche in $3\\sin x-2e^x+4\\arctan x$ manca il $+c$.<br>• <b>18/11</b>: $\\int\\frac{x}{\\cos x}dx$ non si fa con i metodi del programma; probabilmente è $\\frac{x}{\\cos^2x}$. Anche sulla lavagna del 18/11 è scritto $\\frac{x}{\\cos x}$, quindi l'errore è del testo dato in classe: chiedi al prof. Nell'esercizio della primitiva per $P(-2;1)$ non vanno scritti gli estremi sull'integrale.<br>• <b>19/11</b>, $\\int\\frac1{x^2}dx$: non è $\\ln\\frac{x^3}{3}$ ma $-\\frac1x+c$.<br>• <b>19/11</b>, $\\int\\left(\\frac{6^x}{2^{x+1}}+2e^x\\right)dx$: $6^x$ non è $2\\cdot3x$ ma $2^x\\cdot3^x$, e un prodotto non si integra pezzo per pezzo. Risultato: $\\frac{3^x}{2\\ln3}+2e^x+c$. Se invece il testo era $6x$ (senza esponente), serve il metodo per parti.<br>• <b>19/11</b>, $\\int x\\sqrt{x^2+9}\\,dx$: manca il $\\frac12$ del trucco della costante; il risultato è $\\frac13\\sqrt{(x^2+9)^3}+c$, non $\\frac23$. In $\\frac{x^2}{2}+\\ln(x)$ manca il modulo: $\\ln|x|$.<br>• <b>Lavagna del 18/11</b>, $\\int(x+2)e^{-x}dx$: con $g=-e^{-x}$ il secondo pezzo è $-\\int(-e^{-x})\\cdot1\\,dx=+\\int e^{-x}dx$, non $-\\int e^{-x}dx$. Il risultato finale $-\\frac{x+3}{e^x}+c$ è comunque giusto.<br>• <b>Lavagna del 25/11</b>, sistema per $A$, $B$, $C$: il segno davanti a $B$ nella seconda equazione è cancellato; quello giusto è $2A-B+C=5$. Con $B=0$ il risultato non cambia." },
   ],
 };

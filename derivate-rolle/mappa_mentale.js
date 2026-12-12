@@ -1,6 +1,7 @@
-// Mappa d'esame di Matematica sui teoremi di Lagrange e di Rolle (A4 verticale, nero + blu, forme miste).
+// Mappa d'esame di Matematica: fronte teoremi di Lagrange e di Rolle, retro tutte le derivate (dal 2026-12-12, prima
+// in Mappa_derivate_integrali e nello studio di funzione). A4 verticale, nero + blu, forme miste.
 // Solo formule, condizioni e passi a parole chiave; niente esempi svolti. Formule controllate da verifica.py.
-// Dalla radice del repo: node genera_albero.js derivate-rolle ~/Documenti/Scuola/Mappe/Mappa_rolle_lagrange.pdf
+// Dalla radice del repo: node genera_albero.js derivate-rolle ~/Documenti/Scuola/Mappe/Matematica/Mappa_derivate_rolle_lagrange.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 
@@ -58,14 +59,62 @@ module.exports = [
         { t: "calcola $f'(x)$, risolvi $f'(c)=\\frac{f(b)-f(a)}{b-a}$ (Rolle: $=0$)" },
         { t: "tieni solo $a<c<b$" },
       ] },
-      { n: 10, h: "Regole di derivazione", largo: true, foglie: [
-        { t: tab(null, [
-          ["$D[fg]=f'g+fg'$", "$D\\left[\\frac fg\\right]=\\frac{f'g-fg'}{g^2}$"],
-          ["$D[f(g(x))]=f'(g(x))\\,g'(x)$", "$D[f^{\\alpha}]=\\alpha f^{\\alpha-1}f'$"],
-          ["$D[e^{f}]=e^{f}f'$", "$D[\\ln f]=\\frac{f'}{f}$"],
-          ["$D[\\sin f]=\\cos f\\cdot f'$", "$D[\\cos f]=-\\sin f\\cdot f'$"],
-          ["$D\\sqrt[n]{f}=\\frac{f'}{n\\sqrt[n]{f^{n-1}}}$", "$\\ln\\frac1f=-\\ln f$"],
+    ],
+  },
+  {
+    centro: "Derivate<br><small>fondamentali · composte · regole</small>",
+    rami: [
+      { n: 1, h: "Fondamentali", foglie: [
+        { t: tab(["$y$", "$y'$"], [
+          ["$k$", "$0$"],
+          ["$x$", "$1$"],
+          ["$x^{\\alpha}$", "$\\alpha\\,x^{\\alpha-1}$"],
+          ["$\\sqrt x$", "$\\frac{1}{2\\sqrt x}$"],
+          ["$\\sqrt[n]{x}$", "$\\frac{1}{n\\sqrt[n]{x^{n-1}}}$"],
+          ["$\\frac1x$", "$-\\frac{1}{x^2}$"],
+          ["$e^x$", "$e^x$"],
+          ["$a^x$", "$a^x\\ln a$"],
+          ["$\\ln x$", "$\\frac1x$"],
+          ["$\\log_a x$", "$\\frac1x\\log_a e=\\frac{1}{x\\ln a}$"],
+          ["$\\sin x$", "$\\cos x$"],
+          ["$\\cos x$", "$-\\sin x$"],
+          ["$\\tan x$", "$\\frac{1}{\\cos^2x}=1+\\tan^2x$"],
+          ["$\\cot x$", "$-\\frac{1}{\\sin^2x}=-(1+\\cot^2x)$"],
+          ["$\\arcsin x$", "$\\frac{1}{\\sqrt{1-x^2}}$"],
+          ["$\\arccos x$", "$-\\frac{1}{\\sqrt{1-x^2}}$"],
+          ["$\\arctan x$", "$\\frac{1}{1+x^2}$"],
+          ["$\\text{arccot}\\,x$", "$-\\frac{1}{1+x^2}$"],
         ]) },
+      ] },
+      { n: 2, h: "Composte ($f=f(x)$)", da: "fondamentali con $f$ al posto di $x$, per $f'$", foglie: [
+        { t: tab(["$y$", "$y'$"], [
+          ["$f^{\\alpha}$", "$\\alpha\\,f^{\\alpha-1}\\,f'$"],
+          ["$\\sqrt f$", "$\\frac{f'}{2\\sqrt f}$"],
+          ["$\\sqrt[n]{f}$", "$\\frac{f'}{n\\sqrt[n]{f^{n-1}}}$"],
+          ["$\\frac1f$", "$-\\frac{f'}{f^2}$"],
+          ["$e^f$", "$e^f\\,f'$"],
+          ["$a^f$", "$a^f\\ln a\\;f'$"],
+          ["$\\ln|f|$", "$\\frac{f'}{f}$"],
+          ["$\\log_a|f|$", "$\\frac{f'}{f}\\log_a e=\\frac{f'}{f\\ln a}$"],
+          ["$\\sin f$", "$\\cos f\\;f'$"],
+          ["$\\cos f$", "$-\\sin f\\;f'$"],
+          ["$\\tan f$", "$\\frac{f'}{\\cos^2f}$"],
+          ["$\\cot f$", "$-\\frac{f'}{\\sin^2f}$"],
+          ["$\\arcsin f$", "$\\frac{f'}{\\sqrt{1-f^2}}$"],
+          ["$\\arccos f$", "$-\\frac{f'}{\\sqrt{1-f^2}}$"],
+          ["$\\arctan f$", "$\\frac{f'}{1+f^2}$"],
+          ["$\\text{arccot}\\,f$", "$-\\frac{f'}{1+f^2}$"],
+        ]) },
+      ] },
+      { n: 3, h: "Operazioni", largo: true, foglie: [
+        { t: tab(["$y$", "$y'$", "$y$", "$y'$"], [
+          ["$k\\,f$", "$k\\,f'$", "$f+g$", "$f'+g'$"],
+          ["$f\\,g$", "$f'g+f\\,g'$", "$f\\,g\\,z$", "$f'gz+fg'z+fgz'$"],
+          ["$\\frac fg$", "$\\frac{f'g-f\\,g'}{g^2}$", "$f(g(x))$", "$f'(g(x))\\cdot g'(x)$"],
+          ["$f(g(z(x)))$", "$f'(g(z))\\,g'(z)\\,z'$", "$f^{\\,g}$", "$f^{\\,g}\\left(g'\\ln f+g\\,\\frac{f'}{f}\\right)$"],
+          ["$f^{-1}(y)$", "$\\frac{1}{f'(x)}$", "$y''$", "$(y')'$"],
+        ]) },
+        { t: "prima riscrivo: $\\ln\\frac1f=-\\ln f$, $\\sqrt[n]{x^m}=x^{\\frac mn}$" },
       ] },
     ],
   },

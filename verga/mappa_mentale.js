@@ -1,6 +1,6 @@
 // Mappa d'esame di Italiano su Naturalismo, Verismo e Giovanni Verga (A4 verticale fronte-retro, nero + blu, forme miste).
 // Parole chiave dalla spiegazione completa; niente citazioni dei testi.
-// Dalla radice del repo: node genera_albero.js verga ~/Documenti/Scuola/Mappe/Mappa_verga.pdf
+// Dalla radice del repo: node genera_albero.js verga ~/Documenti/Scuola/Mappe/Italiano/Mappa_verga.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

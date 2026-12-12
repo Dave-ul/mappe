@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 185" font-family="serif" font-size="15" font-style="italic">
+<rect width="100%" height="100%" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="2" transform="translate(40 0)">
+<path d="M20 30 L20 170"/>
+<path d="M20 30 L60.0 30"/>
+<path d="M60.0 30 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 6"/>
+<path d="M90.0 30 L130 30"/>
+<path d="M130 30 L130 50.0"/>
+<path d="M130 50.0 l6 5 l-12 5 l12 5 l-12 5 l12 5 l-6 5"/>
+<path d="M130 80.0 L130 100"/>
+<path d="M130 100 L130 131.0"/>
+<path d="M119.0 131.0 L141.0 131.0"/>
+<path d="M119.0 139.0 L141.0 139.0"/>
+<path d="M130 139.0 L130 170"/>
+<path d="M20 170 L130 170"/>
+<text x="75" y="20" text-anchor="middle" stroke="none" fill="#000">R₁</text>
+<text x="146" y="70" text-anchor="start" stroke="none" fill="#000">R₂</text>
+<text x="146" y="140" text-anchor="start" stroke="none" fill="#000">C</text>
+<text x="14" y="105" text-anchor="end" stroke="none" fill="#000">V<tspan baseline-shift='sub' font-size='11'>i</tspan>(s)</text>
+<path d="M195 160 L195 40"/>
+<path d="M191 48 L195 40 L199 48"/>
+<text x="201" y="105.0" text-anchor="start" stroke="none" fill="#000">V<tspan baseline-shift='sub' font-size='11'>u</tspan>(s)</text>
+</g>
+</svg>

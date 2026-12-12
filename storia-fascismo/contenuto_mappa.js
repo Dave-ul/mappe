@@ -1,7 +1,7 @@
 // Mappa di Storia: dopoguerra italiano e fascismo, crisi del 1929, regime fascista. 1 foglio A4 fronte-retro, da ricopiare a mano.
 // Solo date, parole chiave, catene causa → effetto e tabelle; niente frasi pronte né rimandi (criteri della skill mappe-studio).
 // Fatti presi dalla spiegazione (cap7_*.js, cap8_*.js, cap9_*.js), errori delle fonti già corretti.
-// Dalla radice del repo: node genera_mappa.js storia-fascismo ~/Documenti/Scuola/Mappe/Mappa_storia_fascismo.pdf
+// Dalla radice del repo: node genera_mappa.js storia-fascismo ~/Documenti/Scuola/Mappe/Storia/Mappa_dopoguerra_crisi29_regime_fascista.pdf
 
 const nw = (t) => `<span style="white-space:nowrap">${t}</span>`;
 

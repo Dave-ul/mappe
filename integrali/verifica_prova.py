@@ -95,6 +95,11 @@ CASI = [
     ("L25 n.1 (x^2-3x)/(x^2-6x+8)", (x**2 - 3*x)/(x**2 - 6*x + 8), x + log(x - 2) + 2*log(x - 4), 5),
     ("L25 n.2 (x-3)/(x^3-x^2-x+1)", (x - 3)/(x**3 - x**2 - x + 1), log(x - 1) + 1/(x - 1) - log(x + 1), 2),
     ("L25 n.3 1/(9x^2-6x+5)", 1/(9*x**2 - 6*x + 5), atan((3*x - 1)/2)/6, 2),
+    # Simulazione dell'11/12 (nota Saber "26-12-11 Simulazione matematica")
+    ("S11 a 5/(x^2-4x+5)", 5/(x**2 - 4*x + 5), 5*atan(x - 2), 2),
+    ("S11 b ln(x/(x+1))", log(x/(x + 1)), x*log(x/(x + 1)) - log(x + 1), 2),
+    ("S11 c sin(sqrt x)", sin(sqrt(x)), 2*sin(sqrt(x)) - 2*sqrt(x)*cos(sqrt(x)), 2),
+    ("S11 d (x^2-3x+4)/(x^2-6x+9)", (x**2 - 3*x + 4)/(x**2 - 6*x + 9), x + 3*log(x - 3) - 4/(x - 3), 5),
 ]
 
 # Problemi con condizioni: (nome, funzione trovata, derivata attesa, [(punto, valore atteso)])
@@ -102,6 +107,8 @@ CONDIZIONI = [
     ("G1", x**3 - 2*x**2 + x + 5, 3*x**2 - 4*x + 1, [(1, 5)]),
     ("G3", log(x) + 2, 1/x, [(exp(1), 3)]),
     ("S P(-2;1)", -2*x**2 + 9, -4*x, [(-2, 1)]),
+    ("S11 e f'(x)", exp(x) + 1, exp(x), [(1, 1 + exp(1))]),
+    ("S11 e f(x)", exp(x) + x + 3, exp(x) + 1, [(0, 4)]),
 ]
 
 

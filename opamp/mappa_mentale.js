@@ -1,7 +1,7 @@
 // Mappa mentale sull'amplificatore operazionale nello stile ad albero (A4 verticale, nero + blu): unisce il
 // contenuto di contenuto_mappa.js e la vecchia mappa mentale orizzontale (campi lato/colore non più usati).
 // Niente dimostrazioni né esempi: formule, parole chiave e catene di passi. Dalla radice del repo:
-// node genera_albero.js opamp ~/Documenti/Scuola/Mappe/Mappa_mentale_amplificatore_operazionale.pdf
+// node genera_albero.js opamp ~/Documenti/Scuola/Mappe/Elettronica/Mappa_amplificatore_operazionale.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

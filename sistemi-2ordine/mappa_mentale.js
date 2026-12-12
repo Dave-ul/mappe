@@ -2,7 +2,7 @@
 // Tutte le formule, parole e immagini di contenuto_mappa.js (versione a riquadri, sostituita) e, dal 2026-12-09,
 // le formule e parole chiave della spiegazione completa (libro H2 pp. 481-489, quaderno 5/11 e 12/11), senza
 // dimostrazioni né esempi. I grafici a colori della spiegazione hanno una copia nero e blu (img_mappa.py).
-// Dalla radice del repo: node genera_albero.js sistemi-2ordine ~/Documenti/Scuola/Mappe/Mappa_sistemi_secondo_ordine.pdf
+// Dalla radice del repo: node genera_albero.js sistemi-2ordine ~/Documenti/Scuola/Mappe/Sistemi\ Automatici/Mappa_sistemi_secondo_ordine.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

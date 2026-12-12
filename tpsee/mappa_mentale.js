@@ -1,7 +1,7 @@
 // Mappa di TPSEE nello stile ad albero (A4 verticale, nero + blu): unisce il primo foglio (motore in c.c.) e il
 // secondo foglio (encoder, passo-passo, acquisizione, SCR). Stesse parole, formule e immagini dei due
 // contenuto_mappa.js. Dalla radice del repo:
-// node genera_albero.js tpsee ~/Documenti/Scuola/Mappe/Mappa_tpsee.pdf
+// node genera_albero.js tpsee ~/Documenti/Scuola/Mappe/TPSEE/Mappa_TPSEE.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

@@ -1,6 +1,6 @@
 // Mappa d'esame di Italiano su Giacomo Leopardi (A4 verticale fronte-retro, nero + blu, forme miste): vita, pensiero,
 // poetica, Canti, Operette e testi fatti in classe. Parole chiave dalla spiegazione completa; niente citazioni dei testi.
-// Dalla radice del repo: node genera_albero.js leopardi ~/Documenti/Scuola/Mappe/Mappa_leopardi.pdf
+// Dalla radice del repo: node genera_albero.js leopardi ~/Documenti/Scuola/Mappe/Italiano/Mappa_leopardi.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

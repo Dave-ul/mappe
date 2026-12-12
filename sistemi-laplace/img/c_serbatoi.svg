@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" font-family="serif" font-size="15" font-style="italic">
+<rect width="100%" height="100%" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="2" transform="translate(40 0)">
+<rect x="30" y="50" width="80" height="100" fill="#cfe0f5" stroke="none"/>
+<rect x="170" y="90" width="100" height="60" fill="#cfe0f5" stroke="none"/>
+<path d="M30 30 L30 150 L110 150 L110 30"/>
+<path d="M170 30 L170 150 L270 150 L270 30"/>
+<path d="M110 140 L170 140"/>
+<path d="M110 148 L170 148"/>
+<text x="140" y="133" text-anchor="middle" stroke="none" fill="#000">q<tspan baseline-shift='sub' font-size='11'>i</tspan></text>
+<text x="70" y="170" text-anchor="middle" stroke="none" fill="#000">generatore</text>
+<text x="220" y="170" text-anchor="middle" stroke="none" fill="#000">utilizzatore</text>
+<path d="M20 150 L20 50"/>
+<path d="M16 58 L20 50 L24 58"/>
+<text x="26" y="105.0" text-anchor="start" stroke="none" fill="#000"></text>
+<text x="12" y="100" text-anchor="end" stroke="none" fill="#000">h<tspan baseline-shift='sub' font-size='11'>i</tspan></text>
+<path d="M285 150 L285 90"/>
+<path d="M281 98 L285 90 L289 98"/>
+<text x="291" y="125.0" text-anchor="start" stroke="none" fill="#000">h<tspan baseline-shift='sub' font-size='11'>u</tspan></text>
+</g>
+</svg>

@@ -1,7 +1,7 @@
 // Mappa di laboratorio di elettronica (A4 verticale fronte-retro, nero + blu, forme miste). Tutte le parole e formule
 // di contenuto_mappa.js (strumenti e segnali, comparatore con µA741, amplificatori e condizionamento del sensore) e,
 // dal 2026-12-09, quelle della spiegazione completa (spiegazione.js) con gli schemi degli amplificatori, senza esempi
-// numerici. Dalla radice del repo: node genera_albero.js laboratorio ~/Documenti/Scuola/Mappe/Mappa_laboratorio_elettronica.pdf
+// numerici. Dalla radice del repo: node genera_albero.js laboratorio ~/Documenti/Scuola/Mappe/Elettronica/Mappa_laboratorio_elettronica.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 
@@ -94,6 +94,7 @@ const facciate = [
 
       { n: 4, h: "Misure", foglie: [
         { t: "$A_{v,reale}=\\frac{V_{out,pp}}{V_{in,pp}}$ ≠ teorico: tolleranza, op-amp non ideale" },
+        { t: "scarto % $=\\frac{A_{v,reale}-A_v}{A_v}\\cdot100$" },
         { t: "$V_{in,max}=\\frac{V_{sat}}{|A_v|}$" },
         { t: "oltre $V_{in,max}$: uscita tagliata (picchi piatti)" },
       ] },
@@ -106,23 +107,20 @@ const facciate = [
       { n: 6, h: "Dimensionare", forma: "passi", foglie: [
         { t: "$A_v$ richiesto" }, { t: "scelgo $R_i$" },
         { t: "$R_f=(A_v-1)R_i$ (non invertente) o $|A_v|R_i$ (invertente)" },
-        { t: "valore E12 più vicino" }, { t: "ricalcolo $A_v$ e $V_{in,max}$" },
+        { t: "valore <b>E12</b> più vicino: 10 · 12 · 15 · 18 · 22 · 27 · 33 · 39 · 47 · 56 · 68 · 82 (× 1, 10, 100…)" }, { t: "ricalcolo $A_v$ e $V_{in,max}$" },
       ] },
-      { n: 7, h: "E12", foglie: [
-        { t: "10 · 12 · 15 · 18 · 22 · 27 · 33 · 39 · 47 · 56 · 68 · 82 (× 1, 10, 100…)" },
-      ] },
-      { n: 8, h: "LM35 (temperatura)", da: "non invertente", foglie: [
-        { t: "$V=10\\,\\frac{\\text{mV}}{°\\text{C}}\\cdot T$, 0 °C → 0 V" },
-        { t: "piedini: $V_{CC}$, $V_{out}$, GND" },
+      { n: 7, h: "LM35 (temperatura)", da: "non invertente", foglie: [
+        { t: "$V=10\\,\\frac{\\text{mV}}{°\\text{C}}\\cdot T$, 0 °C → 0 V; piedini: $V_{CC}$ (4-30 V), $V_{out}$, GND" },
         { t: "non invertente: non capovolge, non carica il sensore" },
-        { t: "$A_v=\\frac{V_{o,max}}{V_{LM35,max}}$" },
+        { t: "$A_v=\\frac{V_{o,max}}{V_{LM35,max}}$ → $V_{out}=A_v\\cdot10\\,\\frac{\\text{mV}}{°\\text{C}}\\cdot T$" },
+        { t: "A/D 10 bit: LSB $=\\frac{5\\text{ V}}{1024}\\approx4{,}88$ mV: condiziono per usare tutti i gradini" },
         { t: "$T_{max}=\\frac{V_{in,max}}{10\\text{ mV/°C}}$" },
       ] },
       { n: 3, h: "Catena con offset", largo: true, forma: "catena", foglie: [
         { t: "sensore (trasduttore)" }, { t: "inseguitore: separa, non carica il sensore" },
         { t: "differenziale con $V_r$ fissa sull'altro ingresso" }, { t: "uscita nel campo voluto" },
       ] },
-      { n: 9, h: "Con offset", da: "inseguitore + differenziale", foglie: [
+      { n: 8, h: "Con offset", da: "inseguitore + differenziale", foglie: [
         { t: "sensore → inseguitore → differenziale" },
 
         { t: "amplificare e <b>spostare</b>: $V_r$ fissa sull'altro ingresso" },

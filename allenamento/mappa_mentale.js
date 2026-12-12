@@ -1,6 +1,6 @@
 // Mappa d'esame della metodologia dell'allenamento (Scienze motorie, dispensa del prof di 10 pagine): parole chiave
 // e tabelle della spiegazione (inventario.tsv), senza esempi svolti né frasi pronte.
-// Dalla radice del repo: node genera_albero.js allenamento ~/Documenti/Scuola/Mappe/Mappa_allenamento.pdf
+// Dalla radice del repo: node genera_albero.js allenamento ~/Documenti/Scuola/Mappe/Scienze\ motorie/Mappa_metodologia_allenamento.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

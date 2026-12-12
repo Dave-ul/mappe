@@ -1,8 +1,8 @@
 // Mappa di Sistemi Automatici (A4 verticale fronte-retro, nero + blu, forme miste): trasformata e antitrasformata
 // di Laplace (G1, G2), funzioni di trasferimento e risposte (H1). Tutte le formule e parole di contenuto_mappa.js
-// (versione a riquadri, sostituita) e, dal 2026-12-09, quelle della spiegazione completa (spiegazione_g_h1.js),
+// (versione a riquadri, sostituita) e, dal 2026-12-09, quelle della spiegazione completa (spiegazione.js e le sue parti),
 // senza dimostrazioni né esempi. Grafici nero e blu da img_mappa.py. Dalla radice del repo:
-// node genera_albero.js sistemi-laplace ~/Documenti/Scuola/Mappe/Mappa_sistemi_laplace.pdf
+// node genera_albero.js sistemi-laplace ~/Documenti/Scuola/Mappe/Sistemi\ Automatici/Mappa_sistemi_laplace.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

@@ -1,7 +1,7 @@
 // Mappa d'esame di integratore, derivatore, comparatori, trigger di Schmitt e limitatori (A4 verticale, nero + blu,
 // forme miste), dalle formule e dai concetti della spiegazione (inventario.tsv), senza esempi numerici né dimostrazioni.
 // Figure: copie nero e blu (img/m_*.svg) di quelle della spiegazione.
-// Dalla radice del repo: node genera_albero.js integratore-schmitt ~/Documenti/Scuola/Mappe/Mappa_integratore_trigger.pdf
+// Dalla radice del repo: node genera_albero.js integratore-schmitt ~/Documenti/Scuola/Mappe/Elettronica/Mappa_trigger_derivatore_integratore.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

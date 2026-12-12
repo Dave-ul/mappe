@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 165" font-family="serif" font-size="15" font-style="italic">
+<rect width="100%" height="100%" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="2" transform="translate(40 0)">
+<rect x="40" y="60" width="120" height="90" fill="#cfe0f5" stroke="none"/>
+<path d="M40 40 L40 150 L160 150 L160 140 L220 140"/>
+<path d="M160 40 L160 130 L220 130"/>
+<path d="M208 129 L220 135 L208 141"/>
+<text x="195" y="125" text-anchor="middle" stroke="none" fill="#000">q<tspan baseline-shift='sub' font-size='11'>u</tspan></text>
+<path d="M60 150 L60 70"/>
+<path d="M56 78 L60 70 L64 78"/>
+<text x="66" y="115.0" text-anchor="start" stroke="none" fill="#000">h<tspan baseline-shift='sub' font-size='11'>u</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155" font-family="serif" font-size="15" font-style="italic">
+<rect width="100%" height="100%" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="2" transform="translate(40 0)">
+<path d="M20 30 L20 130"/>
+<path d="M20 30 L55.0 30"/>
+<path d="M55.0 30 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 6"/>
+<path d="M85.0 30 L120 30"/>
+<path d="M120 30 L200 30"/>
+<path d="M140 30 L140 65.0"/>
+<path d="M140 65.0 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 "/>
+<path d="M140 95.0 L140 130"/>
+<path d="M200 30 L200 65.0"/>
+<path d="M200 65.0 l6 5 l-12 5 l12 5 l-12 5 l12 5 l-6 5"/>
+<path d="M200 95.0 L200 130"/>
+<path d="M20 130 L200 130"/>
+<text x="70" y="20" text-anchor="middle" stroke="none" fill="#000">R</text>
+<text x="126" y="85" text-anchor="end" stroke="none" fill="#000">sL</text>
+<text x="214" y="85" text-anchor="start" stroke="none" fill="#000">R</text>
+<path d="M250 120 L250 40"/>
+<path d="M246 48 L250 40 L254 48"/>
+<text x="256" y="85.0" text-anchor="start" stroke="none" fill="#000">V<tspan baseline-shift='sub' font-size='11'>R</tspan>(s)</text>
+<text x="14" y="85" text-anchor="end" stroke="none" fill="#000">V<tspan baseline-shift='sub' font-size='11'>i</tspan>(s)</text>
+<path d="M208 110 l0 14 M204 118 l4 6 l4 -6" stroke="#1f5fbf"/>
+<text x="214" y="145" text-anchor="start" stroke="none" fill="#000">I<tspan baseline-shift='sub' font-size='11'>R</tspan></text>
+</g>
+</svg>

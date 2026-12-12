@@ -1,7 +1,7 @@
 // Mappa d'esame di Storia (A4 verticale fronte-retro, nero + blu, forme miste): belle époque (cap. 1), Prima guerra
 // mondiale (cap. 4), Rivoluzione russa (cap. 5) di "Noi di ieri, noi di domani" vol. 3. Date e parole chiave della
 // spiegazione completa e dell'inventario: linee del tempo, catene, confronti, tabelle. Da ricopiare a mano.
-// Dalla radice del repo: node genera_albero.js storia-1-4-5 ~/Documenti/Scuola/Mappe/Mappa_belle_epoque_guerra_rivoluzione_russa.pdf
+// Dalla radice del repo: node genera_albero.js storia-1-4-5 ~/Documenti/Scuola/Mappe/Storia/Mappa_belle_epoque_guerra_rivoluzione_russa.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

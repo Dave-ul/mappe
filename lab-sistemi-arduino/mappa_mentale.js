@@ -1,6 +1,6 @@
 // Mappa del laboratorio di Sistemi con Arduino (A4 verticale fronte-retro, nero + blu, forme miste) per la verifica
 // scritta del 15/12/2026: parole e formule della spiegazione (spiegazione.js), senza sketch completi né esempi svolti.
-// Dalla radice del repo: node genera_albero.js lab-sistemi-arduino ~/Documenti/Scuola/Mappe/Mappa_laboratorio_arduino.pdf
+// Dalla radice del repo: node genera_albero.js lab-sistemi-arduino ~/Documenti/Scuola/Mappe/Sistemi\ Automatici/Mappa_laboratorio_arduino.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

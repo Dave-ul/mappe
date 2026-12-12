@@ -95,6 +95,14 @@ class Saber(unittest.TestCase):
         self.assertIn("Mappe/Mappa_fuori.pdf", esito.stdout)
         self.assertIn("non in saber.tsv", esito.stdout)
 
+    def test_stato_vede_le_mappe_nelle_cartelle_per_materia(self):
+        (self.pdf_dir / "Matematica").mkdir()
+        pdf(self.pdf_dir / "Matematica" / "Mappa_integrali.pdf", 1)
+        self.elenca()
+        esito = self.lancia("stato")
+        self.assertIn("?         Mappe/Matematica/Mappa_integrali.pdf", esito.stdout)
+        self.assertEqual(esito.returncode, 1)
+
     def test_stato_salta_i_pdf_esclusi(self):
         pdf(self.pdf_dir / "Mappa_vecchia.pdf", 1)
         pdf(self.pdf_dir / "Mappa_nuova.pdf", 1)

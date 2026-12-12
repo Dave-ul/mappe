@@ -2,7 +2,7 @@
 
 saber.tsv (nella radice del repo) dice quale nota Saber corrisponde a ogni PDF e lo sha256
 del PDF caricato l'ultima volta; saber-esclusi.tsv elenca, col motivo, i PDF da non caricare. I PDF sono scritti relativi a ~/Documenti/Scuola: le mappe
-in Mappe/, le spiegazioni e le prove in Fonti/<Materia>/Spiegazioni/.
+in Mappe/<Materia>/, le spiegazioni e le prove in Fonti/<Materia>/Spiegazioni/.
 
   venv/bin/python -I strumenti/saber.py stato             esce con 1 se qualcosa va caricato
   venv/bin/python -I strumenti/saber.py aggiorna          carica i PDF cambiati
@@ -30,7 +30,7 @@ import bson
 HOME = Path.home()
 REPO = Path(__file__).resolve().parents[1]
 SCUOLA_DIR = Path(os.environ.get("SCUOLA_DIR", HOME / "Documenti/Scuola"))
-CARTELLE_PDF = ("Mappe/*.pdf", "Fonti/*/Spiegazioni/*.pdf")  # dove cercare i PDF non registrati
+CARTELLE_PDF = ("Mappe/*.pdf", "Mappe/*/*.pdf", "Fonti/*/Spiegazioni/*.pdf")  # dove cercare i PDF non registrati
 SABER_DIR = Path(os.environ.get("SABER_DIR", HOME / "Documenti/Saber"))
 BACKUP_DIR = Path(os.environ.get("SABER_BACKUP_DIR", HOME / "Documenti/Backup"))
 ELENCO = Path(os.environ.get("SABER_ELENCO", REPO / "saber.tsv"))

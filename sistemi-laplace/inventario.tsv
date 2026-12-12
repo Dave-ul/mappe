@@ -1,0 +1,128 @@
+fonte	tipo	contenuto	parola_chiave	sezione	stato
+libro p. 414	paragrafo	per cominciare: niente metodi empirici, servono strumenti matematici	a tentativi	1	fatto
+libro p. 414	definizione	operatore matematico	operatore matematico	1	fatto
+libro p. 414	figura	domini del tempo e delle trasformate	dominio del tempo	1	fatto
+libro p. 414	concetto	operazione integro-differenziale diventa algebrica	integro-differenziale	1	fatto
+libro p. 415	concetto	vantaggio e prezzo: tabella delle corrispondenze e teoremi	tabella delle corrispondenze	1	fatto
+libro p. 415	esempio	esempio 1: significato di trasformata, non equazione né proporzione	manipolazione	1	fatto
+libro p. 415	esempio	logaritmi su numeri, antilogaritmo	antilogaritmo	1	fatto
+libro p. 416	formula	definizione integrale di Laplace, s = sigma + j omega	biunivoca	1	fatto
+libro p. 416	concetto	integrale di funzione di due variabili, t sparisce	assorbe	1	fatto
+libro p. 416	figura	percorso indiretto	percorso indiretto	1	fatto
+libro p. 417	tabella	tabella minima delle trasformate	tabella minima	2	fatto
+libro p. 417	dimostrazione	L{1} dalla definizione	unica dimostrazione	2	fatto
+libro p. 417	esempio	esempio 2: L{t^3}	Esempio 2 del libro	2	fatto
+libro p. 418	tabella	teoremi della trasformata	traslazione in	3	fatto
+libro p. 418	concetto	linearità, combinazione lineare	combinazione lineare	3	fatto
+libro p. 418	esempio	esempio 3: L{2t+3t^2}	Esempio 3 del libro	3	fatto
+libro p. 419	concetto	significato di F(s-k), scorporare e^kt	scorporare	3	fatto
+libro p. 419	esempio	esempio 4: traslazione in s (4 casi, anche 4t^2 e^3t)	Esempio 4 del libro	3	fatto
+libro p. 420	figura	f(t) e f(t-k) ritardo	Ritardo	3	fatto
+libro p. 420	formula	derivata seconda	derivata seconda	3	fatto
+libro p. 420	esempio	esempio 5: teorema della derivata su t^2	Esempio 5 del libro	3	fatto
+libro p. 420	concetto	integrale, valore iniziale e finale agli estremi del tempo	valore a regime	3	fatto
+libro p. 421	dimostrazione	nuove trasformate: L{t} dal gradino	Nuove trasformate	4	fatto
+libro p. 421	dimostrazione	L{t^2} con moltiplicazione per t	moltiplicazione per	4	fatto
+libro p. 422	dimostrazione	seno con Eulero	Eulero	4	fatto
+libro p. 422	dimostrazione	esponenziale e seno/coseno	Esponenziale e seno	4	fatto
+libro p. 422	formula	trasformata da tabella grande 1/((s+a)(s+b))	tabella grande	4	fatto
+libro p. 423	paragrafo	equazione differenziale: forma unica qualunque termine forzante	termine forzante	5	fatto
+libro p. 423	figura	schema equazione differenziale → algebrica → soluzione	condizione al contorno	5	fatto
+libro p. 424	esempio	circuito RC: carica di C con gradino, fratti A=E B=-Etau	Carica di C con un gradino	5	fatto
+libro p. 424	figura	curva di carica con tangente	63%	5	fatto
+libro p. 425	test	test G1 7 domande	Test di verifica (p. 425)	6	fatto
+libro p. 426	esercizio	es. 1 tabella minima	tabella minima	7	fatto
+libro p. 426	esercizio	es. 2 linearità (2b con errore di segno)	linearit	7	fatto
+libro p. 426	esercizio	es. 3 traslazione in s	traslazione in	7	fatto
+libro p. 426	esercizio	es. 4 derivata a-d	derivata (e controllo	7	fatto
+libro p. 427	esercizio	controllo derivando prima	prima derivo	7	fatto
+libro p. 427	esercizio	es. 5 integrale e controllo	prima integro	7	fatto
+libro p. 427	esercizio	es. 6 valore iniziale e finale di E(1-e^-t/tau)	valore iniziale e finale di	7	fatto
+libro p. 428	esercizio	es. 7-9 nuove trasformate	nuove trasformate da dimostrare	7	fatto
+libro p. 428	esercizio	es. 10 equazione differenziale x''-x'-2x=0	equazione differenziale	7	fatto
+libro p. 429	scheda	scheda 1 Xcos: schema con retroazione e integratore	Xcos	8	fatto
+libro p. 429	figura	schema a blocchi Xcos	integratore	8	fatto
+libro p. 429	tabella	parametri clock, scope, tempo finale	refresh period	8	fatto
+libro p. 430	paragrafo	per cominciare: operatore inverso, realtà parallela	realtà parallela	9	fatto
+libro p. 430	concetto	primo grado si antitrasforma subito	primo grado	9	fatto
+libro p. 431	esempio	metodo del sistema (s+2)/((s+1)(s+3))	Esempio del libro	9	fatto
+libro p. 431	concetto	regole dei fratti, stessa lettera con indici	stessa lettera	9	fatto
+libro p. 432	esempio	esempio 1 polo doppio (2+s)/((s+1)^2 s)	Esempio 1 del libro	9	fatto
+libro p. 433	formula	metodo dei residui	copri e sostituisci	10	fatto
+libro p. 433	formula	residui completi: derivare n-1 volte, 1/(n-1)!	regola completa	10	fatto
+libro p. 434	esempio	esempio 2 con residui A1=-2	Stessi esempi, con i residui	10	fatto
+libro p. 434	concetto	adatto ai calcolatori, s=0 o s=1 comodo	metodi numerici	10	fatto
+libro p. 435	test	test G2 5 domande	Test di verifica (p. 435)	11	fatto
+libro p. 436	esercizio	es. 1 sistema (s+5)/((s+2)(s+8))	Es. 1 (sistema)	12	fatto
+libro p. 436	esercizio	es. 2 sistema tre poli (errore di stampa)	Es. 2 (sistema)	12	fatto
+libro p. 437	esercizio	es. 3 residui	Es. 3 (residui)	12	fatto
+libro p. 437	esercizio	es. 4 misto 1/(s^2(s+1))	Es. 4 (misto)	12	fatto
+libro p. 438	scheda	scheda 1 metodo misto (s+1)/(s^3(s+2))	Scheda 1 (metodo misto)	13	fatto
+libro p. 439	scheda	Scilab poly, pfss (errori B1 e A2-A3)	pfss	13	fatto
+libro p. 440	scheda	scheda 2 residui completi	residui completi	13	fatto
+libro p. 441	scheda	scheda 3 forma costanti di tempo → poli e zeri, Scilab %s	Scheda 3	13	fatto
+libro p. 442	scheda	errore numerico 1.36e-15	1.36e-15	13	fatto
+libro p. 443	scheda	scheda 4 poli complessi 1/(s^2+4)	poli complessi	13	fatto
+libro p. 446	paragrafo	per cominciare: prevedere il comportamento sul modello	prevede	14	fatto
+libro p. 447	definizione	funzione di trasferimento	funzione di trasferimento	14	fatto
+libro p. 447	tabella	componenti nel tempo e in s	impedenza	14	fatto
+libro p. 447	dimostrazione	I_C = sC V_C con teorema della derivata	Da dove viene	14	fatto
+libro p. 448	concetto	blocchi R, 1/Cs, Ls	blocco	14	fatto
+libro p. 448	esempio	f.d.t. del circuito RC	Come si calcola (circuito RC)	14	fatto
+libro p. 448	figura	circuito RC	passando dalla corrente	14	fatto
+libro p. 449	esempio	esempio 1 R serie, sL parallelo R, figura	Esempio 1 del libro	14	fatto
+libro p. 450	correzione	manca 1/R	siemens	24	fatto
+libro p. 450	definizione	poli e zeri, radice	radice	15	fatto
+libro p. 450	esempio	esempio 2 poli e zeri	esempio 2	15	fatto
+libro p. 451	formula	forma poli e zeri e costanti di tempo, guadagno statico	guadagno statico	15	fatto
+libro p. 451	esempio	esempio 3 RC già in forma costanti di tempo	esempio 3	15	fatto
+libro p. 451	concetto	regole di passaggio tra le forme	Passare da una forma	15	fatto
+libro p. 452	esempio	esempi 4-5	Esempio 5	15	fatto
+libro p. 452	concetto	scomposizione del denominatore D(s)	Scomporre il denominatore	15	fatto
+libro p. 452	esempio	esempio 6 secondo grado	2º grado	15	fatto
+libro p. 453	esempio	esempio 7 terzo grado, zero -5, Ruffini	Ruffini	15	fatto
+libro p. 454	formula	i quattro passi per la risposta	quattro passi	16	fatto
+libro p. 454	concetto	ingressi tipici, impulso come colpo alla campana	campana	16	fatto
+libro p. 455	esempio	RC con rampa	rampa	16	fatto
+libro p. 455	figura	risposta alla rampa con asintoto t - tau	ritardo	16	fatto
+libro p. 456	tabella	analogie elettrico idraulico termico	idraulico	17	fatto
+libro p. 456	formula	differenze finite e derivata	differenze finite	17	fatto
+libro p. 457	figura	due serbatoi	Serbatoio semplice	17	fatto
+libro p. 457	formula	f.d.t. del serbatoio	condensatore d'acqua	17	fatto
+libro p. 458	esempio	riempimento con gradino A=h_i B=-tau h_i	Riempimento con gradino	17	fatto
+libro p. 458	dimostrazione	significato di tau con la tangente	tangente	17	fatto
+libro p. 459	esempio	pompa, afflusso costante	pompa	17	fatto
+libro p. 459	esempio	esempio 8 piscina	piscina	17	fatto
+libro p. 460	esempio	svuotamento h0 e^-t/tau	Svuotamento	17	fatto
+libro p. 460	figura	curva di svuotamento	indice della velocit	17	fatto
+libro p. 460	concetto	termico: crescita lineare F_Q/C_T	lineare	17	fatto
+libro p. 461	test	test H1 7 domande	Test di verifica (p. 461)	18	fatto
+libro p. 462	esercizio	es. 1 R1 serie R2+C	Es. 1	19	fatto
+libro p. 462	esercizio	es. 2 L parallelo R1	Es. 2	19	fatto
+libro p. 463	esercizio	es. 3 forma costanti di tempo	Es. 3	19	fatto
+libro p. 463	esercizio	es. 4 costanti di tempo ↔ poli e zeri	Es. 4	19	fatto
+libro p. 464	esercizio	es. 5 scomporre polinomi	Es. 5	19	fatto
+libro p. 464	esercizio	es. 6 impulso su 1/(1+tau s)^2	Es. 6	19	fatto
+libro p. 465	esercizio	es. 7-8 corpo riscaldato	corpo riscaldato	19	fatto
+libro p. 466	esercizio	es. 9 temperatura ambiente	Es. 9	19	fatto
+libro p. 466	esercizio	es. 10-11 flusso di calore costante	flusso di calore costante	19	fatto
+libro p. 467	esercizio	es. 12 raffreddamento	raffreddamento	19	fatto
+libro p. 468	scheda	scheda 1 RC con residui, 3tau 95%, 5tau 99%	95%	20	fatto
+libro p. 469	scheda	Multisim CLOCK_VOLTAGE onda quadra 20 ms	CLOCK_VOLTAGE	20	fatto
+libro p. 469	figura	onda quadra su RC, scarica	scarica	20	fatto
+libro p. 470	scheda	tempo di salita 10-90%	Tempo di salita	20	fatto
+libro p. 470	correzione	0,0679 invece di 0,0067	0,0679	24	fatto
+libro p. 471	scheda	misure con i cursori 950 mV 993 mV	cursori	20	fatto
+libro p. 472	scheda	scheda 2 tre resistori, tau = 2RC	tre resistori	20	fatto
+libro p. 472	correzione	10 mF invece di 10 µF	10 mF	24	fatto
+libro p. 473	figura	circuito e curva della scheda 2	Scheda 2: tre resistori	20	fatto
+libro p. 474	scheda	teorema del valore finale 5 V	teorema del valore finale	20	fatto
+libro p. 474	correzione	valore iniziale scritto due volte	valore iniziale	24	fatto
+libro p. 475	scheda	scheda 3 LabVIEW Control & Simulation Loop	Control & Simulation Loop	21	fatto
+libro p. 476	scheda	Pulse Signal, Transfer Function, SimTime Waveform	SimTime Waveform	21	fatto
+libro p. 477	scheda	scheda 4 Scilab syslin csim	syslin	21	fatto
+libro p. 478	scheda	scheda 5 Xcos blocchi CLR INTEGRAL DERIV PID	INTEGRAL_f	21	fatto
+libro p. 478	scheda	rampa RC con RAMP MUX CSCOPE	CSCOPE	21	fatto
+libro p. 479	scheda	scheda 6 C e L duali e inerziali	duali	22	fatto
+libro p. 480	scheda	circuito RL, V_L = E tau/(tau s+1)	Circuito RL	22	fatto
+libro p. 480	figura	tensione sull'induttore	corto circuito	22	fatto

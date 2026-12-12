@@ -1,7 +1,7 @@
 """Grafici SVG calcolati (non disegnati a occhio) per la spiegazione di Laplace e f.d.t. (Unità H1 del libro).
 
 Uso: venv/bin/python -I sistemi-laplace/grafici.py
-Scrive sistemi-laplace/img/{gradino_rc,rampa_rc,svuotamento}.svg, nello stile di sistemi-2ordine/img.
+Scrive sistemi-laplace/img/{gradino_rc,rampa_rc,svuotamento,ritardo,onda_quadra_rc,tre_resistori,rl_induttore}.svg, nello stile di sistemi-2ordine/img.
 Solo libreria standard: le curve sono polilinee campionate.
 """
 import math
@@ -101,8 +101,61 @@ def svuotamento():
     g.salva("svuotamento.svg")
 
 
+def ritardo():
+    """Teorema della traslazione nel tempo: f(t) e la stessa curva ritardata di k (f(t - k))."""
+    k = 1.2
+    gobba = lambda t: 0.75 * math.exp(-((t - 1.0) / 0.45) ** 2) + 0.25 * (1 - math.exp(-3 * t)) if t >= 0 else 0.0
+    g = Grafico(T_MAX, 1.15, "f")
+    g.curva(gobba, GRIGIO, 1.6)
+    g.curva(lambda t: gobba(t - k), BLU, 2.2, t_inizio=k)
+    g.tacca_t(1.0, "t₀", 1.0).tacca_t(1.0 + k, "t₀+k", 1.0)
+    g.testo(0.2, 1.08, "f(t)", GRIGIO).testo(3.0, 0.75, "f(t − k)", BLU)
+    g.salva("ritardo.svg")
+
+
+def onda_quadra_rc():
+    """Scheda 1 di H1: onda quadra 1 V, periodo 20 ms (10 ms alta), su RC con tau = 1 ms: carica e scarica."""
+    tau, t_alto, t_fine = 1.0, 10.0, 20.0  # in ms
+    vc = lambda t: 1 - math.exp(-t / tau) if t < t_alto else (1 - math.exp(-t_alto / tau)) * math.exp(-(t - t_alto) / tau)
+    g = Grafico(t_fine, 1.2, "v")
+    g.curva(lambda t: 1.0 if t < t_alto else 0.0, GRIGIO, 1.4, t_fine=t_fine)
+    g.curva(vc, BLU, 2.2, t_fine=t_fine)
+    g.tacca_t(t_alto, "10 ms", 1.0)
+    g.orizzontale(1, "1 V")
+    g.testo(2.0, 0.6, "v<tspan baseline-shift='sub' font-size='10'>C</tspan>", BLU).testo(14.0, 1.08, "ingresso", GRIGIO)
+    g.salva("onda_quadra_rc.svg")
+
+
+def tre_resistori():
+    """Scheda 2 di H1: E = 10 V, regime E/2 = 5 V, tau = 2RC = 2 ms; onda quadra di 20 ms (scarica dopo 10 ms)."""
+    tau, t_alto, t_fine, ve = 2.0, 10.0, 20.0, 5.0
+    vc = lambda t: ve * (1 - math.exp(-t / tau)) if t < t_alto else ve * (1 - math.exp(-t_alto / tau)) * math.exp(-(t - t_alto) / tau)
+    g = Grafico(t_fine, 11.0, "v")
+    g.curva(lambda t: 10.0 if t < t_alto else 0.0, GRIGIO, 1.4, t_fine=t_fine)
+    g.curva(vc, BLU, 2.2, t_fine=t_fine)
+    g.orizzontale(5, "5 V").orizzontale(10, "10 V")
+    g.tacca_t(3 * tau, "3τ", vc(3 * tau)).tacca_t(t_alto, "10 ms")
+    g.testo(1.2, 3.0, "v<tspan baseline-shift='sub' font-size='10'>C</tspan>", BLU)
+    g.salva("tre_resistori.svg")
+
+
+def rl_induttore():
+    """Scheda 6 di H1: tensione sull'induttore con gradino E, E e^(-t/tau), tau = L/R."""
+    g = Grafico(T_MAX, 1.15, "v<tspan baseline-shift='sub' font-size='10'>L</tspan>")
+    g.orizzontale(1, "E")
+    g.curva(lambda t: 1 - t / TAU, ROSSO, 1.2, t_fine=TAU, tratteggio="5 4")
+    g.curva(lambda t: math.exp(-t / TAU))
+    g.tacca_t(TAU, "τ = L/R", math.exp(-1))
+    g.testo(1.6, 0.45, "E e<tspan baseline-shift='super' font-size='10'>−t/τ</tspan>", BLU)
+    g.salva("rl_induttore.svg")
+
+
 if __name__ == "__main__":
     IMG.mkdir(exist_ok=True)
     gradino_rc()
     rampa_rc()
     svuotamento()
+    ritardo()
+    onda_quadra_rc()
+    tre_resistori()
+    rl_induttore()

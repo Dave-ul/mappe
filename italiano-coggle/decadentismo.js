@@ -1,7 +1,7 @@
 // Mappa del Decadentismo (A4 verticale fronte-retro, nero + blu, forme miste): tutte le parole dei nodi della mappa
 // Coggle "Decadentismo" (70 nodi, 2026-12-01) e, dal 2026-12-09, date, temi e parole chiave della spiegazione
 // completa (decadentismo/cap6_simbolismo.js, cap7_decadentismo.js e inventario): linee del tempo, catene, confronti,
-// tabelle. Dalla radice del repo: node genera_albero.js italiano-coggle/decadentismo.js ~/Documenti/Scuola/Mappe/Mappa_mentale_Decadentismo.pdf
+// tabelle. Dalla radice del repo: node genera_albero.js italiano-coggle/decadentismo.js ~/Documenti/Scuola/Mappe/Italiano/Mappa_decadentismo.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

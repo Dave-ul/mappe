@@ -1,6 +1,6 @@
 // Mappa di Italiano nello stile ad albero (A4 verticale, nero + blu): le figure retoriche (verifica del 15/12/2026).
 // Definizioni brevi da figure.js (stesse fonti della spiegazione), come in contenuto_mappa.js; niente esempi né rimandi.
-// Dalla radice del repo: node genera_albero.js figure-retoriche ~/Documenti/Scuola/Mappe/Mappa_figure_retoriche.pdf
+// Dalla radice del repo: node genera_albero.js figure-retoriche ~/Documenti/Scuola/Mappe/Italiano/Mappa_figure_retoriche.pdf
 const figure = require("./figure.js");
 
 const righe = (fam) => figure.filter((f) => f.fam === fam).map((f) => [`<b>${f.nome}</b>`, f.breve]);

@@ -1,7 +1,7 @@
 // Mappa d'esame dei diagrammi di Bode (Sistemi Automatici, libro moduli I e L pp. 520-586, dispensa Borghi,
 // quaderno 29/9, 1/10, 29/10): formule e regole della spiegazione (inventario.tsv), senza esempi svolti.
 // Figure: copie nero e blu (img/m_*.svg) di quelle della spiegazione.
-// Dalla radice del repo: node genera_albero.js sistemi-bode ~/Documenti/Scuola/Mappe/Mappa_sistemi_bode.pdf
+// Dalla radice del repo: node genera_albero.js sistemi-bode ~/Documenti/Scuola/Mappe/Sistemi\ Automatici/Mappa_diagrammi_bode.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 

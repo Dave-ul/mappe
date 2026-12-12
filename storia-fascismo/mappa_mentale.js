@@ -2,7 +2,7 @@
 // 1929, regime fascista. Tutte le parole di contenuto_mappa.js (versione a riquadri, sostituita) e, dal 2026-12-09,
 // date e parole chiave della spiegazione completa (cap7, cap8, cap9) e dell'inventario: linee del tempo, catene
 // causa → effetto, confronti, tabelle. Da ricopiare a mano.
-// Dalla radice del repo: node genera_albero.js storia-fascismo ~/Documenti/Scuola/Mappe/Mappa_storia_fascismo.pdf
+// Dalla radice del repo: node genera_albero.js storia-fascismo ~/Documenti/Scuola/Mappe/Storia/Mappa_dopoguerra_crisi29_regime_fascista.pdf
 
 const tab = (intest, righe) => `<table>${intest ? `<tr>${intest.map((c) => `<th>${c}</th>`).join("")}</tr>` : ""}${righe.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 
