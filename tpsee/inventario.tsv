@@ -1,0 +1,241 @@
+fonte	tipo	contenuto	parola_chiave	sezione	stato
+libro p. 12	paragrafo	transistor come interruttore: polarizzazione mantenuta per tutto il tempo di conduzione, solo corrente continua	polarizzazione	tiristori	fatto
+libro p. 12	paragrafo	in alternata e a potenze elevate si usano i tiristori (thyristors)	thyristors	tiristori	fatto
+libro p. 12	elenco	tiristori principali: SCR, TRIAC, DIAC, GTO, IGBT, MCT	MCT	tiristori	fatto
+libro p. 12	definizione	SCR = diodo rettificatore con entrata in conduzione controllata dal gate G	rettificatore	scr-struttura	fatto
+libro p. 12	figura	fig. 18a simbolo SCR (A, K, G)	simbolo	scr-struttura	fatto
+libro p. 12	figura	fig. 18b struttura PNPN, 4 strati, 3 giunzioni J1 J2 J3	J2	scr-struttura	fatto
+libro p. 12	paragrafo	V_AK > 0 non conduce: giunzione intermedia polarizzata inversamente; V_AK < 0: le altre due giunzioni inverse	intermedia	scr-struttura	fatto
+libro p. 12	figura	fig. 18c scomposizione in due BJT T1 (PNP) e T2 (NPN)	scomposizione	scr-struttura	fatto
+libro p. 12	figura	fig. 18d circuito equivalente: I_A, I_B1 = I_C2, I_C1 = I_B2 (con I_G), I_E2 al catodo	equivalente	scr-struttura	fatto
+libro p. 12	errore	fig. 18d scrive I_A = I_E2 all'anodo: è I_E1 (emettitore di T1)	I_E1	correzioni	fatto
+libro p. 12	paragrafo	A-K circuito aperto finché V_AK < V_BO (tensione di breakover); poi i BJT saturano, cortocircuito; mantenuto dalla corrente A-K	breakover	scr-caratteristica	fatto
+libro p. 12-13	figura	fig. 19a caratteristica I_A-V_AK senza corrente di gate: stato OFF, V_BO, stato ON, I_L, I_H	Stato ON	scr-caratteristica	fatto
+libro p. 12	paragrafo	V_AK = 0 → I = 0; corrente molto bassa (OFF) fino a V_BO, poi tensione quasi zero (ON); corrente decisa dal circuito	OFF	scr-caratteristica	fatto
+libro p. 12	definizione	corrente di holding I_H: sotto questo valore l'SCR si spegne	holding	scr-caratteristica	fatto
+libro p. 13	figura	I_L (corrente di aggancio, latching) indicata in fig. 19 sopra I_H	latching	scr-caratteristica	fatto
+libro p. 13	figura	fig. 19b famiglia di curve con I_G = 0, I_G1, I_G2, I_G3: più I_G, meno V_AK per innescare	I_G3	scr-caratteristica	fatto
+libro p. 13	paragrafo	con I_G abbastanza alta innesca anche a V_AK molto bassa → innesco con impulso sul gate; ON mantenuto finché I_A > I_H o V_AK non si annulla	impulso	scr-caratteristica	fatto
+lezione 24/11 + lavagna pp. 5-6	appunti	impulso di gate i_G, caratteristica I_AK-V_AK disegnata a mano, schema SCR con generatore	autoritenuta	scr-caratteristica	fatto
+libro p. 13	paragrafo	innesco: I_G mette in conduzione T2 (fig. 20a); V_G sul gate = base di T2; serve I_C2 alta quindi I_G alta	base di T2	scr-gate	fatto
+libro p. 13	figura	fig. 20a circuito equivalente con V_G	20a	scr-gate	fatto
+libro p. 13	figura	fig. 20b caratteristica di gate V_G-I_G (giunzione PN) = caratteristica di innesco	caratteristica di innesco	scr-gate	fatto
+libro p. 13	paragrafo	fabbricazione imprecisa e temperatura: i costruttori danno due caratteristiche estreme, la reale sta in mezzo (fig. 20c)	estreme	scr-gate	fatto
+libro p. 13-14	figura	fig. 20c: V_GT, I_GT, area di innesco incerto (tratteggiata), iperbole V_G I_G = P_d, area di innesco sicuro	innesco sicuro	scr-gate	fatto
+libro p. 14	paragrafo	V_G e I_G sufficientemente alte; data sheet: soglia minima I_GT e V_GT; area di innesco incerto; punto (I_G;V_G) fuori da quell'area	I_GT	scr-gate	fatto
+libro p. 14	paragrafo	ritardo t_d (time delay): I_A da 0 al 10% di I_AMax; t_r (rise time) dal 10% al 90%; V_AK scende	rise time	scr-tempi	fatto
+libro p. 14	formula	t_ON = t_d + t_r (turn-ON time); dipende dal tipo di SCR e da ampiezza e forma dell'impulso di gate	turn-ON	scr-tempi	fatto
+libro p. 14	figura	fig. 21 variazione di V_AK, I_A, P_d durante l'innesco; 0,1 I_AMax e 0,9 I_AMax	0,9	scr-tempi	fatto
+libro p. 14	paragrafo	ON sostenuto dalla corrente anodica se > I_H; sotto I_H mancano le condizioni di innesco ma i BJT restano in conduzione per t_OFF (turn-OFF time), che cresce con la temperatura	turn-OFF	scr-tempi	fatto
+libro p. 14	paragrafo	SCR ideale: potenza assorbita nulla (tensione nulla o corrente nulla); reale: intervallo di commutazione ON↔OFF con potenza assorbita diversa da zero	potenza assorbita	scr-tempi	fatto
+libro p. 14	paragrafo	energia E per ogni commutazione = area sotto la curva della potenza	energia	scr-tempi	fatto
+lavagna 24/11 pp. 6-7	appunti	ON V_AK = 0, OFF I_AK = 0 → P ≈ 0; grafico commutazione OFF→ON con picco di potenza	P≈0	scr-tempi	fatto
+libro p. 14	paragrafo	variazione troppo rapida di V_AK → innesco indesiderato anche senza I_G e con V_AK bassa	indesiderato	scr-dvdt	fatto
+libro p. 14-15	figura	fig. 22 capacità di giunzione C_J sulla giunzione intermedia inversa; generatore dV/dt	capacità di giunzione	scr-dvdt	fatto
+libro p. 15	formula	(7) I_CJ = C_J · dV/dt; si comporta come corrente di gate; costruttori danno dV/dt massimo; serve dV/dt inferiore	C_J	scr-dvdt	fatto
+lavagna 24/11 p. 3	appunti	sinusoide 220 V, V_eff = V_Max/√2 = 0,707 V_Max, V_Max = V_eff/0,707 = 311 V; asse in ms (20, 40, 60, 80)	311	scr-rete	fatto
+lavagna 24/11 p. 8 + nota 24/11	appunti	SCR in alternata: impulsi v_g, semionda positiva tratteggiata, semionda negativa barrata; schema senza carico	controllo di fase	scr-rete	fatto
+lavagna 24/11 p. 8	errore	terzo impulso prima dello zero (V_AK < 0 non innesca)	terzo impulso	correzioni	fatto
+nota 24/11 Senza titolo	errore	schema SCR senza carico	carico	correzioni	fatto
+libro p. 15	paragrafo	SCR conduce in un solo verso: regola la potenza solo da zero a metà del massimo	metà	triac	fatto
+libro p. 15	formula	(8) P_M = V_Max I_Max / 2 = V_eff I_eff	P_M	triac	fatto
+libro p. 15	figura	fig. 23a due SCR in antiparallelo	antiparallelo	triac	fatto
+libro p. 15	definizione	TRIAC (Triode-AC) tiristore bidirezionale ≈ due SCR in antiparallelo con gate in comune	Triode	triac	fatto
+libro p. 15	figura	fig. 23b simbolo TRIAC, fig. 23c struttura (N P N P, J1 J2)	struttura	triac	fatto
+libro p. 15	paragrafo	conduce nei due versi: non si parla di anodo e catodo ma di T1 e T2, T1 il più vicino al gate	T1	triac	fatto
+libro p. 15	nota	il TRIAC continua a p. 16, fuori dalle foto	p. 16	triac	fatto
+libro p. 48	riquadro	per l'inclusione: valore di una misura indicato da display o indice su scala graduata	scala graduata	metrologia	fatto
+libro p. 48	riquadro	e = base dei logaritmi neperiani ≈ 2,718 (A = e^6)	neperiani	metrologia	fatto
+libro p. 48	riquadro	rumore = vibrazione dell'aria	vibrazione	metrologia	fatto
+libro p. 48	riquadro	aumento di temperatura di un conduttore → aumento di resistività e lunghezza	resistività	metrologia	fatto
+libro p. 48	riquadro	capacità del condensatore piano C = ε S/d	condensatore piano	metrologia	fatto
+libro p. 48	paragrafo	metodo scientifico di Galileo (XVII secolo): osservabilità, misurabilità, ripetibilità	Galilei	metrologia	fatto
+libro p. 48	paragrafo	misurare = confrontare con una grandezza della stessa specie (unità di misura); asta lunga 4 m	asta	metrologia	fatto
+libro p. 48	paragrafo	Sistema Internazionale (SI): unità fondamentali e derivate	Sistema Internazionale	metrologia	fatto
+libro p. 48	paragrafo	scambio di merci e informazioni → standardizzazione: UNI_UNIPREA 4546 (Italia), ISO VIM (internazionale)	4546	metrologia	fatto
+libro p. 49	paragrafo	ISO VIM aggiornata dal Joint Committee for Guides in Metrology (JCGM)	JCGM	metrologia	fatto
+libro p. 49	definizione	UNI 4546 1960: misura = numero, rapporto con l'unità di misura	1960	metrologia	fatto
+libro p. 49	definizione	UNI 4546 1984: numero, incertezza, unità di misura, parametro di un sistema in un determinato stato	1984	metrologia	fatto
+libro p. 49	paragrafo	incertezza = campo di valori; si commettono errori; oggetto = parametro di un determinato sistema	parametro di un determinato sistema	metrologia	fatto
+libro p. 49	definizione	valore vero (VIM 1.19)	valore vero	metrologia	fatto
+libro p. 49	definizione	valore convenzionalmente vero (VIM 1.20)	convenzionalmente vero	metrologia	fatto
+libro p. 49	definizione	misurazione (VIM 2.1)	misurazione	metrologia	fatto
+libro p. 49	definizione	metodo di misurazione (VIM 2.4)	metodo di misurazione	metrologia	fatto
+libro p. 49	definizione	procedimento di misurazione (VIM 2.5)	procedimento	metrologia	fatto
+libro p. 50	definizione	misurando (VIM 2.6)	misurando	metrologia	fatto
+libro p. 50	definizione	grandezza d'influenza (VIM 2.7)	influenza	metrologia	fatto
+libro p. 50	definizione	accuratezza di misura (VIM 3.5.7)	accuratezza	metrologia	fatto
+libro p. 50	definizione	ripetibilità (VIM 3.6) con note: condizioni di ripetibilità (procedimento, osservatore, strumento, luogo, breve periodo), dispersione	condizioni di ripetibilità	metrologia	fatto
+libro p. 50	definizione	riproducibilità (VIM 3.7) con note: condizioni variate (principio, metodo, osservatore, strumento, campione, luogo, condizioni, data); risultati corretti	riproducibilità	metrologia	fatto
+libro p. 50	definizione	incertezza di misura (VIM 3.9)	dispersione	metrologia	fatto
+libro p. 50	definizione	errore assoluto (VIM 3.10), si usa il valore convenzionalmente vero	errore assoluto	metrologia	fatto
+libro p. 50	definizione	errore casuale (VIM 3.13) + nota: solo stima	errore casuale	metrologia	fatto
+libro p. 51	definizione	errore sistematico (VIM 3.14)	errore sistematico	metrologia	fatto
+libro p. 51	paragrafo	metodo diretto: confronto con la stessa specie (metro, bilancia a due piatti); UNI 1960	bilancia	metodi	fatto
+libro p. 51	paragrafo	metodo indiretto: grandezze legate funzionalmente; esempi barometro a mercurio, termoresistenza, glucometro	glucometri	metodi	fatto
+libro p. 51	paragrafo	diretto spesso impossibile; tecnologia → metodi indiretti; circuiti elettronici a basso costo; serve un dispositivo che converta in segnale elettrico	basso costo	metodi	fatto
+libro p. 51	definizione	UNI 4546: trasduttore (elabora un segnale d'ingresso e lo trasforma in segnale elettrico d'uscita); sensore (trasduttore in diretta interazione con il sistema)	diretta interazione	sensori-trasduttori	fatto
+libro p. 51	figura	fig. 1 struttura di un trasduttore: sistema → segnale in ingresso → sensore → interfaccia → segnale elettrico in uscita	interfaccia	sensori-trasduttori	fatto
+dispensa trasduttori pp. 1-6	paragrafo	trasduttore converte grandezza fisica in elettrica; acquisizione; condizionamento se fuori da 0-5 V	condizionamento	sensori-trasduttori	fatto
+dispensa trasduttori	esempio	termometro a mercurio: temperatura → lunghezza, trasduttore non elettrico	mercurio	sensori-trasduttori	fatto
+dispensa trasduttori	definizione	sensore = elemento sensibile del trasduttore; spesso sinonimi	elemento sensibile	sensori-trasduttori	fatto
+dispensa trasduttori	paragrafo	ingressi A0-A5 acquisiscono tensioni; sensori resistivi (fotoresistenze, forza e flessione, termistori); amplificazione; condizionamento = trasformazione in tensione + amplificazione	flessione	sensori-trasduttori	fatto
+dispensa trasduttori	paragrafo	sensore: grandezza → elettrica; trasduttore: una forma di energia in un'altra; trasduttore = sensori + due blocchi di interfacciamento; interfaccia ingresso-sensore, sensore-uscita; DAQ	DAQ	sensori-trasduttori	fatto
+dispensa trasduttori	tabella	tabella dei trasduttori più comuni (immagine)	tabella	sensori-trasduttori	fatto
+appunti 3/10	appunti	catena S_A → condizionamento A/F/offset → A/D	offset	acquisizione	fatto
+dispensa schema a blocchi	paragrafo	schema: 6 sensori → condizionamento → A/D 10 bit Ch0-Ch5 → RAM variabile array; oltre 6 serve multiplexer (selettore)	multiplexer	acquisizione	fatto
+dispensa attuatori	elenco	attuatori: LED display, motori servomotori, riscaldatore resistivo, buzzer altoparlanti, LED; azionamento di potenza (amplificatore)	riscaldatore	acquisizione	fatto
+dispensa schema a blocchi	esempio	V_i = 1,75 V → N = 358 = 0101100110 = 166H; q = 5/1024 = 4,88 mV = 1 LSB	166H	ad	fatto
+dispensa TMP36	paragrafo	sensori integrati per -50 / +150 °C; uscita in tensione o in corrente lineare; condizionamento nel chip	uscita in corrente	tmp36	fatto
+dispensa TMP36	paragrafo	principio: giunzione P-N, tensione e corrente dipendono dalla temperatura	giunzione P-N	tmp36	fatto
+dispensa TMP36	dati	TMP36 Analog Devices: -40/+125 °C, 0,1-1,7 V, 10 mV/°C, 500 mV a 0 °C, TO-92, 3 piedini, 2,7-5,5 V	TO-92	tmp36	fatto
+dispensa TMP36	formula	T = (Vout[mV] - 500)/10; esempio 1 V → 50 °C; 550 mV → 5 °C	500)/10	tmp36	fatto
+dispensa TMP36	dati	±1 °C a 25 °C, ±2 °C su tutto il campo, linearità ±0,5 °C, stabile con carichi capacitivi 10000 pF, funziona fino a +150 °C, < 50 µA, basso autoriscaldamento	10000 pF	tmp36	fatto
+dispensa TMP36	formula	curva caratteristica T = 100 V - 50; se non lineare: foglio di calcolo e curva di tendenza	curva di tendenza	tmp36	fatto
+dispensa TMP36	ricavo	retta y = m x + n dal datasheet: 25 °C → 0,75 V, 125 °C → 1,75 V, -50 °C → 0 V: m = 100, n = -50	coefficiente angolare	tmp36	fatto
+dispensa TMP36	codice	volt = analogRead * 5.0/1024.0 (usare i decimali); getTemp con 5.0/1023.0 e mV; Serial.print char(176); delay(500)	getTemp	tmp36	fatto
+dispensa TMP36	paragrafo	sensori digitali (codice binario) o analogici (corrente o tensione); protezione della CPU	digitali	tmp36	fatto
+libro p. 77	definizione	dinamo tachimetrica: tensione proporzionale alla velocità angolare del rotore; statore e rotore, rotore coassiale all'albero	dinamo tachimetrica	dinamo	fatto
+libro p. 77	elenco	differenze dalla dinamo generatrice: minimizzare attriti, momento d'inerzia, ondulazione residua; caratteristica lineare	ondulazione residua	dinamo	fatto
+libro p. 77	formula	(31) V_O = k_e · n, k_e in V/(giri/min), n in giri/min	costante tachimetrica	dinamo	fatto
+libro p. 77	dati	dinamo commerciale: 60 V a 1000 giri/min, n_Max 10000, k_e 0,06, I_Max 0,18-0,24 A, J = 950 g·cm² = 932·10^-6 N·m², errore di linearità 0,5%, peso 0,5 kg_p	950	dinamo	fatto
+libro p. 77	errore	J = 950 g·cm² = 932·10^-6 «N·m²»: nel SI il momento d'inerzia è in kg·m² e vale 9,5·10^-5; il libro ha moltiplicato per g	kg·m²	correzioni	fatto
+libro p. 77	elenco	inconvenienti: ondulazione residua, contatti striscianti (disturbi in commutazione), tensione influenzata dalla corrente, inerzia e attriti, velocità modesta (vibrazione spazzole)	spazzole	dinamo	fatto
+libro p. 77	paragrafo	sostituita dagli encoder tachimetrici o incrementali	sostituita	dinamo	fatto
+libro p. 77	definizione	trasduttori a effetto Hall: rilevano se un oggetto è in una posizione (sensori di prossimità)	prossimità	hall	fatto
+libro p. 77-78	paragrafo	elemento base: semiconduttore drogato percorso da corrente investito da campo magnetico	drogato	hall	fatto
+libro p. 78	figura	fig. 34a barretta di tipo P, generatore di corrente I, lacune, B, spessore s, V_H	lacune	hall	fatto
+libro p. 78	formula	(32) F_L = q v ∧ B; q = 1,6·10^-19 C, v in m/s, B in tesla	Lorentz	hall	fatto
+libro p. 78	formula	(33) F_L = q v B sen(vB); (34) a 90° F_L = q v B	sen	hall	fatto
+libro p. 78	figura	fig. 34b regola della mano sinistra: pollice forza, indice induzione B, medio velocità v	mano sinistra	hall	fatto
+libro p. 78	paragrafo	lacune spinte in alto: stratificazione, cariche positive sopra, negative sotto (ioni del drogante)	stratificazione	hall	fatto
+libro p. 79	formula	(35) V_H = R_H B I / s; R_H coefficiente di Hall, dipende dal drogaggio	coefficiente di Hall	hall	fatto
+libro p. 79	paragrafo	campo da un magnete solidale con l'oggetto (V_H aumenta) o da un circuito solidale col sensore (oggetto ferroso, riluttanza)	riluttanza	hall	fatto
+libro p. 79	paragrafo	trasduttori Hall integrati: tipo lineare (rilevamento continuo) o on-off con isteresi (switching, finecorsa)	finecorsa	hall	fatto
+dispensa encoder p. 4	definizione	effetto Hall: tensione di Hall sulle facce opposte di un conduttore, campo perpendicolare alla corrente; SEH	SEH	hall	fatto
+libro p. 79	definizione	encoder: trasduttori di posizione angolare con segnale digitale, misurano anche velocità angolare	posizione angolare	encoder	fatto
+libro p. 79	figura	fig. 35 encoder tachimetrico: LED con R_L, disco forato, fototransistor con R_T, V_CE	R_T	encoder	fatto
+libro p. 79	paragrafo	foro → fototransistor saturo V_CE ≈ 0; parte piena → interdetto V_CE = V_CC; onda quadra a velocità uniforme	saturazione	encoder	fatto
+libro p. 80	elenco	tre tipi: tachimetrici, incrementali, assoluti	tre tipi	encoder	fatto
+libro p. 80	paragrafo	encoder tachimetrico: disco opaco con fori equidistanti o trasparente con bollini opachi; angolo dagli impulsi	bollini	encoder	fatto
+dispensa encoder p. 1	paragrafo	encoder rotativo = trasduttore di posizione angolare; mouse con pallina: ruote con fessure, due diodi infrarossi e due ricevitori	pallina	encoder	fatto
+dispensa encoder p. 1	elenco	componenti: interfaccia meccanica, disco o riga ottica o magnete, rilevatori optoelettronici o magnetici, interfaccia elettronica	interfaccia meccanica	encoder	fatto
+dispensa encoder p. 2	paragrafo	tecniche: scansione fotoelettrica, variazione del campo magnetico	fotoelettrica	encoder	fatto
+dispensa encoder p. 2	paragrafo	encoder ottico: sorgente e fotosensore, maschera mobile; segnale SA(x) → comparatore con soglia Vr → SD(x) → contatore	maschera mobile	encoder	fatto
+dispensa encoder p. 2-3	paragrafo	SA(x) tra armonica pura e dente di sega, minimo > 0 per riflessioni interne e bias; comparatore con riferimento sull'invertente	dente di sega	encoder	fatto
+dispensa encoder p. 3	paragrafo	scansione trasmissiva: reticolo radiale, sorgente infrarossa, collimatore con lo stesso passo	collimatore	encoder	fatto
+dispensa encoder p. 3	paragrafo	scansione riflessiva: stesso lato, linee riflettenti, miniaturizzati, alta risoluzione	riflessiva	encoder	fatto
+dispensa encoder p. 4	paragrafo	encoder magnetici: magnete con coppie polari, nessun contatto, niente usura né manutenzione, ambienti gravosi	coppie polari	encoder	fatto
+dispensa encoder p. 5	paragrafo	lettura assiale (lineare) e radiale; rotativi per velocità degli alberi, robotica; lineari per lunghezze e spessori	radiale	encoder	fatto
+dispensa encoder p. 6	definizione	incrementali (uscita proporzionale allo spostamento) e assoluti (valore per ogni posizione)	assoluti	encoder	fatto
+libro p. 80	esercizio	es. 6: 30 fori, 10 impulsi → 12°, 120°	120°	encoder-formule	fatto
+libro p. 80	esercizio	es. 7: 60 fori, 200 Hz → 200 giri/min	200 giri/min	encoder-formule	fatto
+libro p. 80	formula	(36) n = f/n_D · 60	n_D	encoder-formule	fatto
+libro p. 81	paragrafo	svantaggio del tachimetrico: non rileva il verso	svantaggio	encoder-incrementale	fatto
+libro p. 81	paragrafo	incrementale: due corone di fori sfalsati, fotoaccoppiatori fase A e fase B; livelli alto/basso	sfalsati	encoder-incrementale	fatto
+libro p. 81	figura	fig. 36 disco a due corone e forme d'onda A, B a T/4, orario e antiorario	T/4	encoder-incrementale	fatto
+libro p. 81	regola	orario: A in anticipo su B; antiorario: A in ritardo	anticipo	encoder-incrementale	fatto
+libro p. 82	figura	fig. 37 flip-flop D: A su D, B su CK; Q = H orario, L antiorario	FF-D	encoder-incrementale	fatto
+libro p. 82	paragrafo	integrati come il 74LS2000B per leggere gli encoder incrementali con microprocessori	74LS2000B	encoder-incrementale	fatto
+libro p. 82	paragrafo	misura angolare relativa: posizione di riferimento scelta arbitrariamente	arbitrario	encoder-formule	fatto
+libro p. 82	esercizio	es. 8: 30 fori, D = 5 cm, T_ON 200 µs, T_OFF 700 µs → 3,71 m/s, 1418 giri/min	1418	encoder-formule	fatto
+libro p. 83	esercizio	es. 9: carro ponte 40 impulsi, D = 45 cm → v = 0,035 f m/s = 0,126 f km/h	0,126	encoder-formule	fatto
+libro p. 83	esercizio	es. 10: 80 impulsi, D = 35 cm, 135 impulsi → 185,49 cm	185	encoder-formule	fatto
+libro p. 83	esercizio	es. 11 da svolgere: 60 fori, D = 65 cm, 700 Hz	700 Hz	encoder-formule	fatto
+dispensa encoder p. 6-7	paragrafo	incrementali: solo incrementi rispetto allo zero, verso non rilevabile con un sensore; parti: disco calettato, fotoemettitori, collimatore o maschera stazionaria, fotorilevatore, elettronica	calettato	encoder-incrementale	fatto
+dispensa encoder p. 7	procedura	foro 0, foro 1: spostamento = 360°/fori = passo dell'encoder; contatore attivo sul fronte di salita; rotazioni, velocità, accelerazioni	passo dell'encoder	encoder-incrementale	fatto
+dispensa encoder p. 8	paragrafo	canale zero / Z-Terminal / fase Z: un impulso per giro	Fase Z	encoder-incrementale	fatto
+dispensa encoder p. 8	paragrafo	trasduttore lineare incrementale: riga graduata, macchine operatrici automatiche	riga graduata	encoder-incrementale	fatto
+dispensa encoder p. 8-9	elenco	parametri: risoluzione 360°/N = un ciclo λ, sensibilità, range 0-360°	sensibilità	encoder-incrementale	fatto
+dispensa encoder p. 9	figura	parti dell'encoder: o-ring, disco, elettronica, custodia, testina di lettura, cuscinetti, albero	cuscinetti	encoder-incrementale	fatto
+dispensa encoder p. 16	paragrafo	quadratura: un contatto basta per la velocità; per il verso due coppie sfasate di λ/4 = 90°, canali A e B	quadratura	encoder-incrementale	fatto
+dispensa encoder p. 16	regola	B in ritardo → moto positivo; al cambio di A, livelli uguali → orario, diversi → antiorario; esempio della manopola del volume	volume	encoder-incrementale	fatto
+dispensa encoder p. 18-19	formula	compensazione disturbi: due coppie a λ/2; SA = A sin x + MA e A sin x − MA, somma ≈ 2A sin x: duty-cycle 50%, rapporto segnale/rumore migliore	segnale/rumore	encoder-migliorare	fatto
+dispensa encoder p. 18	definizione	duty-cycle = durata alta / periodo	duty-cycle	encoder-migliorare	fatto
+dispensa encoder p. 20-21	paragrafo	maschera fissa: fascio collimato; fenditure più strette del fotosensore danno meno segnale; laser fino a 0,1 mm; maschere su vetro per fotoincisione; quattro fotosensori in un integrato	maschera fissa	encoder-migliorare	fatto
+dispensa encoder p. 21	paragrafo	XOR tra A e B, ritardo RC, secondo XOR: risoluzione × 4; oltre: interpolatori analogici	interpolatori	encoder-migliorare	fatto
+libro p. 84	definizione	encoder assoluto: misura dell'angolo con riferimento a una posizione unica	posizione unica	encoder-assoluto	fatto
+libro p. 84	paragrafo	disco più complesso: almeno quattro tracce circolari concentriche, parti trasparenti formano un numero binario che varia con la posizione angolare	tracce	encoder-assoluto	fatto
+libro p. 84	figura	fig. 38: illuminatori, fotosensori, MSB sulla traccia esterna, LSB su quella interna, 16 settori	Illuminatori	encoder-assoluto	fatto
+libro p. 84	elenco	codici: binario naturale, BCD, Gray	BCD	encoder-assoluto	fatto
+appunti 1/12	appunti	titolo: encoder binario o a codice Gray	binario o a codice Gray	encoder-assoluto	fatto
+dispensa encoder p. 10-11	paragrafo	n corone, 2^n spicchi, opaco = 1, trasparente = 0, un emettitore e un rilevatore per corona; LSB sulla corona interna (testo)	spicchi	encoder-assoluto	fatto
+dispensa encoder p. 11	figura	dischi binario 16 stati, Gray 16 stati, Gray 128 stati: in figura LSB sulla corona esterna	128	encoder-assoluto	fatto
+dispensa encoder p. 12	paragrafo	pregi e difetti: non perde l'informazione, collimazione dello zero logico con lo zero macchina, più costoso, niente velocità; monogiro, multigiro	zero macchina	encoder-assoluto	fatto
+dispensa encoder p. 12	figura	disegno di encoder assoluto: sorgenti luminose, linea di lettura, foto ricettori, disco codificato, albero	linea di lettura	encoder-assoluto	fatto
+dispensa encoder p. 13	tabella	tabella decimale/Gray/binario 0-15; dischi Gray e binario 4 bit; Gray 4 bit in linea	in linea	encoder-assoluto	fatto
+dispensa encoder p. 12-13	definizione	codice Gray: lunghezza fissa, cambio di un bit (a cambio 1), lunghezza s → 2^s parole, interi da 0 a 2^s − 1; non adatto a somme e prodotti	a cambio 1	encoder-assoluto	fatto
+dispensa encoder p. 13	paragrafo	tolleranze meccaniche: bit che non commutano insieme danno valori intermedi; anche dall'ultima alla prima parola cambia un bit	tolleranze	encoder-assoluto	fatto
+dispensa encoder p. 13-14	procedura	costruzione ricorsiva a specchio: 0 sopra 1 sotto, riga, specchio, 0 davanti agli originali e 1 davanti agli specchiati	specchio	encoder-assoluto	fatto
+dispensa encoder p. 14-15	procedura	binario → Gray (MSB uguale, XOR col numero shiftato a destra); Gray → binario (MSB uguale, XOR tra bit binario ottenuto e bit Gray successivo) con esempi	shiftato	encoder-assoluto	fatto
+dispensa encoder p. 22-24	codice	esempio con libreria Encoder.h: DT pin 2, CLK pin 3, pulsante 4 INPUT_PULLUP, encoder.read()/4, encoder.write(0), delay(200)	Encoder.h	encoder-arduino	fatto
+dispensa quadratura p. 1	paragrafo	encoder per incrementare/decrementare una variabile e azzerarla col pulsante; usi: volume, livello, temperatura, tempo, servocomando	servocomando	encoder-arduino	fatto
+dispensa quadratura p. 1	paragrafo	encoder meccanico economico simile a un potenziometro; pin CLK, DT (90°), SW, VCC, GND	SW	encoder-arduino	fatto
+dispensa quadratura p. 2-3	paragrafo	rimbalzo: lamina di contatto, treno di impulsi, sporcizia e ossidazione; antirimbalzo analogico RC + Schmitt, digitale flip-flop SR con NAND o NOR (più immune, più costoso), software	ossidazione	encoder-arduino	fatto
+dispensa quadratura p. 3	paragrafo	solo velocità/spostamento: contare gli impulsi in un tempo; verso: confrontare le fasi; solo rotazione: basta contare	contare	encoder-arduino	fatto
+dispensa quadratura p. 3-4	confronto	polling (ogni loop, scegliere ogni quanto, perdita di scatti, tutti i pin) e interrupt (priorità massima, pin 2 e 3 = INT0 e INT1, libreria PinChangeInt)	PinChangeInt	encoder-arduino	fatto
+dispensa quadratura p. 4-7	codice	progetto polling: CLK pin 2, DT pin 4, SW pin 3 INPUT_PULLUP, Serial 9600, encoderCount += (CLK == DT ? 1 : −1)	encoderCount	encoder-arduino	fatto
+dispensa quadratura p. 7-9	paragrafo	interrupt = segnale asincrono, flusso interrotto e ripreso; attachInterrupt(interrupt, funzione, modo): funzione senza parametri e senza valore restituito, delay non funziona, millis non cresce, seriale può sbagliare, variabili volatile; modi LOW CHANGE RISING FALLING	volatile	encoder-arduino	fatto
+dispensa quadratura p. 9	paragrafo	detachInterrupt(interrupt) con 0 o 1; interrupts() e noInterrupts() per le sezioni critiche	noInterrupts	encoder-arduino	fatto
+dispensa quadratura p. 10-13	codice	progetto interrupt: CLK su interrupt 0 CHANGE (CLKChanged), SW su interrupt 1 FALLING (SWPressed), loop vuoto; perché FALLING e non RISING o CHANGE; if contro il bouncing	FALLING	encoder-arduino	fatto
+dispensa quadratura p. 13-16	codice	progetto library: ClickEncoder e TimerOne; timerIsr ogni 1 ms con encoder->service(); getValue, getButton; Pressed, Held, Released, Clicked, DoubleClicked; accelerazione col doppio clic	ClickEncoder	encoder-arduino	fatto
+dispensa quadratura p. 17-18	paragrafo	TimerOne: Timer1 a 16 bit (ATmega168/328), initialize(period) in µs, default 1 s, max 8.388.480 µs; attachInterrupt(function, period); esempio conta ogni secondo	TimerOne	arduino-timer	fatto
+dispensa quadratura p. 18-20	paragrafo	Timer0, Timer1, Timer2; Timer0 (pin 5 e 6) usato da delay e millis e Servo; due comparatori OCxA OCxB per timer con un pin PWM ciascuno; Timer0 frequenza doppia	OCxA	arduino-timer	fatto
+dispensa quadratura p. 20-22	paragrafo	frequenze PWM basse per i motori; registri TCCRxA (modo) e TCCRxB (prescaler CSx0-CSx2); setPwmFrequency(pin, divisor) cambia il prescaler	prescaler	arduino-timer	fatto
+dispensa quadratura p. 22	dati	pin 9, 10, 11, 3: base 31250 Hz, /64 = 488 Hz; pin 5 e 6: base 62500 Hz, /64 = 976 Hz; divisori 1, 8, 64, 256, 1024; pin 3 e 11 anche 32 e 128	31250	arduino-timer	fatto
+libro p. 84	paragrafo	sensori capacitivi: la grandezza fa variare la capacità di un condensatore; dipende da ε, S, d	costante dielettrica	capacitivi	fatto
+libro p. 84	formula	(37) C = ε S/d per il condensatore piano; altre forme: formula più complessa, stesso concetto	capacitivi	capacitivi	fatto
+libro p. 84	paragrafo	si può variare un solo parametro o tutti e tre	tre i parametri	capacitivi	fatto
+libro p. 84	figura	fig. 39 sensore capacitivo di gas	gas	capacitivi	fatto
+libro p. 84	paragrafo	sensori a costante dielettrica variabile: umidità (materiale isolante poroso assorbe acqua), gas, livello	poroso	capacitivi	fatto
+libro p. 84	nota	i sensori capacitivi continuano a p. 85, fuori dalle foto e non assegnata	p. 85	capacitivi	fatto
+lavagna 3/11 pp. 1-9	appunti	corrente ΔQ/Δt in A, elettrone ed atomo (nucleo +, massa), q = 1,602·10^-19 C, prefissi, 1000 = 10^3, 1/1000 = 10^-3, Ohm ΔV_R = RI, esempi 5 V/1 kΩ e 12 V/2 MΩ, analogia idraulica, LED 2 V 30 mA	1,602	basi	fatto
+lavagna 3/11 p. 6	appunti	analogia idraulica: pompa, tubo, differenza di pressione ΔP come la tensione	pressione	basi	fatto
+lavagna 3/11	errore	scala dei prefissi con mA due volte	nA	correzioni	fatto
+appunti 4/11 pp. 1-3	appunti	motori: forza [N], coppia [N·m] = F d, induttanza, magnete, rotore, interazione tra campi magnetici; circuito R, L, f.c.e.m.	interazione tra campi	motore-cosa	fatto
+appunti 5/11	appunti	circuito di controllo del passo-passo con L298 e L297 (solo titolo)	L297	passo	fatto
+appunti 10/11 + Motore cc pp. 1-6	appunti	V_A − R_A I_A − K_E ω = 0, condizioni stazionarie, C_me = K_me I_A, V_A − R_A I_A − L_A dI_A/dt − K_E ω = 0, caratteristica a 2, 10, 24 V, I_A = C_me/K_me, X·Y = Σ → Y = Σ/X	Σ	motore	fatto
+appunti 10/11 p. 1	appunti	partitore 3 kΩ e 7 kΩ con tabella 5, 10, 24 V; errori su 7 Ω, 0,2 mA, 5/3k e 5/7k	partitore	partitore	fatto
+appunti 11/11	appunti	regime: V_A − R_A I_A schema con motore; SCR con generatore	regime	motore	fatto
+appunti 28/9	appunti	L298 pin 2 e 3 con due LED, tabella ENA IN1 IN2 con righe vuote	antiparallelo	l298	fatto
+dispensa L298N scheda	paragrafo	scheda L298N: due motori c.c. o un passo-passo bipolare, 5-35 V, 2 A; driver di corrente per motori a bassa resistenza, oltre 30-60 Ω funziona ma più lento	30-60	passo	fatto
+dispensa L298N scheda	codice	potenziometro A0, mA pin 12, mB pin 13, PWM pin 11; tabella LOW/LOW fermo, LOW/HIGH oraria, HIGH/LOW antioraria, HIGH/HIGH fermo; map 0-1023 → 0-255	pinPotenziometro	l298	fatto
+dispensa motore cc con ponte H	paragrafo	ponte H di fig. 8.6 con BJT in regime ON-OFF al posto dei diodi controllati; schedina breakout; due ponti H	diodi controllati	l298	fatto
+dispensa motore cc con ponte H	tabella	pin della scheda 1-14: ENA (ponticello, PWM), IN1-IN4, ENB, alimentazione motore max 35 V (togliere ponticello sopra 12 V), GND, uscita 5 V, jumper 12 V regolatore, uscite motori	ponticello	l298	fatto
+dispensa motore cc con ponte H	elenco	materiale: Arduino Uno, scheda L298, motore 6-12 V, alimentatore o batterie, potenziometro 10 kΩ, resistenza 10 kΩ, interruttore, breadboard, cavi	breadboard	l298	fatto
+dispensa motore cc con ponte H	codice	potenziometro A5, PWM D5 su ENA, interruttore su D2 con pull-up 10 kΩ, IN1 D4, IN2 D7; sottoprogramma Motore(pin1, pin2, Speed, verso); controllo ogni 10 ms	sottoprogramma	l298	fatto
+dispensa passo-passo	paragrafo	passo-passo in stampanti, plotter, scanner; trasduttore elettromeccanico impulsi → movimento; step; velocità costante senza controreazione	plotter	passo	fatto
+dispensa passo-passo	tabella	fasi di alimentazione A1 A2 B1 B2 con + e −	Fasi di Alimentazione	passo	fatto
+dispensa passo-passo	dati	200 step/giro tipico, anche 20, 24, 48, 400; 7,5° = 48 step	400	passo	fatto
+dispensa passo-passo	errore	«le 4 fasi fanno un solo passo»: ogni fase è un passo	ogni fase	correzioni	fatto
+dispensa passo-passo	paragrafo	sequenza gestita da un integrato a logica programmabile, energia da un ponte H; 4 fili → due ponti H	logica programmabile	passo	fatto
+dispensa passo-passo	tabella	collegamenti Arduino Leonardo - L298N: 1-8-15 GND, 6-9-11 5 V, ingressi 5 7 10 12 da pin 5 4 3 2, uscite 2 3 13 14, alimentazione motore 12 V sul pin 4	Leonardo	passo	fatto
+dispensa passo-passo	paragrafo	diodi in controfase contro le sovratensioni	controfase	passo	fatto
+dispensa passo-passo	codice	pin 2-5 uscite, fasi con delay(10), orario; invertire le fasi per l'antiorario; delay cambia la velocità; due L298N per due motori	delay(10)	passo	fatto
+dispensa passo-passo	codice	libreria Stepper: OUT1-OUT2 una fase, OUT3-OUT4 l'altra; trovare le fasi con l'ohmmetro; stepsPerRevolution 200, setSpeed(60), step(±)	setSpeed	passo	fatto
+datasheet L298/L297	integrazione	IN1 = IN2 frenato; caduta circa 1,8 V a 1 A; L297: CLOCK, CW/CCW, HALF/FULL, chopper	CW/CCW	passo	fatto
+libro p. 286	paragrafo	modello del paragrafo precedente (asta in moto rettilineo) non realizzabile; macchina reale: spira o insieme di spire che ruota intorno a un asse	asta	motore-spira	fatto
+libro p. 286	figura	fig. 9 spira rotante rettangolare, lati l e 2r, campo B; posizione verticale (b) e inclinata di α (c)	spira rotante	motore-spira	fatto
+libro p. 286	formula	(27) Φ_CMax = B · l · 2 · r con la spira perpendicolare a B (posizione verticale)	Φ_{CMax}	motore-spira	fatto
+libro p. 286	formula	(28) Φ_C = B l 2 r sen α = Φ_CMax sen α	flusso concatenato	motore-spira	fatto
+libro p. 286	formula	(29) α = ω t (α in rad, ω in rad/s), partendo da α = 0 orizzontale	rad/s	motore-spira	fatto
+libro p. 286	formula	(30) Φ_C = Φ_CMax sen ωt: andamento sinusoidale, valori positivi e negativi (per mezzo giro il flusso entra da una parte, per l'altro mezzo dall'altra)	sinusoidale	motore-spira	fatto
+libro p. 286	paragrafo	flusso variabile → nella spira nasce una f.e.m.i. (forza elettromotrice indotta)	f.e.m.i.	motore-spira	fatto
+libro pp. 286-287	paragrafo	considerazioni elettromeccaniche applicate alla macchina rotante: F → C, u → ω, m → J	momento d'inerzia	motore-dinamico	fatto
+libro p. 287	paragrafo	nei sistemi di controllo interessano la dinamo (generatore in c.c.) e il motore in c.c.	dinamo	motore-cosa	fatto
+libro p. 287	definizione	motore in c.c.: alimentato da un generatore di tensione continua, converte energia elettrica in meccanica	energia meccanica	motore-cosa	fatto
+libro p. 287	paragrafo	V_g fa circolare I nell'avvolgimento rotorico → coppia C_me motrice; vince attrito, C_res dell'organo meccanico e coppia d'inerzia; l'inerzia si oppone in accelerazione e ha lo stesso verso in decelerazione	decelerazione	motore-dinamico	fatto
+libro p. 287	figura	fig. 10 modello del motore: parte meccanica (C_me, C_res, C_att, J con C_in, albero con ω) e parte elettrica (V_g, R, L, I, e = k_e ω)	C_{in}	motore-circuito	fatto
+libro p. 287	formula	(31) V_g − R I − L dI/dt − k_e ω = 0, con il significato dei termini (k_e ω = e = f.e.m.i. dovuta alla rotazione)	fenomeni induttivi	motore-equazioni	fatto
+libro p. 287	errore	nell'elenco della (31) «R = caduta di tensione di tipo resistivo»: la caduta è R·I, R è la resistenza	R·I	correzioni	fatto
+libro p. 287	formula	(32) k_me I − C_res − k_att ω − J dω/dt = 0, con il significato dei quattro termini (coppia magnetoelettrica)	magnetoelettrica	motore-dinamico	fatto
+libro p. 288	formula	(33) a regime (I costante, ω costante: si annullano L dI/dt e J dω/dt) I = V_g/R − k_e ω/R	33	motore-regime	fatto
+libro p. 288	formula	(34) C_me = k_me V_g/R − k_me k_e ω/R; primo termine = valore massimo a rotore fermo, C_me diminuisce con la velocità	rotore è fermo	motore-caratteristica	fatto
+libro p. 288	figura	fig. 11a caratteristica: C_meMax = k_me V_g/R, retta C_res, ω*, ω_Max	ω*	motore-caratteristica	fatto
+libro p. 288	figura	fig. 11b: motore e generatore (freno) nei quadranti	freno	motore-generatore	fatto
+libro p. 288	paragrafo	motore usato nei sistemi di controllo → schema a blocchi; transitori = due equazioni differenziali; Laplace le rende algebriche in s	transitori	motore-laplace	fatto
+libro p. 288	formula	(35) e (36): equazioni in s; ingresso V_g(s), uscita ω(s)	V_g(s)	motore-laplace	fatto
+libro p. 289	formula	(37) I(s) = (V_g − k_e ω(s))/(R + sL); fig. 12a schema parziale	12a	motore-laplace	fatto
+libro p. 289	formula	(38) ω(s) = k_me I/(k_att + sJ) − C_res/(k_att + sJ); fig. 12b schema completo	12b	motore-laplace	fatto
+libro p. 289	esercizio	es. 1 motore a magnete permanente R_i = 4 Ω, 24 V; bloccato 2 Nm 4 A; libero 1200 giri/min 0,2 A → k_me 0,5 Nm/A, k_att 8,3·10^-5 Nm/(giri/min), k_e 0,0193 V/(giri/min)	magnete permanente	motore-costanti	fatto
+libro p. 289	esercizio	es. 2: 24 V, R_i = 5 Ω, C_meMax 10 Nm, 0,5 Nm a 500 giri/min, C_res = 4 Nm, attrito trascurabile (soluzione nella pagina dopo, svolta da noi)	500 giri/min	motore-costanti	fatto

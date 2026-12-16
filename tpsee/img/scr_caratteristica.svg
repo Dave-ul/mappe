@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 250" font-family="serif" font-size="15" font-style="italic">
+<defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker><marker id="frb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d4ed8"/></marker></defs>
+<g fill="none" stroke="#000" stroke-width="2">
+<path d="M35 210 L290 210" stroke="#000" marker-end="url(#fr)"/>
+<path d="M35 210 L35 20" stroke="#000" marker-end="url(#fr)"/>
+<path d="M35.0 130.0 L270.0 130.0" stroke="#9ca3af" stroke-dasharray="4 4" stroke-width="1"/>
+<path d="M35.0 118.0 L270.0 118.0" stroke="#9ca3af" stroke-dasharray="4 4" stroke-width="1"/>
+<path d="M43.0 130.0 L43.0 126.8 L43.0 123.7 L43.0 120.5 L43.1 117.3 L43.2 114.2 L43.3 111.0 L43.4 107.8 L43.5 104.7 L43.7 101.5 L43.9 98.3 L44.1 95.2 L44.4 92.0 L44.7 88.8 L45.1 85.7 L45.5 82.5 L45.9 79.3 L46.4 76.2 L46.9 73.0 L47.5 69.8 L48.1 66.7 L48.7 63.5 L49.4 60.3 L50.2 57.2 L51.0 54.0 L51.9 50.8 L52.8 47.7 L53.8 44.5 L54.8 41.3 L55.9 38.2 L57.0 35.0" stroke="#1d4ed8"/>
+<path d="M35.0 210.0 L39.1 206.3 L43.2 203.6 L47.3 201.8 L51.4 200.4 L55.5 199.5 L59.6 198.8 L63.7 198.3 L67.8 198.0 L71.9 197.8 L76.0 197.6 L80.1 197.5 L84.2 197.4 L88.3 197.3 L92.4 197.2 L96.5 197.2 L100.6 197.1 L104.7 197.1 L108.8 197.0 L112.9 197.0 L117.0 196.9 L121.1 196.8 L125.2 196.7 L129.3 196.5 L133.4 196.3 L137.5 196.1 L141.6 195.8 L145.7 195.5 L149.8 195.1 L153.9 194.6 L158.0 194.0 L162.1 193.4 L166.2 192.6 L170.3 191.6 L174.4 190.5 L178.5 189.3 L182.6 187.8 L186.7 186.1 L190.8 184.2 L194.9 182.0 L199.0 179.6 L203.1 176.7 L207.2 173.6 L211.3 170.0 L215.4 166.0 L219.5 161.5 L223.6 156.4 L227.7 150.8 L231.8 144.6 L235.9 137.7 L240.0 130.0" stroke="#1d4ed8"/>
+<path d="M240.0 130.0 L240.0 210.0" stroke-dasharray="3 3" stroke-width="1"/>
+<path d="M315 210 L570 210" stroke="#000" marker-end="url(#fr)"/>
+<path d="M315 210 L315 20" stroke="#000" marker-end="url(#fr)"/>
+<path d="M315.0 130.0 L550.0 130.0" stroke="#9ca3af" stroke-dasharray="4 4" stroke-width="1"/>
+<path d="M315.0 118.0 L550.0 118.0" stroke="#9ca3af" stroke-dasharray="4 4" stroke-width="1"/>
+<path d="M323.0 130.0 L323.0 126.8 L323.0 123.7 L323.0 120.5 L323.1 117.3 L323.2 114.2 L323.3 111.0 L323.4 107.8 L323.5 104.7 L323.7 101.5 L323.9 98.3 L324.1 95.2 L324.4 92.0 L324.7 88.8 L325.1 85.7 L325.5 82.5 L325.9 79.3 L326.4 76.2 L326.9 73.0 L327.5 69.8 L328.1 66.7 L328.7 63.5 L329.4 60.3 L330.2 57.2 L331.0 54.0 L331.9 50.8 L332.8 47.7 L333.8 44.5 L334.8 41.3 L335.9 38.2 L337.0 35.0" stroke="#1d4ed8"/>
+<path d="M315.0 210.0 L319.1 206.3 L323.2 203.6 L327.3 201.8 L331.4 200.4 L335.5 199.5 L339.6 198.8 L343.7 198.3 L347.8 198.0 L351.9 197.8 L356.0 197.6 L360.1 197.5 L364.2 197.4 L368.3 197.3 L372.4 197.2 L376.5 197.2 L380.6 197.1 L384.7 197.1 L388.8 197.0 L392.9 197.0 L397.0 196.9 L401.1 196.8 L405.2 196.7 L409.3 196.5 L413.4 196.3 L417.5 196.1 L421.6 195.8 L425.7 195.5 L429.8 195.1 L433.9 194.6 L438.0 194.0 L442.1 193.4 L446.2 192.6 L450.3 191.6 L454.4 190.5 L458.5 189.3 L462.6 187.8 L466.7 186.1 L470.8 184.2 L474.9 182.0 L479.0 179.6 L483.1 176.7 L487.2 173.6 L491.3 170.0 L495.4 166.0 L499.5 161.5 L503.6 156.4 L507.7 150.8 L511.8 144.6 L515.9 137.7 L520.0 130.0" stroke="#1d4ed8"/>
+<path d="M520.0 130.0 L520.0 210.0" stroke-dasharray="3 3" stroke-width="1"/>
+<path d="M315.0 210.0 L318.2 204.5 L321.4 200.4 L324.6 197.2 L327.8 194.7 L331.0 192.8 L334.2 191.4 L337.4 190.3 L340.6 189.4 L343.8 188.8 L347.0 188.3 L350.2 187.9 L353.4 187.6 L356.6 187.4 L359.8 187.2 L363.0 187.1 L366.2 186.9 L369.4 186.8 L372.6 186.7 L375.8 186.6 L379.0 186.5 L382.2 186.4 L385.4 186.3 L388.6 186.2 L391.8 186.0 L395.0 185.8 L398.2 185.6 L401.4 185.3 L404.6 184.9 L407.8 184.5 L411.0 184.0 L414.2 183.5 L417.4 182.8 L420.6 182.0 L423.8 181.1 L427.0 180.0 L430.2 178.8 L433.4 177.4 L436.6 175.7 L439.8 173.9 L443.0 171.8 L446.2 169.4 L449.4 166.8 L452.6 163.7 L455.8 160.4 L459.0 156.6 L462.2 152.3 L465.4 147.6 L468.6 142.3 L471.8 136.5 L475.0 130.0" stroke="#1d4ed8"/>
+<path d="M475.0 130.0 L475.0 210.0" stroke-dasharray="3 3" stroke-width="1"/>
+<path d="M315.0 210.0 L317.2 204.1 L319.4 199.3 L321.6 195.2 L323.8 191.8 L326.0 189.0 L328.2 186.7 L330.4 184.7 L332.6 183.1 L334.8 181.7 L337.0 180.6 L339.2 179.7 L341.4 178.9 L343.6 178.2 L345.8 177.7 L348.0 177.2 L350.2 176.8 L352.4 176.5 L354.6 176.2 L356.8 175.9 L359.0 175.7 L361.2 175.5 L363.4 175.3 L365.6 175.1 L367.8 174.9 L370.0 174.7 L372.2 174.4 L374.4 174.1 L376.6 173.8 L378.8 173.5 L381.0 173.0 L383.2 172.6 L385.4 172.0 L387.6 171.4 L389.8 170.6 L392.0 169.8 L394.2 168.8 L396.4 167.7 L398.6 166.4 L400.8 164.9 L403.0 163.2 L405.2 161.3 L407.4 159.2 L409.6 156.8 L411.8 154.1 L414.0 151.1 L416.2 147.7 L418.4 144.0 L420.6 139.8 L422.8 135.1 L425.0 130.0" stroke="#1d4ed8"/>
+<path d="M425.0 130.0 L425.0 210.0" stroke-dasharray="3 3" stroke-width="1"/>
+<path d="M315.0 210.0 L316.2 205.6 L317.4 201.5 L318.6 197.9 L319.8 194.6 L321.0 191.6 L322.2 188.9 L323.4 186.5 L324.6 184.3 L325.8 182.3 L327.0 180.5 L328.2 178.9 L329.4 177.4 L330.6 176.0 L331.8 174.8 L333.0 173.7 L334.2 172.7 L335.4 171.8 L336.6 171.0 L337.8 170.2 L339.0 169.5 L340.2 168.9 L341.4 168.3 L342.6 167.7 L343.8 167.2 L345.0 166.6 L346.2 166.1 L347.4 165.6 L348.6 165.1 L349.8 164.6 L351.0 164.1 L352.2 163.5 L353.4 162.9 L354.6 162.3 L355.8 161.6 L357.0 160.8 L358.2 160.0 L359.4 159.0 L360.6 158.0 L361.8 156.8 L363.0 155.4 L364.2 154.0 L365.4 152.3 L366.6 150.5 L367.8 148.4 L369.0 146.1 L370.2 143.6 L371.4 140.8 L372.6 137.6 L373.8 134.2 L375.0 130.3" stroke="#1d4ed8"/>
+<path d="M375.0 130.3 L375.0 210.0" stroke-dasharray="3 3" stroke-width="1"/>
+</g>
+<text x="270" y="228" text-anchor="start" fill="#000" font-size="14">V<tspan font-size="11" dy="4">AK</tspan><tspan dy="-4"> </tspan></text>
+<text x="41" y="32" text-anchor="start" fill="#000" font-size="14">I<tspan font-size="11" dy="4">A</tspan><tspan dy="-4"> </tspan></text>
+<text x="155" y="240" text-anchor="start" fill="#000" font-size="16" font-style="normal">a</text>
+<text x="13" y="138" text-anchor="start" fill="#000" font-size="13">I<tspan font-size="11" dy="4">H</tspan><tspan dy="-4"> </tspan></text>
+<text x="13" y="117" text-anchor="start" fill="#000" font-size="13">I<tspan font-size="11" dy="4">L</tspan><tspan dy="-4"> </tspan></text>
+<text x="231" y="228" text-anchor="start" fill="#000" font-size="14">V<tspan font-size="11" dy="4">BO</tspan><tspan dy="-4"> </tspan></text>
+<text x="63" y="50" text-anchor="start" fill="#1d4ed8" font-size="13" font-style="normal">stato ON</text>
+<text x="125" y="180" text-anchor="start" fill="#1d4ed8" font-size="13" font-style="normal">stato OFF</text>
+<text x="550" y="228" text-anchor="start" fill="#000" font-size="14">V<tspan font-size="11" dy="4">AK</tspan><tspan dy="-4"> </tspan></text>
+<text x="321" y="32" text-anchor="start" fill="#000" font-size="14">I<tspan font-size="11" dy="4">A</tspan><tspan dy="-4"> </tspan></text>
+<text x="435" y="240" text-anchor="start" fill="#000" font-size="16" font-style="normal">b</text>
+<text x="293" y="138" text-anchor="start" fill="#000" font-size="13">I<tspan font-size="11" dy="4">H</tspan><tspan dy="-4"> </tspan></text>
+<text x="293" y="117" text-anchor="start" fill="#000" font-size="13">I<tspan font-size="11" dy="4">L</tspan><tspan dy="-4"> </tspan></text>
+<text x="512.0" y="110" text-anchor="start" fill="#000" font-size="12"><tspan>I</tspan><tspan font-size="11" dy="4">G</tspan><tspan dy="-4">=0</tspan></text>
+<text x="467.0" y="110" text-anchor="start" fill="#000" font-size="12">I<tspan font-size="11" dy="4">G1</tspan><tspan dy="-4"> </tspan></text>
+<text x="417.0" y="110" text-anchor="start" fill="#000" font-size="12">I<tspan font-size="11" dy="4">G2</tspan><tspan dy="-4"> </tspan></text>
+<text x="367.0" y="110" text-anchor="start" fill="#000" font-size="12">I<tspan font-size="11" dy="4">G3</tspan><tspan dy="-4"> </tspan></text>
+<text x="511" y="228" text-anchor="start" fill="#000" font-size="14">V<tspan font-size="11" dy="4">BO</tspan><tspan dy="-4"> </tspan></text>
+<text x="372" y="45" text-anchor="start" fill="#000" font-size="13"><tspan>I</tspan><tspan font-size="11" dy="4">G3</tspan><tspan dy="-4"> &gt; I</tspan><tspan font-size="11" dy="4">G2</tspan><tspan dy="-4"> &gt; I</tspan><tspan font-size="11" dy="4">G1</tspan><tspan dy="-4"> &gt; 0</tspan></text>
+</svg>

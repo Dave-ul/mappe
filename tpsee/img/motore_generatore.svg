@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" font-family="serif" font-size="15" font-style="italic">
+<defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker><marker id="frb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d4ed8"/></marker></defs>
+<g fill="none" stroke="#000" stroke-width="2">
+<path d="M20 150 L420 150" stroke="#000" marker-end="url(#fr)"/>
+<path d="M220 280 L220 15" stroke="#000" marker-end="url(#fr)"/>
+<path d="M40.0 -65.0 L400.0 205.0" stroke="#1d4ed8"/>
+<path d="M40.0 95.0 L400.0 365.0" stroke="#1d4ed8"/>
+<path d="M40.0 15.0 L400.0 285.0" stroke-dasharray="8 3 2 3" stroke-width="1.5"/>
+<path d="M30.0 110.0 L410.0 110.0"/>
+<path d="M273.3 110.0 L273.3 150.0" stroke-dasharray="3 3" stroke-width="1"/>
+</g>
+<text x="410" y="170" text-anchor="start" fill="#000" font-size="15">ω</text>
+<text x="228" y="28" text-anchor="start" fill="#000" font-size="14">C<tspan font-size="11" dy="4">me</tspan><tspan dy="-4"> </tspan></text>
+<text x="267.3333333333333" y="168" text-anchor="start" fill="#000" font-size="13">ω*</text>
+<text x="405" y="104" text-anchor="end" fill="#000" font-size="13">C<tspan font-size="11" dy="4">res</tspan><tspan dy="-4"> </tspan></text>
+<text x="45" y="40" text-anchor="start" fill="#000" font-size="12" font-style="normal">GENERATORE</text>
+<text x="45" y="55" text-anchor="start" fill="#000" font-size="12" font-style="normal">(freno)</text>
+<text x="300" y="40" text-anchor="start" fill="#000" font-size="12" font-style="normal">MOTORE</text>
+<text x="70" y="260" text-anchor="start" fill="#000" font-size="12" font-style="normal">MOTORE</text>
+<text x="300" y="260" text-anchor="start" fill="#000" font-size="12" font-style="normal">GENERATORE</text>
+<text x="345" y="146" text-anchor="start" fill="#1d4ed8" font-size="12"><tspan>V</tspan><tspan font-size="11" dy="4">g</tspan><tspan dy="-4"> &gt; 0</tspan></text>
+<text x="95" y="126.25" text-anchor="start" fill="#1d4ed8" font-size="12"><tspan>V</tspan><tspan font-size="11" dy="4">g</tspan><tspan dy="-4"> &lt; 0</tspan></text>
+<text x="300" y="225" text-anchor="start" fill="#000" font-size="12"><tspan>V</tspan><tspan font-size="11" dy="4">g</tspan><tspan dy="-4"> = 0</tspan></text>
+</svg>

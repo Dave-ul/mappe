@@ -428,6 +428,8 @@ module.exports = {
 
     { t: "sez", testo: "18 · I limitatori (par. 3.2)" },
     { t: "due", sx: [
+      p(svg("limitatore_1", 33)),
+      p(svg("onde_limitatore_1", 28)),
       p("Il <b>limitatore a una soglia</b> (fig. 46A) è un invertente con, in parallelo a $R_2$, uno <b>Zener</b> e un diodo in serie (montati in versi opposti). La tensione ai capi di $R_2$, se l'operazionale non è saturo, è uguale a $v_o$:"),
       memo("Limitatore (6.47, 6.48)", [
         "se $v_o<V_Z+V_F$: diodi interdetti, è un invertente: $v_o=-v_i\\dfrac{R_2}{R_1}$",
@@ -435,8 +437,10 @@ module.exports = {
         "$V_F\\approx0{,}7$ V (diodo in diretta)",
       ]),
     ], dx: [
+      p(svg("limitatore_2", 33)),
+      p(svg("onde_limitatore_2", 28)),
       p("Il <b>limitatore a due soglie</b> (fig. 47) funziona allo stesso modo, ma con due Zener ($V_{Z1}$, $V_{Z2}$) taglia sia sopra ($V_{Z1}+V_F$) sia sotto ($-(V_{Z2}+V_F)$)."),
-      p("Nei grafici del libro l'uscita è disegnata con guadagno $R_2/R_1$ unitario; invertendo i diodi cambia il segno delle soglie."),
+      p("Nei grafici del libro l'uscita è disegnata con guadagno $R_2/R_1$ unitario; invertendo i diodi cambia il segno delle soglie. Nei grafici qui sopra l'uscita (blu) è invertita rispetto all'ingresso, come fa davvero l'invertente."),
       occhio("Limiti", ["I diodi entrano in conduzione gradualmente vicino alla soglia, e i livelli dipendono dagli Zener e da $V_F$: questi limitatori non vanno bene per segnali di piccola ampiezza."]),
       facile(["È un soffitto: finché l'uscita è bassa nessuno se ne accorge, quando arriva al soffitto si ferma lì."]),
     ] },

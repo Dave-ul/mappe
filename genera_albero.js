@@ -14,6 +14,9 @@
 //   "riquadro"  formule chiave in un riquadro blu, centrate
 //   "mentale"   mini mappa mentale: centro (o h) in mezzo, foglie a sinistra e a destra
 //   "confronto" colonne affiancate: colonne = [{ h, foglie }] al posto di foglie
+//   "flusso"    diagramma di flusso a domande in fila: foglie = [{ l, t, si }]: l = numero, t = domanda,
+//               si = dove porta il sì (stringa o array di righe); il no scende alla domanda dopo;
+//               r.fine = dove porta l'ultimo no (facoltativo)
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
@@ -66,7 +69,7 @@ function foglia(f) {
   return `<li class="foglia"><div class="testo">${etichetta}${testo}</div></li>`;
 }
 
-const FORME = ["albero", "catena", "passi", "tempo", "gruppo", "riquadro", "mentale", "confronto"];
+const FORME = ["albero", "catena", "passi", "tempo", "gruppo", "riquadro", "mentale", "confronto", "flusso"];
 
 const testoFoglia = (f) => [f.l ? `<span class="etichetta">${tex(f.l)}</span>` : "", f.img ? img(f.img, f.alto) : "",
   f.t ? tex(f.t) : ""].filter(Boolean).join(" ");
@@ -90,6 +93,14 @@ function corpoRamo(r) {
     }
     case "confronto": return `<div class="confronto" style="grid-template-columns:repeat(${r.colonne.length}, minmax(0, 1fr))">${
       r.colonne.map((c) => `<div class="colonna"><div class="capo">${tex(c.h)}</div><ul class="foglie">${c.foglie.map(foglia).join("")}</ul></div>`).join("")}</div>`;
+    case "flusso": {
+      const no = '<div class="no">no ↓</div><div></div><div></div>';
+      const righe = (si) => (Array.isArray(si) ? si : [si]).map((x) => `<div>${tex(x)}</div>`).join("");
+      const passi = foglie.map((f) => `<div class="domanda">${f.l ? `<span class="etichetta">${tex(f.l)}</span> ` : ""}${tex(f.t)}</div>`
+        + `<div class="si">sì →</div><div class="esito">${righe(f.si)}</div>`);
+      const fine = r.fine ? `${no}<div class="esito fine">${tex(r.fine)}</div><div></div><div></div>` : "";
+      return `<div class="flusso">${passi.join(no)}${fine}</div>`;
+    }
     default: throw new Error(`forma sconosciuta "${r.forma}" nel ramo ${r.n} (forme: ${FORME.join(", ")})`);
   }
 }
@@ -169,6 +180,15 @@ body { font-family: "Noto Sans", sans-serif; font-size: ${CORPO_PT}pt; line-heig
 .perno { border: 1.6px solid var(--c); border-radius: 50%; padding: 2mm 3mm; text-align: center; font-weight: 700; color: var(--c); }
 .confronto { display: grid; gap: 0 3mm; margin: 1mm 0 0.5mm 0; }
 .capo { font-weight: 700; color: var(--c); border-bottom: 1px solid var(--c); margin-bottom: 0.5mm; }
+.flusso { display: grid; grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1.3fr); align-items: center;
+  column-gap: 1.2mm; margin: 1mm 0 0.5mm 0; }
+.flusso .domanda { border: 1.4px solid var(--c); border-radius: 2mm; padding: 0.5mm 1.5mm; }
+.flusso .si { color: var(--c); font-weight: 700; }
+.flusso .esito { border: 0.9px solid ${NERO}; border-radius: 2mm; padding: 0.4mm 1.5mm; }
+.flusso .esito > div { padding: 0.3mm 0; }
+.flusso .esito > div + div { border-top: 0.5px dashed ${NERO}; }
+.flusso .no { padding-left: 4mm; line-height: 1.25; }
+.flusso b, .flusso .etichetta { color: var(--c); }
 .piede { position: absolute; right: 0; bottom: 0; font-size: ${CORPO_PT}pt; color: ${NERO}; }
 `;
 
@@ -193,7 +213,7 @@ function controlla() {
       const colonna = (colonne.getBoundingClientRect().width - (n - 1) * 6 * px) / n;
       if (!ramo.classList.contains("largo") && b.width > colonna + 2)
         errori.push(`facciata ${i + 1}: ramo più largo della colonna: ${ramo.textContent.trim().slice(0, 40)}`);
-      for (const el of ramo.querySelectorAll("table, img, .katex, .anello, .chiave, .perno, .nodo")) {
+      for (const el of ramo.querySelectorAll("table, img, .katex, .anello, .chiave, .perno, .nodo, .domanda, .esito")) {
         const r = el.getBoundingClientRect();
         if (r.right > b.right + 1 || r.left < b.left - 1)
           errori.push(`facciata ${i + 1}: contenuto fuori dal ramo (${el.tagName.toLowerCase()}${el.className ? "." + el.className : ""}, ${Math.round(r.width / px)}mm): ${ramo.textContent.trim().slice(0, 40)}`);

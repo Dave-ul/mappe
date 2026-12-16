@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 130" font-family="serif" font-size="15" font-style="italic">
+<defs><marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker><marker id="frb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d4ed8"/></marker></defs>
+<g fill="none" stroke="#000" stroke-width="2">
+<rect x="10" y="45" width="95" height="40"/>
+<rect x="200" y="45" width="95" height="40"/>
+<rect x="335" y="45" width="95" height="40"/>
+<rect x="185" y="25" width="260" height="80" stroke="#1d4ed8" stroke-dasharray="5 3"/>
+<path d="M105 65 L200 65" stroke="#000" marker-end="url(#fr)"/>
+<path d="M295 65 L335 65" stroke="#000" marker-end="url(#fr)"/>
+<path d="M430 65 L520 65" stroke="#000" marker-end="url(#fr)"/>
+</g>
+<text x="57" y="70" text-anchor="middle" fill="#000" font-size="13" font-style="normal">sistema</text>
+<text x="247" y="70" text-anchor="middle" fill="#000" font-size="13" font-style="normal">sensore</text>
+<text x="382" y="70" text-anchor="middle" fill="#000" font-size="13" font-style="normal">interfaccia</text>
+<text x="315" y="122" text-anchor="middle" fill="#1d4ed8" font-size="13" font-style="normal">trasduttore</text>
+<text x="152" y="55" text-anchor="middle" fill="#000" font-size="11" font-style="normal">segnale</text>
+<text x="152" y="85" text-anchor="middle" fill="#000" font-size="11" font-style="normal">in ingresso</text>
+<text x="477" y="45" text-anchor="middle" fill="#000" font-size="11" font-style="normal">segnale elettrico</text>
+<text x="477" y="85" text-anchor="middle" fill="#000" font-size="11" font-style="normal">in uscita</text>
+</svg>

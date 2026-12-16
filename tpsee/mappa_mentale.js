@@ -199,7 +199,7 @@ const facciate = [
     ],
   },
   {
-    centro: "TPSEE · passo-passo, acquisizione, SCR<br><small>acquisizione di un segnale · SCR (tiristore): diodo controllato</small>",
+    centro: "TPSEE · passo-passo, acquisizione, PWM, spira, encoder assoluto<br><small>tiristori, sensori e trasduttori: secondo foglio</small>",
     rami: [
       { n: 1, h: "Passo-passo: catena", forma: "catena", foglie: [
         { t: "<b>L297</b>: sequenza delle fasi; CLOCK = 1 passo · CW/CCW = verso · HALF/FULL" },
@@ -223,30 +223,7 @@ const facciate = [
         { t: "sensore (trasduttore)" }, { t: "condizionamento: amplifica, filtra, offset" }, { t: "convertitore A/D" },
         { t: "Arduino" }, { t: "azionamento di potenza" }, { t: "attuatore" },
       ] },
-      { n: 5, h: "SCR: schema", img: "../tpsee2/img/scr.svg", alto: 28, foglie: [] },
-      { n: 6, h: "SCR: vedo → succede", foglie: [
-        { t: tab(null, [
-          ["<b>innesco</b>", "$V_{AK}>0$ + impulso su G → conduce A → K"],
-          ["<b>autoritenuta</b>", "acceso: resta acceso anche senza G"],
-          ["<b>spegnimento</b>", "$I_A<I_H$ (mantenimento) → si spegne"],
-          ["inversa", "$V_{AK}<0$ → non conduce"],
-        ]) },
-      ] },
-      { n: 7, h: "Interruttore", foglie: [
-        { t: "ON $V_{AK}\\approx0$, OFF $I_{AK}\\approx0$ → $P=V_{AK}I_{AK}\\approx0$" },
-        { t: "commutazione: $V$ e $I$ insieme → picco di $P$" },
-      ] },
-      { n: 8, h: "Rete", foglie: [
-        { t: "$V_{eff}=\\frac{V_{Max}}{\\sqrt2}\\approx0{,}707\\,V_{Max}$" },
-        { t: "220 V → $V_{Max}\\approx311$ V; 50 Hz → $T=20$ ms" },
-      ] },
-      { n: 9, h: "In alternata: conduce dall'impulso a fine semionda +", largo: true, foglie: [
-        { img: "../tpsee2/img/scr_ca.svg", alto: 26 },
-        { t: "impulso in ritardo ($\\alpha$ grande) → meno tensione sul carico $R_L$" },
-        { t: "area $\\propto1+\\cos\\alpha$: $\\alpha=0$ tutta, $\\alpha=180°$ niente" },
-        { t: "a fine semionda $I\\to0$: si spegne da solo; semionda − spento" },
-      ] },
-      { n: 10, h: "Passo-passo: passo e velocità", foglie: [
+      { n: 5, h: "Passo-passo: passo e velocità", foglie: [
         { t: "$\\alpha_{passo}=\\frac{360°}{N_{passi}}$ &nbsp; $n=\\frac{60\\,f}{N_{passi}}$" },
         { t: "tipico 200 passi = 1,8°; velocità ⇐ frequenza del CLOCK" },
         { t: "bipolare: 2 bobine, <b>4 fili</b>; fasi A1 → B1 → A2 → B2 orario, al contrario antiorario" },
@@ -256,17 +233,39 @@ const facciate = [
         { t: "<b>diodi</b> sulle uscite: scaricano il picco della $L$" },
         { t: "L298 = driver di tensione; L297 aggiunge il controllo di <b>corrente</b>" },
       ] },
-      { n: 11, h: "Convertitore A/D", foglie: [
+      { n: 6, h: "Convertitore A/D", foglie: [
         { t: "$q=\\frac{V_{FS}}{2^{n}}$ &nbsp; $N=\\frac{V_i}{q}$ (parte intera) &nbsp; $V_i\\approx N\\,q$" },
         { t: "Arduino: 10 bit, $V_{FS}=5$ V → $q=4{,}88$ mV = 1 LSB, $N$ 0÷1023" },
         { t: "ingressi A0÷A5; di più → <b>multiplexer</b>" },
         { t: "condizionamento: segnale nel campo <b>0÷5 V</b>" },
         { t: "attuatore troppo potente → azionamento di potenza (L298)" },
       ] },
-      { n: 12, h: "TMP36", foglie: [
-        { t: "$V_{out}=0{,}5+0{,}01\\,T$ &nbsp; $T=100\\,V_{out}-50$" },
-        { t: "10 mV/°C, 0,5 V a 0 °C; da −40 °C (0,1 V) a 125 °C (1,75 V)" },
-        { t: "±1 °C a 25 °C, ±2 °C su tutto il campo; < 50 µA" },
+      { n: 7, h: "Timer e frequenza del PWM", foglie: [
+        { t: "$f_{PWM}=\\frac{f_{base}}{\\text{divisore}}$ (prescaler, bit CS di TCCR$x$B)" },
+        { t: tab(["pin", "timer", "$f_{base}$", "di default (÷64)"], [
+          ["5, 6", "Timer0", "62500 Hz", "976 Hz"],
+          ["9, 10", "Timer1", "31250 Hz", "488 Hz"],
+          ["3, 11", "Timer2", "31250 Hz", "488 Hz"],
+        ]) },
+        { t: "divisori 1, 8, 64, 256, 1024; Timer2 anche 32, 128" },
+        { t: "Timer0 ⇐ delay(), millis(): non toccarlo; motore: sopra l'udibile" },
+        { t: "TimerOne: initialize(µs), attachInterrupt(funzione, periodo)" },
+      ] },
+      { n: 8, h: "Spira nel campo $B$", forma: "riquadro", foglie: [
+        { t: "$\\Phi_{CMax}=B\\cdot l\\cdot2\\cdot r$" },
+        { t: "$\\Phi_C=\\Phi_{CMax}\\cdot\\text{sen}\\,\\alpha$ &nbsp; $\\alpha=\\omega t$" },
+        { t: "flusso variabile → f.e.m. indotta ⇐ dinamo, motore" },
+      ] },
+      { n: 9, h: "Encoder assoluto", img: "img/encoder_assoluto.svg", alto: 34, foglie: [
+        { t: "≥ 4 corone, un fotosensore per corona; $n$ corone → $2^n$ settori" },
+        { t: "<b>MSB</b> corona <b>esterna</b>, <b>LSB</b> interna" },
+        { t: "binario naturale, BCD o <b>Gray</b> (1 bit cambia: niente letture sbagliate)" },
+        { t: "monogiro: posizione nel giro · multigiro: conta anche i giri" },
+      ] },
+      { n: 10, h: "Encoder: più risoluzione", foglie: [
+        { t: "2 sensori a $\\frac\\lambda2$: $S_{A1}+S_{A2}\\approx2A\\,\\text{sen}\\,x$ → media 0, duty-cycle 50%" },
+        { t: "maschera fissa: fenditure strette, sensore grande" },
+        { t: "XOR di A e B + RC + XOR → risoluzione × 4; interpolatori" },
       ] },
     ],
   },

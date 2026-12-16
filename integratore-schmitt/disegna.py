@@ -36,6 +36,19 @@ def cond_h(x1, x2, y):
             f'<path d="M{m - 4} {y - 11} V{y + 11} M{m + 4} {y - 11} V{y + 11}" stroke-width="2.5"/>\n')
 
 
+LATO_DIODO = 14
+
+
+def diodo_h(xc, y, verso, zener=False):
+    """Diodo orizzontale centrato in xc; verso = +1 se la corrente diretta va da sinistra a destra."""
+    m = LATO_DIODO / 2
+    base, punta = xc - verso * m, xc + verso * m
+    s = f'<path d="M{base} {y - m} L{punta} {y} L{base} {y + m} Z" fill="#000"/>\n'
+    if zener:
+        return s + f'<path d="M{punta - verso * 4} {y - m - 3} L{punta} {y - m} V{y + m} L{punta + verso * 4} {y + m + 3}"/>\n'
+    return s + f'<path d="M{punta} {y - m} V{y + m}"/>\n'
+
+
 def massa(x, y):
     return f'<path d="M{x - 10} {y} H{x + 10} M{x - 6} {y + 5} H{x + 6} M{x - 2} {y + 10} H{x + 2}"/>\n'
 
@@ -134,6 +147,24 @@ def circuiti():
         return svg(300, 175, linee, testi)
     yield "schmitt_noninv", schmitt_noninv(False)
     yield "schmitt_noninv_vr", schmitt_noninv(True)
+
+    # Limitatori (fig. 46A e 47A): invertente con R2 e, in parallelo, Zener + diodo opposti (o due Zener opposti)
+    def limitatore(due_soglie):
+        y_r, y_d, alzo = 5, 38, 18
+        retro = [filo((130, MENO), (130, y_r)), res_h(130, 250, y_r), filo((250, y_r), (250, Y)),
+                 filo((130, y_d), (172, y_d)), filo((186, y_d), (194, y_d)), filo((208, y_d), (250, y_d)),
+                 diodo_h(179, y_d, +1, zener=True), diodo_h(201, y_d, -1, zener=due_soglie)]
+        nomi = [nome(182, -5, "R", "2"), punto(130, y_d), punto(250, y_d)]
+        if due_soglie:
+            nomi += [nome(160, y_d - 12, "V", "Z1"), nome(197, y_d - 12, "V", "Z2")]
+        else:
+            nomi += [nome(162, y_d - 12, "V", "Z"), nome(199, y_d - 12, "V", "F")]
+        l, t = base_invertente(([res_h(15, 130, MENO)], [nome(60, MENO - 12, "R", "1")]), (retro, nomi))
+        testo = svg(300, 160 + alzo, l, t)
+        inizio = testo.index(">") + 1
+        return testo[:inizio] + f'<g transform="translate(0 {alzo})">' + testo[inizio:-len("</svg>\n")] + "</g></svg>\n"
+    yield "limitatore_1", limitatore(False)
+    yield "limitatore_2", limitatore(True)
 
 
 # ---------- grafici ----------
@@ -398,7 +429,28 @@ def disturbo():
     return "disturbo", g.svg()
 
 
+def onde_limitatore(due_soglie):
+    """Fig. 46B e 47B: ingresso sinusoidale e uscita invertita (R2 = R1) tagliata a VZ + VF."""
+    g = Grafico(300, 150, 0, 2 * math.pi * 1.5, -1.45, 1.45, margine=(14, 14, 14, 20))
+    g.assi("t", "v")
+    passi = range(0, 301)
+    xs = [k / 300 * 3 * math.pi for k in passi]
+    taglio_su, taglio_giu = 0.6, (-0.6 if due_soglie else -10)
+    g.linea([(x, math.sin(x)) for x in xs], colore="#000", spessore=1.3)
+    g.linea([(x, min(taglio_su, max(taglio_giu, -math.sin(x)))) for x in xs], colore=BLU, spessore=2.5)
+    g.scritta(0.3, 1.12, sub("v", "i"), grande=12)
+    if due_soglie:
+        g.scritta(4.7, 0.75, sub("V", "Z1") + "+" + sub("V", "F"), ancora="middle", colore=BLU, grande=11)
+        g.scritta(9.4, -0.95, "−(" + sub("V", "Z2") + "+" + sub("V", "F") + ")", ancora="end", colore=BLU, grande=11)
+    else:
+        g.scritta(4.7, 0.75, sub("V", "Z") + "+" + sub("V", "F"), ancora="middle", colore=BLU, grande=11)
+    g.scritta(2.2, -1.25, sub("v", "o"), colore=BLU, grande=12)
+    return ("onde_limitatore_2" if due_soglie else "onde_limitatore_1"), g.svg()
+
+
 def grafici():
+    yield onde_limitatore(False)
+    yield onde_limitatore(True)
     for nome_file, testo, _ in (bode("bode_integratore", "integratore"), bode("bode_derivatore", "derivatore")):
         yield nome_file, testo
     yield onde_esempio11()
