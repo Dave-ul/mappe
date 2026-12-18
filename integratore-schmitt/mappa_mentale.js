@@ -97,7 +97,7 @@ module.exports = [
           ["invertente a soglie simmetriche", "$V_{T\\pm}=\\pm V_{sat}\\frac{R_1}{R_1+R_2}$", "$V_H=2V_{sat}\\frac{R_1}{R_1+R_2}$", "0"],
           ["invertente a soglie non simmetriche", "$V_{T\\pm}=\\frac{V_RR_2\\pm V_{sat}R_1}{R_1+R_2}$", "↓", "$V_{TM}=V_R\\frac{R_2}{R_1+R_2}$"],
           ["non invertente a soglie simmetriche", "$V_{T\\pm}=\\pm V_{sat}\\frac{R_1}{R_2}$", "$V_H=2V_{sat}\\frac{R_1}{R_2}$", "0"],
-          ["non invertente a soglie non simmetriche ($V_R$ sul −)", "$V_{TM}\\pm\\frac{V_H}{2}$", "↓", "$V_{TM}=V_R\\left(1+\\frac{R_1}{R_2}\\right)$"],
+          ["non invertente a soglie non simmetriche ($V_R$ sul −)", "$V_{TM}\\pm\\frac{V_H}{2}$<br>solo se $\\pm V_{sat}$ simmetriche", "↓", "$V_{TM}=V_R\\left(1+\\frac{R_1}{R_2}\\right)$"],
         ]) },
       ] },
     ],

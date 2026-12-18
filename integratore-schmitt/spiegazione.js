@@ -411,7 +411,9 @@ module.exports = {
       memo("Valore medio (6.46)", [
         "$$V_{TM}=V_R\\left(1+\\frac{R_1}{R_2}\\right)$$",
         "isteresi invariata: la 6.45",
+        "soglie: $V_T^\\pm=V_{TM}\\pm\\dfrac{V_H}{2}$",
       ]),
+      occhio("Solo con saturazione simmetrica", ["$V_{TM}\\pm\\frac{V_H}{2}$ vale se l'uscita satura a $+V_{sat}$ e $-V_{sat}$ uguali. Con $+V_{sat1}$ e $-V_{sat2}$ diverse usa le due formule separate: $V_T^+=V_{TM}+V_{sat2}\\frac{R_1}{R_2}$ e $V_T^-=V_{TM}-V_{sat1}\\frac{R_1}{R_2}$.", "Il centro qui è $V_R\\left(1+\\frac{R_1}{R_2}\\right)$, non $V_R$: nell'invertente invece è $V_R\\frac{R_2}{R_1+R_2}$."]),
       p("Le soglie traslano di $V_{TM}$. $V_R$ si ricava dall'alimentazione con un partitore, come nell'esempio 16."),
     ], dx: [
       passi("Esempio 16: interruttore crepuscolare", [

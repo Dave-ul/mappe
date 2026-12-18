@@ -128,6 +128,13 @@ ok("6.45 VH = 2 Vsat R1/R2 (= formula del quaderno 23/11)",
 # 17 Non invertente non simmetrico: v- = VR
 ok("6.46 VTM = VR (1 + R1/R2)", sp.simplify((soglia(Vsat, VR) + soglia(-Vsat, VR)) / 2 - VR * (1 + R1 / R2)) == 0)
 ok("isteresi invariata con VR (non invertente)", sp.simplify(soglia(-Vsat, VR) - soglia(Vsat, VR) - 2 * Vsat * R1 / R2) == 0)
+Vs1, Vs2 = sp.symbols("V_s1 V_s2", positive=True)  # +Vs1 e -Vs2: saturazioni diverse
+VTM17 = VR * (1 + R1 / R2)
+ok("VT+ = VTM + Vs2 R1/R2 e VT- = VTM - Vs1 R1/R2 (formule separate)",
+   sp.simplify(soglia(-Vs2, VR) - VTM17 - Vs2 * R1 / R2) == 0 and sp.simplify(soglia(Vs1, VR) - VTM17 + Vs1 * R1 / R2) == 0)
+ok("VTM +- VH/2 vale solo con saturazione simmetrica",
+   sp.simplify((soglia(-Vs2, VR) + soglia(Vs1, VR)) / 2 - VTM17 - (Vs2 - Vs1) * R1 / (2 * R2)) == 0
+   and sp.simplify(((soglia(-Vs2, VR) + soglia(Vs1, VR)) / 2 - VTM17).subs(Vs2, Vs1)) == 0)
 ok("es. 16: R1/R2 = 0,3/(2*15) = 0,01", vicino(0.3 / 30, 0.01, 1e-12))
 ok("es. 16: VR = 3*100/101 = 2,97 V", vicino(3 * 100 / 101, 2.97, 0.005))
 ok("es. 16: 15*10/(10+40) = 3 V", vicino(15 * 10 / 50, 3, 1e-9))
