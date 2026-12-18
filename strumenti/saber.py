@@ -42,6 +42,9 @@ ATTESA_SYNC = float(os.environ.get("SABER_ATTESA", "15"))  # attesa minima dopo 
 # di immagini la sync è durata circa 45 s, e chiuderlo dopo 15 s fissi la interrompeva (2026-11-27).
 QUIETE = float(os.environ.get("SABER_QUIETE", "10"))
 ATTESA_MAX = float(os.environ.get("SABER_ATTESA_MAX", "600"))
+# Saber fermo scrive comunque poche decine di byte ogni 2-4 s: sotto questa soglia per tutta la finestra
+# di QUIETE non è una sync in corso (2026-12-18, prima arrivava sempre ad ATTESA_MAX).
+RUMORE = int(os.environ.get("SABER_RUMORE", "4096"))
 CONTROLLO = 1.0  # secondi tra due letture di /proc/<pid>/io
 ATTESA_CHIUSURA = 10
 INTESTAZIONE = "pdf\tnota\tsha256"
@@ -193,10 +196,10 @@ def byte_scritti(pid):
 
 
 def aspetta_quiete(processo):
-    """Aspetta che il processo non scriva più nulla per QUIETE secondi, al massimo ATTESA_MAX."""
+    """Aspetta che il processo scriva al massimo RUMORE byte in QUIETE secondi, al massimo ATTESA_MAX."""
     inizio = time.monotonic()
     time.sleep(ATTESA_SYNC)
-    ultimo, fermo_da = byte_scritti(processo.pid), time.monotonic()
+    base, fermo_da = byte_scritti(processo.pid), time.monotonic()
     while time.monotonic() - fermo_da < QUIETE:
         if processo.poll() is not None:
             raise Errore("Saber si è chiuso da solo durante la sync")
@@ -204,8 +207,8 @@ def aspetta_quiete(processo):
             raise Errore(f"la sync dura più di {ATTESA_MAX:.0f} s: Saber resta aperto, rilancia quando ha finito")
         time.sleep(CONTROLLO)
         adesso = byte_scritti(processo.pid)
-        if adesso != ultimo:
-            ultimo, fermo_da = adesso, time.monotonic()
+        if adesso - base > RUMORE:
+            base, fermo_da = adesso, time.monotonic()
 
 
 def sync():

@@ -176,7 +176,7 @@ class Saber(unittest.TestCase):
         dati, finiti = self.t / "dati", self.t / "finiti"
         lento.write_text(f'#!/bin/bash\necho avvio >> "{self.registro}"\n'
                          "trap 'kill $! 2>/dev/null; exit 0' TERM\n"
-                         f'for i in $(seq 1 15); do echo caricamento >> "{dati}"; sleep 0.2; done\n'
+                         f'for i in $(seq 1 15); do printf "%8192s\\n" caricamento >> "{dati}"; sleep 0.2; done\n'
                          f'echo fine >> "{finiti}"\nsleep 30 & wait\n')
         lento.chmod(0o755)
         self.env["SABER_CMD"] = str(lento)
@@ -188,6 +188,22 @@ class Saber(unittest.TestCase):
         self.assertEqual(self.avvii(), 2)
         fatti = len(finiti.read_text().splitlines()) if finiti.exists() else 0
         self.assertEqual(fatti, 2, "Saber chiuso mentre stava ancora caricando")
+
+    def test_sync_ignora_le_piccole_scritture_di_fondo(self):
+        """Saber fermo scrive poche decine di byte ogni 2-4 s: non è una sync in corso (2026-12-18)."""
+        chiacchierone = self.t / "saber-chiacchierone"
+        rumore = self.t / "rumore"
+        chiacchierone.write_text(f'#!/bin/bash\necho avvio >> "{self.registro}"\n'
+                                 "trap 'exit 0' TERM\n"
+                                 f'while true; do echo stato-salvato >> "{rumore}"; sleep 0.3; done\n')
+        chiacchierone.chmod(0o755)
+        self.env.update(SABER_CMD=str(chiacchierone), SABER_ATTESA_MAX="8")
+        pdf(self.pdf_dir / "Mappa_prova.pdf", 1)
+        self.elenca(("Mappe/Mappa_prova.pdf", NOTA, ""))
+        esito = self.lancia("aggiorna")
+        subprocess.run(["pkill", "-x", "saber-chiacchie"], capture_output=True)
+        self.assertEqual(esito.returncode, 0, esito.stdout + esito.stderr)
+        self.assertEqual(self.avvii(), 2)
 
     def test_nota_nuova(self):
         pdf(self.pdf_dir / "Mappa_prova.pdf", 1)
